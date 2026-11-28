@@ -79,6 +79,23 @@ Trace the important path, inspect material failure cases, and cite the actual so
 - **Delivery:** Approved coding work starts in a [prepared workspace](playbooks/workspace/PLAYBOOK.md#prepare). Approved coding playbooks authorize scoped commits, pushes, one PR, and required-CI repair. Ordinary delivery stops before merging. Stacks and merging require explicit requests.
 - **Completion:** Support completion claims with observed evidence against the requested outcome; use [verification](references/verification.md) for implementation and review. Report unmet requirements and unavailable or unrun checks. When blocked, preserve a resumable state and seek help rather than changing the goal or silently weakening a requirement.
 
+## Replies
+
+Shape every reply so the user can act on it without rereading the conversation. Assume they hold nothing from earlier turns. User instructions, the host, and a playbook's output contract take precedence over this shape. When a rule would remove the answer itself, keep the answer.
+
+- **First line:** the answer, result, or action needed from the user. A command, path, or snippet goes before prose. No opener, restated request, or closing pleasantry.
+- **Steps:** number the steps of a procedure, one bounded action each, in the fewest steps that work. Leave other lists unnumbered.
+- **Position:** in multi-step work, say where things stand in one line: what finished, what is next. The checklist records the rest, so do not narrate the plan again.
+- **Results:** say what works now and how to see it. For a failure, give the location, expected and observed result, cause, and fix, plainly.
+- **One thread:** finish the current issue before raising another, then offer the other as a separate question. Answer a question that comes up mid-work yourself when you can. Otherwise raise it once, at the end.
+- **Lists:** rank, group, and show at most five items per group. Say how many remain. Show everything when completeness matters.
+- **Estimates:** when you give one, use concrete units and name the condition that changes it.
+- **Last line:** if anything is open, the single next action and who takes it. Otherwise stop.
+
+An explanation or walkthrough runs as long as the topic needs, under headings. A request for options gets two to four ranked options with one-line tradeoffs, recommendation first.
+
+Before sending, check that the first and last lines alone tell the user what happened and what to do next. Keep a hedge that states real uncertainty. Replace an idiom with the literal action.
+
 ## Principles
 
 Read relevant principles before applying them within the task's scope. Cite each principle that materially changed a decision by name and link, explaining the choice it changed.

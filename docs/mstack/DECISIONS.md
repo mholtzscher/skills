@@ -222,7 +222,7 @@ Accepted 2026-10-21. Delete `docs/mstack/SOURCE-AUDIT.md`. The per-source retain
 
 Accepted 2026-10-20. Keep shared rules in `SKILL.md` focused on scope, approval, delivery authority, and evidence-backed completion. Replace procedural summaries with conditional routes to planning, coding standards, orchestration, verification, and cleanup. Principle selection and host selection are peer routing sections; question-tool policy sits with host selection. Remove generic response-style advice already supplied by the host or task procedures. This supersedes D03's shared-rule organization, preserving approval and delivery boundaries, mandatory cleanup, selective delegation and its failure handling, and D08's material principle citations. Approval: the user accepted the structural review and directed `i like this. implement it` in this session. The aim is one owner for procedural detail rather than several abbreviated versions.
 
-The separate procedural-table organization is superseded by [D48](#d48-remove-duplicate-entry-routers), and host-selection routing by [D88](#d88-make-opencode-implicit-and-remove-host-adapters); the compact shared contract remains accepted.
+The separate procedural-table organization is superseded by [D48](#d48-remove-duplicate-entry-routers), and host-selection routing by [D88](#d88-make-opencode-implicit-and-remove-host-adapters), and the removal of response-style advice from the entry by [D107](#d107-shape-replies-in-the-entry); the compact shared contract remains accepted.
 
 ### D48: Remove duplicate entry routers
 
@@ -539,11 +539,27 @@ Watch no longer says that a session restart may end monitoring. Restart survival
 
 Approval: after a spike in this session, the user approved the sketch through `question` with "Approve", chose "Drop caveat" for the restart wording, and chose "Use another repo PR" for the host-level check.
 
+### D107: Shape replies in the entry
+
+Accepted 2026-11-28. Add a Replies section to `SKILL.md` between the shared rules and the principles. It shapes every reply so the user can act on it without rereading the conversation: the answer, result, or needed action first; numbered steps; a one-line position in multi-step work; visible results and plain failure reports; one issue at a time; ranked lists of at most five items per group with the remainder counted; estimates in concrete units; and one owned next action last. User instructions, the host, and a playbook's output contract take precedence. Explanations and option requests keep their full content. This supersedes D47's removal of response-style advice from the entry; the rest of D47's compact shared contract is unchanged.
+
+The rules adapt the output rules of the external `i-have-adhd` skill, without its ADHD terminology, mode switch, or lists of forbidden phrases. Its destructive-action, debug-spiral, and clarifying-question exceptions were left out because the host, the Approval rule, Question the premise, and the Tools section already cover them. Three rules changed. The first line may be an answer or result, because most replies report work instead of handing the user a task. Estimates are shaped only when one is given, and are not volunteered. A capped list states how many items remain instead of withholding them silently.
+
+The section sits in the entry, not a reference: every reply needs it, so a reference would be read on every task.
+
+Approval: the user asked for the skill's core concept in the base of mstack with a line-by-line breakdown, then approved the sketch through `question` with "Approve".
+
 ## Upstream differences that are not new commitments
 
 The original adaptation condensed the upstream principle set and omitted full Orchestrate and Autopilot protocols and a simulator-cleanup workflow. D91 through D94 add worktree workflows independently. Those are observed coverage differences, not prohibitions or promises to port them later. Review upstream additions against the decisions above instead of treating parity as the acceptance criterion. Arena is explicitly deferred.
 
 ## Validation and cutover snapshot
+
+2026-11-28, D107 against `1cb998c`: the bundle validator found one skill and 102 Markdown files. Formatting and `git diff --check` passed. Three fresh OpenCode evaluators each wrote replies to the same four scenarios: a mid-task status report, a failing test, an options request, and a time-estimate request. `ses_ddd7c6159ffemzkTJMYLG51ViV` read the entry at `1cb998c`. `ses_ddd7c6a6bffekt5MGvSaUnCWhl` read the first working-tree text and `ses_ddd7bd3ccffePINOp9a2fEkgBs` read the final text.
+
+With the section, the replies opened with the result, stated the position in one line, reported the failure as location, expected and observed result, cause, and fix, showed three ranked options with the recommendation first and counted the four left out, and gave an estimate in days with the condition that changes it. Without the section, the replies opened by naming the playbook, showed every option in a table, and declined to estimate. The first working-tree text numbered a list that was not a procedure, so the Steps rule now covers only the steps of a procedure. The final text did not repeat that.
+
+Limits: one run per version, single-turn replies only, and no playbook output contract was exercised. The two estimates with the section differed for the same facts, 1 to 2 days and 2 to 3 days, so the rule fixes the form of an estimate, not its accuracy.
 
 2026-11-23, D106 against `7ebd732`: the bundle validator found one skill and 102 Markdown files. Formatting, `git diff --check`, and the `#scheduled-checks` fragment from both callers passed. Before the change, a spike in session `ses_df53b66ebffeRCb7khyNP7fZfY` created, listed, and deleted an automation. A model-free `every` script kept its state across two runs, stopped itself, and prompted the idle creating session on schedule. A one-shot `prompt` arrived in the idle session on time and ran `scripts/pr.ts checks` without a permission prompt. PR #16 in this repository has no CI, so that check never saw a pending result. Restart survival was not observed: the user directed "assume it worked" before the test automation was due, and it was deleted unfired.
 
