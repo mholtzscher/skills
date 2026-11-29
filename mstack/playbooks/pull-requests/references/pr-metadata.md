@@ -28,7 +28,7 @@ A compact visual outline of the change, using the requirements below.
 [Captured media and any evidence gaps, following the visual-evidence guidance.]
 ```
 
-Use `- None.` under Special things to note when appropriate.
+List at most three flat, one-sentence bullets under Special things to note, or `- None.` Put contract, schema, and behavior detail in the Change outline and test details in Verification.
 
 For visible output or interaction changes, read [visual evidence](../../../references/visual-evidence.md) for the required media and publication checks. Omit the Visual evidence subsection when no such behavior changes.
 
@@ -43,6 +43,8 @@ Include only the views that explain this PR, ordered for narrative:
 - a shallow file tree showing changed responsibilities
 - React component tree changes, including important hooks, state, and package boundaries
 - call-tree, call-stack, control-flow, or data-flow changes
+
+Give each changed boundary its own view, drawn from real code, fields, routes, or paths. A `diff` block of paraphrased sentences is a changelog, not a shape.
 
 Prefer focused `diff` blocks for edits to an existing shape; show the complete target shape when most of it is new or when diff notation would obscure ownership or order.
 

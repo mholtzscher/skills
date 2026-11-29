@@ -543,6 +543,14 @@ Approval: after a spike in this session, the user approved the sketch through `q
 
 Accepted 2026-11-28. Add a Replies section to `SKILL.md` between the shared rules and the principles. It shapes every reply so the user can act on it without rereading the conversation: the answer, result, or needed action first; numbered steps; a one-line position in multi-step work; visible results and plain failure reports; one issue at a time; ranked lists of at most five items per group with the remainder counted; estimates in concrete units; and one owned next action last. User instructions, the host, and a playbook's output contract take precedence. Explanations and option requests keep their full content. This supersedes D47's removal of response-style advice from the entry; the rest of D47's compact shared contract is unchanged.
 
+### D108: Bound PR special notes and scale the change outline
+
+Accepted 2026-11-29. Special things to note holds at most three flat, one-sentence bullets; contract, schema, and behavior detail goes to the Change outline and test details to Verification. The Change outline gives each changed boundary its own view, drawn from real code, fields, routes, or paths, and a `diff` block of paraphrased sentences does not count. This refines D35's visual outline requirement.
+
+Evidence: in mholtzscher/hearth #417–#459, Special was longer than the Change outline in 19 of 27 templated PRs, and outline code stayed between 4 and 42 lines whether a PR changed 1 file or 108.
+
+Approval: the user proposed both hypotheses, reviewed the measurements, and chose the smallest change with "Do it".
+
 The rules adapt the output rules of the external `i-have-adhd` skill, without its ADHD terminology, mode switch, or lists of forbidden phrases. Its destructive-action, debug-spiral, and clarifying-question exceptions were left out because the host, the Approval rule, Question the premise, and the Tools section already cover them. Three rules changed. The first line may be an answer or result, because most replies report work instead of handing the user a task. Estimates are shaped only when one is given, and are not volunteered. A capped list states how many items remain instead of withholding them silently.
 
 The section sits in the entry, not a reference: every reply needs it, so a reference would be read on every task.
