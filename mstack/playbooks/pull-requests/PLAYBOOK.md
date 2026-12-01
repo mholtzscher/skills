@@ -40,8 +40,9 @@ Read [PR targeting](references/pr-targeting.md). This workflow is read-only.
 1. Collect unresolved inline review threads with the [helpers](../../scripts/README.md). Retain repository/PR/head, thread IDs, comment IDs, authors, URLs, and file/line references. Explicitly report incomplete retrieval.
 2. Inspect the relevant code at the PR revision and applicable contracts. If the local checkout differs, distinguish proposed local fixes from the published behavior rather than conflating them.
 3. Classify each thread as **valid**, **invalid**, **already addressed**, or **unclear**. Distinguish defects from preferences and non-actionable chatter; check duplicate, outdated, and superseded claims.
-4. Explain the concrete evidence and consequence. Show the smallest proposed change as a focused diff when useful. A bot's confident phrasing is not proof.
-5. Present grouped verdicts, retaining IDs and identity for the next step. Ask for agreement through `question`.
+4. For each valid defect, judge whether a user would hit it. Trace the triggering condition to real entry points, inputs, configuration, and callers at the PR revision. Rate it **reachable** (an ordinary path triggers it), **edge case** (it needs an unusual but supported input, state, or timing), or **theoretical** (no current caller or input reaches it; it needs a future change or a broken contract). Cite the path that reaches it or the guard that blocks it. Rate likelihood separately from severity: a theoretical defect with severe consequences can still merit a fix.
+5. Explain the concrete evidence and consequence. Show the smallest proposed change as a focused diff when useful. A bot's confident phrasing is not proof.
+6. Present grouped verdicts with each valid defect's likelihood, retaining IDs and identity for the next step. Ask for agreement through `question`; agreement may fix a valid defect or decline it as won't-fix.
 
 Do not react, reply, resolve threads, or modify code here. Suggest [fix](#fix-agreed-feedback) for agreed outcomes; preserve unclear/unapproved items as pending.
 
@@ -55,6 +56,7 @@ Read [PR targeting](references/pr-targeting.md).
 4. Until required media is linked from the PR and accessible to reviewers, delivery is incomplete, even when attaching evidence is prohibited. Only after successful validation and delivery, update settled outcomes:
    - Fixed and published: react `+1` to evaluated comments and resolve the thread.
    - Agreed invalid: react `-1` and resolve.
+   - Agreed won't-fix (a valid defect the user declined, such as a theoretical one): react `-1` and resolve.
    - Already addressed in the published revision: react `+1` and resolve.
    - Unclear, unapproved, or not actually addressed: leave untouched.
 5. Use `gh api repos/OWNER/REPO/pulls/comments/COMMENT_ID/reactions` with the agreed content and GraphQL `resolveReviewThread` with the stored thread ID. Check existing reactions where needed to avoid duplicate writes. Validation or delivery failure blocks all reaction/resolution writes for this invocation.

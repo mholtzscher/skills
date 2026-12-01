@@ -557,6 +557,12 @@ The section sits in the entry, not a reference: every reply needs it, so a refer
 
 Approval: the user asked for the skill's core concept in the base of mstack with a line-by-line breakdown, then approved the sketch through `question` with "Approve".
 
+### D109: Rate the likelihood of valid feedback in triage
+
+Accepted 2026-12-01. Triage rates each valid defect **reachable**, **edge case**, or **theoretical** by tracing its triggering condition to real callers, inputs, and configuration, and cites the path or guard that decides it. Likelihood is an attribute of a valid verdict, not a fifth verdict, so the verdict set and its reactions stay stable; it is rated separately from severity. Agreement may decline a valid defect as won't-fix, and the fix workflow reacts `-1` and resolves it after successful delivery, as for agreed invalid feedback. This extends D06's triage and feedback-fix rules; read-only triage, agreement, and publish-before-resolve ordering are unchanged.
+
+Approval: the user asked triage to judge whether a reported issue would occur for a user or is theoretical only, then chose the won't-fix reaction rule over leaving declined threads open.
+
 ## Upstream differences that are not new commitments
 
 The original adaptation condensed the upstream principle set and omitted full Orchestrate and Autopilot protocols and a simulator-cleanup workflow. D91 through D94 add worktree workflows independently. Those are observed coverage differences, not prohibitions or promises to port them later. Review upstream additions against the decisions above instead of treating parity as the acceptance criterion. Arena is explicitly deferred.
