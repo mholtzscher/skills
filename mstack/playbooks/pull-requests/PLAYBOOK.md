@@ -56,10 +56,10 @@ Read [PR targeting](references/pr-targeting.md).
 4. Until required media is linked from the PR and accessible to reviewers, delivery is incomplete, even when attaching evidence is prohibited. Only after successful validation and delivery, update settled outcomes:
    - Fixed and published: react `+1` to evaluated comments and resolve the thread.
    - Agreed invalid: react `-1` and resolve.
-   - Agreed won't-fix (a valid defect the user declined, such as a theoretical one): react `-1` and resolve.
+   - Agreed won't-fix (a valid defect the user declined, such as a theoretical one): reply in the thread with the agreed likelihood and the cited path or guard, then resolve. Do not react.
    - Already addressed in the published revision: react `+1` and resolve.
    - Unclear, unapproved, or not actually addressed: leave untouched.
-5. Use `gh api repos/OWNER/REPO/pulls/comments/COMMENT_ID/reactions` with the agreed content and GraphQL `resolveReviewThread` with the stored thread ID. Check existing reactions where needed to avoid duplicate writes. Validation or delivery failure blocks all reaction/resolution writes for this invocation.
+5. Use `gh api repos/OWNER/REPO/pulls/comments/COMMENT_ID/reactions` with the agreed content, `gh api repos/OWNER/REPO/pulls/PR/comments/COMMENT_ID/replies` for won't-fix replies, and GraphQL `resolveReviewThread` with the stored thread ID. Check existing reactions and replies where needed to avoid duplicate writes. Validation or delivery failure blocks all reaction, reply, and resolution writes for this invocation.
 6. Report partial GitHub-write failures with exact IDs and successful/failed actions. Retry only incomplete authorized operations; do not undo published code to compensate for a metadata failure.
 7. After a code publication, start the [read-only watcher](#watch). No code publication means no new watcher. Unlike a feature/spec coding playbook, this feedback operation does not silently become an autonomous CI-repair loop.
 

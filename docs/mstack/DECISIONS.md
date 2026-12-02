@@ -559,9 +559,9 @@ Approval: the user asked for the skill's core concept in the base of mstack with
 
 ### D109: Rate the likelihood of valid feedback in triage
 
-Accepted 2026-12-01. Triage rates each valid defect **reachable**, **edge case**, or **theoretical** by tracing its triggering condition to real callers, inputs, and configuration, and cites the path or guard that decides it. Likelihood is an attribute of a valid verdict, not a fifth verdict, so the verdict set and its reactions stay stable; it is rated separately from severity. Agreement may decline a valid defect as won't-fix, and the fix workflow reacts `-1` and resolves it after successful delivery, as for agreed invalid feedback. This extends D06's triage and feedback-fix rules; read-only triage, agreement, and publish-before-resolve ordering are unchanged.
+Accepted 2026-12-01. Triage rates each valid defect **reachable**, **edge case**, or **theoretical** by tracing its triggering condition to real callers, inputs, and configuration, and cites the path or guard that decides it. Likelihood is an attribute of a valid verdict, not a fifth verdict, so the verdict set and its reactions stay stable; it is rated separately from severity. Agreement may decline a valid defect as won't-fix. After successful delivery, the fix workflow replies in the thread with the agreed likelihood and the cited path or guard, then resolves it without a reaction: `-1` would read as invalid and `+1` as fixed. This extends D06's triage and feedback-fix rules and adds thread replies to the fix workflow's GitHub writes; read-only triage, agreement, and publish-before-resolve ordering are unchanged.
 
-Approval: the user asked triage to judge whether a reported issue would occur for a user or is theoretical only, then chose the won't-fix reaction rule over leaving declined threads open.
+Approval: the user asked triage to judge whether a reported issue would occur for a user or is theoretical only, then chose to settle declined threads instead of leaving them open. The user rejected a `-1` reaction for won't-fix and chose "resolve with comment" through `question`.
 
 ## Upstream differences that are not new commitments
 
