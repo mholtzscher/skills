@@ -11,7 +11,7 @@ Select the matching playbook and briefly name it. Playbooks define procedures; p
 
 Track the playbook’s completion conditions in a checklist. If no playbook fits, define a task-specific checklist with an explicit deliverable and stopping condition.
 
-For delegation or independent review, read [orchestration](references/orchestration.md). When the `mstack-run` agent is advertised, read [thread and executor](references/orchestration.md#thread-and-executor) before starting work; the root session sends code changes to that executor and read-only digging to workers.
+For delegation or independent review, read [orchestration](references/orchestration.md). When the `mstack-executor` agent is advertised, read [thread and executor](references/orchestration.md#thread-and-executor) before starting work; the root session sends code changes to that executor and read-only digging to workers.
 
 If an explicit `@mstack` invocation cannot load this entry, report that rather than substituting another skill.
 
