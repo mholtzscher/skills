@@ -12,7 +12,7 @@ Mstack organizes engineering work through a single requested workflow.
 
 **Thread:** The session the user talks to, short or long, on one project or several. When work is split, it gets approval and dispatches the executor.
 
-**Executor:** The `mstack-run` subagent that carries out approved work, owning one coding contract from approval to report.
+**Executor:** The `mstack-executor` subagent that carries out approved work, owning one coding contract from approval to report.
 
 **Worker:** A leaf agent the thread or the executor starts.
 

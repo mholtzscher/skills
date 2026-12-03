@@ -57,7 +57,7 @@ Delegation is selective, with one writer for coupled implementation and OpenCode
 - Bun for the bundled PR, decision-log, and docs-audit helpers. See [script usage](scripts/README.md).
 - Project tools for verification, plus browser or terminal tools when the behavior needs them.
 
-With an `mstack-run` agent configured, approved or agreed code changes run in that [executor](references/orchestration.md#thread-and-executor) and read-only digging runs in workers, while your session keeps planning and questions, unless you ask for it to be done in your session. Read [orchestration](references/orchestration.md) for delegation and [history](references/history.md) for session retrieval. External specialist skills remain separate installations. Mstack has no workflow-tools dependency and supplies no durable scheduler.
+With an `mstack-executor` agent configured, approved or agreed code changes run in that [executor](references/orchestration.md#thread-and-executor) and read-only digging runs in workers, while your session keeps planning and questions, unless you ask for it to be done in your session. Read [orchestration](references/orchestration.md) for delegation and [history](references/history.md) for session retrieval. External specialist skills remain separate installations. Mstack has no workflow-tools dependency and supplies no durable scheduler.
 
 ## Maintain
 

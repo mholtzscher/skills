@@ -18,7 +18,7 @@ dispatch, what the brief contains, and how you handle the run.
 Give read-only digging, such as investigation, review, and measurement, to
 workers and keep their reduced findings. Once a code change is approved or
 agreed, including a prototype, performance change, or PR-feedback fix, dispatch
-it with `subagent` and `agent: "mstack-run"`, whatever its size. You do neither
+it with `subagent` and `agent: "mstack-executor"`, whatever its size. You do neither
 yourself unless the user explicitly chooses to have it done here. After
 dispatching, tell the user what you launched and its session ID, and end your
 turn.

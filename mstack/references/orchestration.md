@@ -6,7 +6,7 @@ The root (lead) owns intent, the goal, architecture, task decomposition, integra
 
 ## Thread and executor
 
-When OpenCode advertises the `mstack-run` agent, work splits across the **thread**, the root session the user talks to; the **executor**, an `mstack-run` subagent of that root; and **workers**, the leaf agents either one starts. Without that agent, and in any session that is itself a subagent, one session does the whole task under the rest of this reference.
+When OpenCode advertises the `mstack-executor` agent, work splits across the **thread**, the root session the user talks to; the **executor**, an `mstack-executor` subagent of that root; and **workers**, the leaf agents either one starts. Without that agent, and in any session that is itself a subagent, one session does the whole task under the rest of this reference.
 
 ### When to dispatch
 
