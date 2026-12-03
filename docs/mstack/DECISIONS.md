@@ -567,19 +567,20 @@ Approval: the user asked triage to judge whether a reported issue would occur fo
 
 Not accepted. Move an entry into the accepted decisions with its approval when the user adopts it.
 
-### P01: Split coding work between a thread and an executor
+### P01: Move changes and read-only work out of the thread
 
-Drafted 2026-12-02 on branch `mstack-run-split`. Keep one mstack skill and let two agents each own half: the primary `mstack` agent handles intake, planning, approval, conversation, and every user question; an `mstack-executor` subagent executes an approved coding contract through delivery and starts its own leaf workers. When `mstack-executor` is advertised, the root thread keeps its context clean unless the user explicitly chooses otherwise: every approved or agreed code change goes to the executor whatever its size (Feature, Bug fix, Refactoring, Spec implementation, Prototype and visual parity, Performance, and agreed PR feedback), and read-only work (investigation, forensics, measurement, review, Interrogate, Blast radius, PR feedback triage, Recall) goes to leaf workers that the thread starts, one per slice. [Thread and executor](../../mstack/references/orchestration.md#thread-and-executor) holds the dispatch rule, handoff brief, and run mechanics. Without the `mstack-executor` agent, behavior is unchanged. Agent drafts are in [agents/](agents/); they are host configuration, outside the installable bundle (D13, D29).
+Drafted 2026-12-02 on branch `mstack-run-split`. Keep one mstack skill and split a session's work three ways: the primary `mstack` agent, the thread, keeps intake, planning, approval, conversation, and every user question; an `mstack-executor` subagent carries out each approved or agreed change and starts its own leaf workers; and read-only work goes to leaf workers that the thread starts. The purpose is to keep the thread's context clean. [Thread and executor](../../mstack/references/orchestration.md#thread-and-executor) holds the dispatch rule, what the thread may still write, the handoff brief, and run mechanics. Without the `mstack-executor` agent, behavior is unchanged. Agent drafts are in [agents/](agents/); they are host configuration, outside the installable bundle (D13, D29).
 
 If accepted, it would:
 
-- revise D07 for the thread when `mstack-executor` is advertised: that delegation becomes required rather than selective, taking precedence over orchestration's Delegation gate and over playbook directions to implement or investigate directly, including D105's inline narrow How and Why paths;
-- run the Watch that follows an agreed feedback fix (D06, D106) inside the executor's turn;
-- except dispatched runs from D106: the executor waits for CI inside its turn, because an automation would require ending the turn and waking the thread;
+- revise D07 for the thread: delegation becomes required rather than selective, taking precedence over orchestration's Delegation gate and over playbook directions to implement, write, publish, or investigate directly. This includes D105's inline narrow How and Why paths, domain modeling's inline glossary updates (D18), and Reflect's direct parent edits;
+- revise D106: the executor waits for CI and runs a following Watch inside its turn, and a standalone Watch is one worker that waits inside its turn, because an automation requires ending the turn;
 - replace D91's session move inside a dispatched run with work by absolute path;
 - correct orchestration's statement that a running child cannot be steered.
 
-Requires OpenCode 2.4.4 or later with `experimental.codemode_agents: true` and `experimental.subagent_depth: 2`. Source reading of OpenCode v2.4.4 `tool/plugin/subagent.ts` and `session/session.ts` shows that a follow-up to a running child is delivered as a steer. Rationale: keep the user's session small and responsive while one context owns execution. Approval so far: the user approved drafting on a branch for review and a trial on one real feature; on the same date the user decided that the thread always dispatches the four coding contracts, then that prototypes, performance work, agreed feedback fixes, investigation, other read-only digging, and standalone reviews also leave the thread.
+Deferred: an executor that goes idle without a report can stall the thread, tracked in mholtzscher/skills#21.
+
+Requires OpenCode 2.4.4 or later with `experimental.codemode_agents: true` and `experimental.subagent_depth: 2`. Source reading of OpenCode v2.4.4 `tool/plugin/subagent.ts` and `session/session.ts` shows that a follow-up to a running child is delivered as a steer. Approval so far: the user approved drafting on a branch for review and a trial on one real feature; on the same date the user decided that the thread always dispatches coding contracts, then that read-only digging and standalone reviews leave the thread, then that every change goes to the executor.
 
 ## Upstream differences that are not new commitments
 

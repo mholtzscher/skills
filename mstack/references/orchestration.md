@@ -12,20 +12,21 @@ When OpenCode advertises the `mstack-executor` agent, work splits across the **t
 
 The thread moves the work out so that its own context stays clean. The user's explicit choice wins, such as "do it here". Dispatch only from the root, because the executor's workers use the remaining subagent depth.
 
-- **Code changes go to the executor,** whatever their size, alone or inside an Autonomous run: every approved Feature, Bug fix, Refactoring, Spec implementation, Prototype or visual-parity, and Performance contract, and every agreed PR-feedback fix. Each playbook's approval or agreement point stays in the thread. Evidence that needs new code, derived analysis files, or a stateful experiment is also an executor contract once approved: the executor produces it in the isolated or otherwise approved target, reports, and stops.
-- **Read-only work goes to the thread's workers:** investigation, How, Why, and exploration digging, forensics, performance measurement, standalone review, Interrogate, Blast radius, PR feedback triage, and Recall. Use the explorer, reviewer, and researcher roles, and a tester where existing checks, a reproduction, or a measurement must run. The thread keeps their reduced findings. It reads code, logs, or diffs itself only to brief them and to check a finding it will rely on or report. Reviews stay report-only, and a multi-model panel still needs distinct models.
+- **Every change goes to the executor.** An approved or agreed change to files, Git state, or a pull request is an executor contract, whatever its size and whichever playbook it comes from, alone or inside an Autonomous run. That includes implementation, cleanup, docs, standards, and skill edits, rebases, writing Arena or Swarm runs, publication, merging, stacks, and tidying. Whatever approval or agreement the playbook already requires stays in the thread. Evidence that needs new code, derived analysis files, or a stateful experiment is a contract too: the executor produces it in the approved or isolated target, reports, and stops.
+- **The thread writes only** its checkpoint, notes, explanatory artifacts for the user, and any decision trail outside a dispatched run, all outside tracked files. The one exception is the proposal that planning is drafting or refining, which it leaves uncommitted.
+- **Read-only digging goes to the thread's workers,** such as investigation, How, Why, exploration, forensics, performance measurement, standalone review, Interrogate, Blast radius, PR feedback triage, Inspect checks, Watch, and Recall. Use the explorer, reviewer, and researcher roles, and a tester where existing checks, a reproduction, or a measurement must run. The thread keeps their reduced findings. It reads code, logs, or diffs itself only to brief them and to check a finding it will rely on or report. Reviews stay report-only, and a multi-model panel still needs distinct models. A Watch is one worker that waits inside its turn, in place of [scheduled checks](#scheduled-checks).
 - **Wide sweeps stay flat:** the thread starts one worker per bounded slice and reconciles their findings. Its workers start no agents of their own.
 
-For the thread, this section takes precedence over the [Delegation gate](#delegation-gate) and over a playbook's direction to implement or investigate directly, and it makes this delegation required rather than optional.
+For the thread, this section takes precedence over the [Delegation gate](#delegation-gate) and over any direction in the entry or a playbook to implement, write, publish, or investigate directly, and it makes this delegation required rather than optional.
 
 ### Ownership
 
-| Thread                                                      | Executor                                                                                |
-| ----------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Intake, grilling, planning, and approval or agreement       | Each dispatched contract: its playbook's steps from approval or agreement to completion |
-| Briefing its read-only workers and keeping their findings   | Its own explorers, writers, testers, and reviewers                                      |
-| Explanation, every question and reply to the user, relaying | Questions and one report to the thread                                                  |
-| The task checkpoint, and work this section does not move    | The worktree or isolated target, branch, PR, decision trail, and run record             |
+| Thread                                                      | Executor                                                           |
+| ----------------------------------------------------------- | ------------------------------------------------------------------ |
+| Intake, grilling, planning, and approval or agreement       | Each dispatched contract, from approval or agreement to completion |
+| Briefing its read-only workers and keeping their findings   | Its own explorers, writers, testers, and reviewers                 |
+| Explanation, every question and reply to the user, relaying | Questions and one report to the thread                             |
+| The task checkpoint                                         | The contract's targets, decision trail, and run record             |
 
 During a dispatched run the executor is the lead that this reference calls the root; user dialogue and the approval gate stay with the thread. For a bug, the thread diagnoses through its workers and gets the fix approved.
 
@@ -33,10 +34,10 @@ During a dispatched run the executor is the lead that this reference calls the r
 
 The executor starts without the conversation. Include:
 
-- **Contract:** the playbook, the approved sketch or spec in full or as an absolute path, and the user's approval in their words. For PR feedback, the contract is the agreed verdicts with their evidence, thread and comment IDs, and PR identity; this brief, quoting the agreement, is the confirmed handoff that the fix procedure requires.
-- **Target:** the repository's absolute path, base branch and revision, and any existing branch, worktree, and PR to continue.
+- **Contract:** the playbook, the approved sketch or spec in full or as an absolute path, and the user's approval in their words; where the playbook needs no proposal, the request or agreed selection in their words. For PR feedback, the contract is the agreed verdicts with their evidence, thread and comment IDs, and PR identity; this brief, quoting the agreement, is the confirmed handoff that the fix procedure requires.
+- **Target:** the repository's absolute path, base branch and revision, and any existing branch, worktree, and PR to continue; for files outside a repository, their paths.
 - **Acceptance:** done criteria and the exact check commands.
-- **Authority:** yes or no for each of commit, push, PR, required-CI repair, review-thread writes, and merge, plus the user's restrictions.
+- **Authority:** yes or no for each of commit, push, PR, required-CI repair, review-thread writes, branch or worktree removal, and merge, plus the user's restrictions.
 - **Context:** settled decisions, findings with source pointers (including any reproduction or measurement commands, revisions, and artifact paths), what is out of scope, and any models or review panel the user asked for.
 - **Settled in advance:** whatever would otherwise stop the run, found by reading the project's hook configuration and setup instructions: hooks needing approval, ignored files to copy, uncommitted files to carry into the worktree, and new doc files. For an uncommitted spec, say whether the executor commits its copy; that copy then becomes the progress record.
 - **Long runs:** budget or deadline, and absolute paths for the run record and any decision trail.
@@ -45,10 +46,10 @@ The executor starts without the conversation. Include:
 
 The executor treats the brief as its approved assignment and reuses that approval. A missing contract, approval, or authority is a question for the thread.
 
-- Work in the prepared worktree or isolated target by absolute path and command working directory. This replaces the session move in workspace preparation.
+- Work in the prepared worktree or other approved target by absolute path and command working directory. This replaces the session move in workspace preparation.
 - Start workers as the executor's agent definition describes, in place of `subagent`.
 - Wait for required CI, and run any Watch the playbook starts, inside the current turn, with a bounded shell loop over the `checks` helper, in place of [scheduled checks](#scheduled-checks). Run the loop inside a long-timeout `execute`. An automation needs the turn to end, which hands control back to the thread early.
-- Merge only on the brief's authority, through Advanced delivery. Return branch and worktree cleanup offers to the thread.
+- Merge, through Advanced delivery, and remove branches or worktrees only on the brief's authority. Return cleanup offers to the thread.
 - Wherever a procedure asks the user, end the turn with a question.
 
 End the turn only with a message whose first line is `complete`, `incomplete`, or `question`:
@@ -61,11 +62,11 @@ End the turn only with a message whose first line is `complete`, `incomplete`, o
 - Record the executor's `sessionID` in the task checkpoint when there is one, and always preserve it in compaction summaries.
 - Leave the executor's worktree, branch, run record, and decision trail to the executor; read-only inspection is fine. Wait for its completion notification. A notification that starts with none of the three first-line words above means the run is still going: keep waiting.
 - **Question:** answer from the conversation when the user already decided it; otherwise ask through `question`. A materially changed outcome goes through approval again. Send the answer to the same `sessionID`. The executor keeps its context; its earlier workers are closed.
-- **Report:** confirm the claimed published head and required-check state read-only before relaying it. Send unmet criteria back to the same `sessionID`.
+- **Report:** confirm any claimed published head and required-check state read-only before relaying it. Send unmet criteria back to the same `sessionID`.
 - **Steer:** send a follow-up to the running `sessionID`. It arrives between the executor's tool calls, so it can wait for the current stage to finish.
 - **Pause:** send a pause follow-up; the executor stops launching work and reports `incomplete`, with the state Pause lists in the report and in the run record when there is one. To stop it at once, use `tools.opencode.session.interrupt` when advertised. An interrupted run sends no report, so inspect the worktree and treat unfinished state as unknown.
 - **Resume:** check the worktree and head, then continue the recorded `sessionID`. A replacement executor needs the full brief plus prior evidence, after the previous writer is confirmed stopped.
-- **Later work** on a branch an executor owns, such as agreed feedback, preferably continues that executor with a new contract and authority.
+- **Later work** on a branch an executor owns, such as agreed feedback or a merge, preferably continues that executor with a new contract and authority.
 
 ### Records
 

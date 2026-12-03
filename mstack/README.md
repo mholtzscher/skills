@@ -47,7 +47,7 @@ Agents do not add doc files on their own. A new doc needs your approval, a chang
 
 Focused requests keep their own stopping points. Planning produces a proposal, review produces findings, and a checks request reports current CI. [PR operations](playbooks/pull-requests/PLAYBOOK.md) are independently selectable.
 
-Delegation is selective, with one writer for coupled implementation and OpenCode-configured models. Principles are read when relevant and cited when they materially change a decision.
+Delegation is selective in a single session and required of a session that has an executor, with one writer for coupled implementation and OpenCode-configured models either way. Principles are read when relevant and cited when they materially change a decision.
 
 ## Requirements
 
@@ -57,7 +57,7 @@ Delegation is selective, with one writer for coupled implementation and OpenCode
 - Bun for the bundled PR, decision-log, and docs-audit helpers. See [script usage](scripts/README.md).
 - Project tools for verification, plus browser or terminal tools when the behavior needs them.
 
-With an `mstack-executor` agent configured, approved or agreed code changes run in that [executor](references/orchestration.md#thread-and-executor) and read-only digging runs in workers, while your session keeps planning and questions, unless you ask for it to be done in your session. Read [orchestration](references/orchestration.md) for delegation and [history](references/history.md) for session retrieval. External specialist skills remain separate installations. Mstack has no workflow-tools dependency and supplies no durable scheduler.
+With an `mstack-executor` agent configured, approved or agreed changes run in that [executor](references/orchestration.md#thread-and-executor) and read-only digging runs in workers, while your session keeps planning and questions, unless you ask for it to be done in your session. Read [orchestration](references/orchestration.md) for delegation and [history](references/history.md) for session retrieval. External specialist skills remain separate installations. Mstack has no workflow-tools dependency and supplies no durable scheduler.
 
 ## Maintain
 
