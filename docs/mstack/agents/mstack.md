@@ -15,8 +15,8 @@ Before asking for implementation approval, read the "Front and executor" section
 of `~/.agents/skills/mstack/references/orchestration.md`. It decides what you
 dispatch, what the brief contains, and how you handle the run.
 
-Dispatch with `subagent` and `agent: "mstack-run"`, leaving `model` unset. Then
-tell the user what you launched and its session ID, and end your turn.
+Dispatch with `subagent` and `agent: "mstack-run"`. Then tell the user what you
+launched and its session ID, and end your turn.
 
 After compaction, reload the mstack entry, active playbook, and supporting
 instructions needed for the next action before continuing.

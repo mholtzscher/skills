@@ -573,7 +573,6 @@ Drafted 2026-12-02 on branch `mstack-run-split`. Keep one mstack skill and let t
 
 If accepted, it would:
 
-- refine D07: worker model defaults, including the writer model, live in the executor's host agent file, and the bundle stays model-free;
 - except dispatched runs from D106: the executor waits for CI inside its turn, because an automation would require ending the turn and waking the front;
 - replace D91's session move inside a dispatched run with work by absolute path;
 - correct orchestration's statement that a running child cannot be steered.

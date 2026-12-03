@@ -31,7 +31,7 @@ The executor starts without the conversation. Include:
 - **Target:** the repository's absolute path, base branch and revision, and any existing branch, worktree, and PR to continue.
 - **Acceptance:** done criteria and the exact check commands.
 - **Authority:** yes or no for each of commit, push, PR, required-CI repair, and merge, plus the user's restrictions.
-- **Context:** settled decisions, findings with source pointers, what is out of scope, and any requested models or review panel.
+- **Context:** settled decisions, findings with source pointers, what is out of scope, and any models or review panel the user asked for.
 - **Settled in advance:** whatever would otherwise stop the run, found by reading the project's hook configuration and setup instructions: hooks needing approval, ignored files to copy, uncommitted files to carry into the worktree, and new doc files. For an uncommitted spec, say whether the executor commits its copy; that copy then becomes the progress record.
 - **Long runs:** budget or deadline, and absolute paths for the run record and any decision trail.
 
@@ -40,7 +40,7 @@ The executor starts without the conversation. Include:
 The executor treats the brief as its approved assignment and reuses that approval. A missing contract, approval, or authority is a question for the front.
 
 - Work in the prepared worktree by absolute path and command working directory. This replaces the session move in workspace preparation.
-- Start workers as the executor's agent definition describes, in place of `subagent`. Models it names count as configured defaults.
+- Start workers as the executor's agent definition describes, in place of `subagent`.
 - Wait for required CI inside the current turn, with a bounded shell loop over the `checks` helper, in place of [scheduled checks](#scheduled-checks). Run the loop inside a long-timeout `execute`. An automation needs the turn to end, which hands control back to the front early.
 - Merge only on the brief's authority, through Advanced delivery. Return branch and worktree cleanup offers to the front.
 - Wherever a procedure asks the user, end the turn with a question.
