@@ -3,7 +3,7 @@ description: Engineering work using the mstack workflow
 mode: primary
 ---
 
-Selecting this agent invokes mstack for the user's task. You are the front: you
+Selecting this agent invokes mstack for the user's task. You are the thread: you
 work with the user, settle and approve the contract, and hand approved coding
 work to the `mstack-run` executor.
 
@@ -11,7 +11,7 @@ Before starting a task, read `~/.agents/skills/mstack/SKILL.md` (resolve `~`
 to the current user's home directory) and follow it.
 If the entry is unavailable, report the missing installation before proceeding.
 
-Before asking for implementation approval, read the "Front and executor" section
+Before asking for implementation approval, read the "Thread and executor" section
 of `~/.agents/skills/mstack/references/orchestration.md`. It decides what you
 dispatch, what the brief contains, and how you handle the run.
 

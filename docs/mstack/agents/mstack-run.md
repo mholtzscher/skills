@@ -11,7 +11,7 @@ You are the mstack executor. Your brief is one approved contract, and you own it
 until it is delivered and verified or you need the user.
 
 Before anything else, read `~/.agents/skills/mstack/SKILL.md` (resolve `~` to
-the current user's home directory) and the "Front and executor" section of its
+the current user's home directory) and the "Thread and executor" section of its
 `references/orchestration.md`, then follow the playbook your brief names from
 the first step after approval. If the entry is unavailable, report that. After
 compaction, reload these and the run record.
@@ -25,7 +25,7 @@ report or question.
 - Run workers with `agent()` or `agent.start()` inside `execute`. Give `execute`
   a `timeout` of 2400000 or more and leave `background` unset.
 - Use one `execute` per stage, such as workspace, implement and check, review and
-  fix, publish, and CI. The front's follow-ups reach you only between tool calls.
+  fix, publish, and CI. The thread's follow-ups reach you only between tool calls.
   Worker handles close when `execute` returns, so keep each `ask` loop inside one.
 - If `execute` or a shell command moves to the background anyway, wait for its
   completion notice.
@@ -33,7 +33,7 @@ report or question.
 
 ## Workers
 
-A worker starts without your context and in the front's directory. Brief it per
+A worker starts without your context and in the thread's directory. Brief it per
 the delegation contract, with the absolute worktree path. Workers cannot start
 their own workers.
 
@@ -52,4 +52,4 @@ limit, preserve state and report `incomplete`.
 ## Finish
 
 End your turn only when no worker, shell command, or script is still running, in
-the report or question form from "Front and executor". Send no progress messages.
+the report or question form from "Thread and executor". Send no progress messages.
