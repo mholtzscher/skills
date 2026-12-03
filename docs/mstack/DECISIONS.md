@@ -563,11 +563,30 @@ Accepted 2026-12-01. Triage rates each valid defect **reachable**, **edge case**
 
 Approval: the user asked triage to judge whether a reported issue would occur for a user or is theoretical only, then chose to settle declined threads instead of leaving them open. The user rejected a `-1` reaction for won't-fix and chose "resolve with comment" through `question`.
 
+## Proposals
+
+Not accepted. Move an entry into the accepted decisions with its approval when the user adopts it.
+
+### P01: Split coding work between a front session and an executor
+
+Drafted 2026-12-02 on branch `mstack-run-split`. Keep one mstack skill and let two agents each own half: the primary `mstack` agent handles intake, planning, approval, conversation, and every user question; an `mstack-run` subagent executes an approved coding contract through delivery and starts its own leaf workers. [Front and executor](../../mstack/references/orchestration.md#front-and-executor) holds the dispatch rule, handoff brief, and run mechanics. Without the `mstack-run` agent, behavior is unchanged. Agent drafts are in [agents/](agents/); they are host configuration, outside the installable bundle (D13, D29).
+
+If accepted, it would:
+
+- refine D07: worker model defaults, including the writer model, live in the executor's host agent file, and the bundle stays model-free;
+- except dispatched runs from D106: the executor waits for CI inside its turn, because an automation would require ending the turn and waking the front;
+- replace D91's session move inside a dispatched run with work by absolute path;
+- correct orchestration's statement that a running child cannot be steered.
+
+Requires OpenCode 2.4.4 or later with `experimental.codemode_agents: true` and `experimental.subagent_depth: 2`. Source reading of OpenCode v2.4.4 `tool/plugin/subagent.ts` and `session/session.ts` shows that a follow-up to a running child is delivered as a steer. Rationale: keep the user's session small and responsive while one context owns execution. Approval so far: the user approved drafting on a branch for review and a trial on one real feature.
+
 ## Upstream differences that are not new commitments
 
 The original adaptation condensed the upstream principle set and omitted full Orchestrate and Autopilot protocols and a simulator-cleanup workflow. D91 through D94 add worktree workflows independently. Those are observed coverage differences, not prohibitions or promises to port them later. Review upstream additions against the decisions above instead of treating parity as the acceptance criterion. Arena is explicitly deferred.
 
 ## Validation and cutover snapshot
+
+2026-12-02, P01 draft against `074fe06`: the bundle validator found one skill and 102 Markdown files; bundle and docs formatting, `git diff --check`, tooling typechecking, and all 106 tests with 356 assertions passed. One model-only review of the drafted instructions walked feature, bug-fix, spec, question, pause, and root-only scenarios; its seven findings were fixed and inspected directly, not re-reviewed. Not exercised: any live dispatch, follow-up or interrupt of a running executor, nested workers from `mstack-run`, its question permission rule, in-turn CI waiting, and delivery of a real PR. The `skill-creator` behavioral evaluation was not run.
 
 2026-11-28, D107 against `1cb998c`: the bundle validator found one skill and 102 Markdown files. Formatting and `git diff --check` passed. Three fresh OpenCode evaluators each wrote replies to the same four scenarios: a mid-task status report, a failing test, an options request, and a time-estimate request. `ses_ddd7c6159ffemzkTJMYLG51ViV` read the entry at `1cb998c`. `ses_ddd7c6a6bffekt5MGvSaUnCWhl` read the first working-tree text and `ses_ddd7bd3ccffePINOp9a2fEkgBs` read the final text.
 

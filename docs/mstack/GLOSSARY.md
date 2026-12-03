@@ -10,6 +10,10 @@ Mstack organizes engineering work through a single requested workflow.
 
 **Role:** A bounded responsibility assigned to a delegated agent, such as explorer, implementer, or reviewer.
 
+**Front:** The user's root session when coding work is split. It talks with the user, gets approval, and dispatches the executor.
+
+**Executor:** The `mstack-run` subagent that owns one approved coding contract from workspace to delivery.
+
 **Tour:** An ordered walkthrough of a change or data model for a reader outside the current chat or needing more depth, with each stop led by a visual and anchored to source. A single in-chat view is Show me, not a tour.
 
 **Prepared workspace:** The worktree an approved coding task works in. It holds the task's own topic branch from a fresh base and is set up and baseline-verified before the first write.
