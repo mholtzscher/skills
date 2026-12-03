@@ -12,9 +12,9 @@ Mstack organizes engineering work through a single requested workflow.
 
 **Thread:** The session the user talks to, short or long, on one project or several. When work is split, it gets approval and dispatches the executor.
 
-**Executor:** The `mstack-run` subagent that carries out approved work, owning one coding contract from workspace to delivery.
+**Executor:** The `mstack-run` subagent that carries out approved work, owning one coding contract from approval to report.
 
-**Worker:** A leaf agent the executor starts.
+**Worker:** A leaf agent the thread or the executor starts.
 
 **Tour:** An ordered walkthrough of a change or data model for a reader outside the current chat or needing more depth, with each stop led by a visual and anchored to source. A single in-chat view is Show me, not a tour.
 
