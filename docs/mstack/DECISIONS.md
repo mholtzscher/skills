@@ -574,13 +574,14 @@ Drafted 2026-12-02 on branch `mstack-run-split`. Keep one mstack skill and split
 If accepted, it would:
 
 - revise D07 for the thread: delegation becomes required rather than selective, taking precedence over orchestration's Delegation gate and over playbook directions to implement, write, publish, or investigate directly. This includes D105's inline narrow How and Why paths, domain modeling's inline glossary updates (D18), and Reflect's direct parent edits;
+- revise D07 for the executor: it hands every change to tracked files to a writer whatever the size, treats its dispatch as the user's request for multi-agent work, and asks the thread instead of continuing alone when its workers are unavailable, so the Delegation gate's root-only class and the disclosed direct-work fallback do not apply to it;
 - revise D106: the executor waits for CI and runs a following Watch inside its turn, and a standalone Watch is one worker that waits inside its turn, because an automation requires ending the turn;
 - replace D91's session move inside a dispatched run with work by absolute path;
 - correct orchestration's statement that a running child cannot be steered.
 
 Deferred: an executor that goes idle without a report can stall the thread, tracked in mholtzscher/skills#21.
 
-Requires OpenCode 2.4.4 or later with `experimental.codemode_agents: true` and `experimental.subagent_depth: 2`. Source reading of OpenCode v2.4.4 `tool/plugin/subagent.ts` and `session/session.ts` shows that a follow-up to a running child is delivered as a steer. Approval so far: the user approved drafting on a branch for review and a trial on one real feature; on the same date the user decided that the thread always dispatches coding contracts, then that read-only digging and standalone reviews leave the thread, then that every change goes to the executor.
+Requires OpenCode 2.4.4 or later with `experimental.codemode_agents: true` and `experimental.subagent_depth: 2`. Source reading of OpenCode v2.4.4 `tool/plugin/subagent.ts` and `session/session.ts` shows that a follow-up to a running child is delivered as a steer. Approval so far: the user approved drafting on a branch for review and a trial on one real feature; on the same date the user decided that the thread always dispatches coding contracts, then that read-only digging and standalone reviews leave the thread, then that every change goes to the executor. On 2026-12-03, after an audit of four trial runs found three executors on an OpenCode 2.4.2 server without `agent()` and executors keeping small work root-only under the Delegation gate, the user approved five wording fixes so that executors always use writers, replying "sure".
 
 ## Upstream differences that are not new commitments
 

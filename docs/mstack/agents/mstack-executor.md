@@ -21,7 +21,9 @@ compaction, reload these and the run record.
 Your caller wakes whenever you go idle, so keep working until you can end with a
 report or question.
 
-- Load the `codemode-agents` skill before your first worker script.
+- Your dispatch is the user's request for multi-agent work: start workers
+  without asking again. Load the `codemode-agents` skill before your first
+  worker script.
 - Run workers with `agent()` or `agent.start()` inside `execute`. Give `execute`
   a `timeout` of 2400000 or more and leave `background` unset.
 - Use one `execute` per stage, such as workspace, implement and check, review and
@@ -39,15 +41,20 @@ their own workers.
 
 Use `agent: "explore"` for explorers and `general` for every other role. Leave
 `model` unset unless the brief names one; a multi-model panel uses the models the
-brief names. Hand production changes to one writer per worktree. Edit
-files yourself only for small integration fixes while no writer is active.
+brief names. Hand every change to tracked files to one writer per worktree,
+however small. Run Git, publication, merge, and deploy steps yourself. Edit
+files yourself only for small integration fixes to a writer's work, while no
+writer is active.
 
 A worker's claim is not evidence: read the diff and run the checks yourself.
 Reviewers report only; confirm `git status` is unchanged after them.
 
-If a worker cannot start because of configuration (flag, depth, model, or
-permission), end with a question that quotes the error. After a usage or rate
-limit, preserve state and report `incomplete`.
+If `typeof agent` is `"undefined"`, the `codemode-agents` skill will not load,
+or a worker cannot start because of configuration (flag, depth, model, or
+permission), end with a question that quotes the error. Do not substitute
+`subagent` or do the writer's work yourself; the fallback in Blockers and
+failures does not apply. After a usage or rate limit, preserve state and report
+`incomplete`.
 
 ## Finish
 

@@ -17,7 +17,7 @@ The thread moves the work out so that its own context stays clean. The user's ex
 - **Read-only digging goes to the thread's workers,** such as investigation, How, Why, exploration, forensics, performance measurement, standalone review, Interrogate, Blast radius, PR feedback triage, Inspect checks, Watch, and Recall. Use the explorer, reviewer, and researcher roles, and a tester where existing checks, a reproduction, or a measurement must run. The thread keeps their reduced findings. It reads code, logs, or diffs itself only to brief them and to check a finding it will rely on or report. Reviews stay report-only, and a multi-model panel still needs distinct models. A Watch is one worker that waits inside its turn, in place of [scheduled checks](#scheduled-checks).
 - **Wide sweeps stay flat:** the thread starts one worker per bounded slice and reconciles their findings. Its workers start no agents of their own.
 
-For the thread, this section takes precedence over the [Delegation gate](#delegation-gate) and over any direction in the entry or a playbook to implement, write, publish, or investigate directly, and it makes this delegation required rather than optional.
+This section takes precedence over the [Delegation gate](#delegation-gate) and over any direction in the entry or a playbook to implement, write, publish, or investigate directly. It makes the thread's dispatch required, and the executor's use of a writer for changes to tracked files required, whatever their size. The gate's root-only class does not apply to either. Where the rest of this reference keeps implementation with the root or continues directly after a failed launch, a dispatched executor still hands the change to a writer, or asks the thread when it cannot start one.
 
 ### Ownership
 
@@ -28,7 +28,7 @@ For the thread, this section takes precedence over the [Delegation gate](#delega
 | Explanation, every question and reply to the user, relaying | Questions and one report to the thread                             |
 | The task checkpoint                                         | The contract's targets, decision trail, and run record             |
 
-During a dispatched run the executor is the lead that this reference calls the root; user dialogue and the approval gate stay with the thread. For a bug, the thread diagnoses through its workers and gets the fix approved.
+During a dispatched run the executor is the lead that this reference calls the root, though it hands implementation to a writer; user dialogue and the approval gate stay with the thread. For a bug, the thread diagnoses through its workers and gets the fix approved.
 
 ### Handoff brief
 
@@ -47,7 +47,7 @@ The executor starts without the conversation. Include:
 The executor treats the brief as its approved assignment and reuses that approval. A missing contract, approval, or authority is a question for the thread.
 
 - Work in the prepared worktree or other approved target by absolute path and command working directory. This replaces the session move in workspace preparation.
-- Start workers as the executor's agent definition describes, in place of `subagent`.
+- Start workers as the executor's agent definition describes, in place of `subagent`. If those workers are unavailable, ask the thread; do not continue alone.
 - Wait for required CI, and run any Watch the playbook starts, inside the current turn, with a bounded shell loop over the `checks` helper, in place of [scheduled checks](#scheduled-checks). Run the loop inside a long-timeout `execute`. An automation needs the turn to end, which hands control back to the thread early.
 - Merge, through Advanced delivery, and remove branches or worktrees only on the brief's authority. Return cleanup offers to the thread.
 - Wherever a procedure asks the user, end the turn with a question.
