@@ -567,13 +567,13 @@ Approval: the user asked triage to judge whether a reported issue would occur fo
 
 Not accepted. Move an entry into the accepted decisions with its approval when the user adopts it.
 
-### P01: Split coding work between a front session and an executor
+### P01: Split coding work between a thread and an executor
 
-Drafted 2026-12-02 on branch `mstack-run-split`. Keep one mstack skill and let two agents each own half: the primary `mstack` agent handles intake, planning, approval, conversation, and every user question; an `mstack-run` subagent executes an approved coding contract through delivery and starts its own leaf workers. [Front and executor](../../mstack/references/orchestration.md#front-and-executor) holds the dispatch rule, handoff brief, and run mechanics. Without the `mstack-run` agent, behavior is unchanged. Agent drafts are in [agents/](agents/); they are host configuration, outside the installable bundle (D13, D29).
+Drafted 2026-12-02 on branch `mstack-run-split`. Keep one mstack skill and let two agents each own half: the primary `mstack` agent handles intake, planning, approval, conversation, and every user question; an `mstack-run` subagent executes an approved coding contract through delivery and starts its own leaf workers. [Thread and executor](../../mstack/references/orchestration.md#thread-and-executor) holds the dispatch rule, handoff brief, and run mechanics. Without the `mstack-run` agent, behavior is unchanged. Agent drafts are in [agents/](agents/); they are host configuration, outside the installable bundle (D13, D29).
 
 If accepted, it would:
 
-- except dispatched runs from D106: the executor waits for CI inside its turn, because an automation would require ending the turn and waking the front;
+- except dispatched runs from D106: the executor waits for CI inside its turn, because an automation would require ending the turn and waking the thread;
 - replace D91's session move inside a dispatched run with work by absolute path;
 - correct orchestration's statement that a running child cannot be steered.
 

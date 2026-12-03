@@ -4,24 +4,24 @@ The user's explicit instructions and repository rules govern the task. The selec
 
 The root (lead) owns intent, the goal, architecture, task decomposition, integration, verification, and the final report. Subagents provide evidence and bounded execution; they do not own the overall direction.
 
-## Front and executor
+## Thread and executor
 
-When OpenCode advertises the `mstack-run` agent, a coding task can split between two sessions: the **front**, which is the user's root session, and the **executor**, one `mstack-run` subagent of that root. Without that agent, and in any session that is itself a subagent, one session does the whole task under the rest of this reference.
+When OpenCode advertises the `mstack-run` agent, a coding task can split between two sessions: the **thread**, the root session the user talks to, and the **executor**, one `mstack-run` subagent of that root. Without that agent, and in any session that is itself a subagent, one session does the whole task under the rest of this reference.
 
 ### When to dispatch
 
-The front dispatches approved Feature, Bug fix, Refactoring, or Spec implementation work, alone or inside an Autonomous run, when it spans several deliverables, needs separate writer and verification contexts, or will run long. It does a small localized change itself, following the playbook as usual. The user's choice wins either way. Dispatch only from the root, because the executor's workers use the remaining subagent depth.
+The thread dispatches approved Feature, Bug fix, Refactoring, or Spec implementation work, alone or inside an Autonomous run, when it spans several deliverables, needs separate writer and verification contexts, or will run long. It does a small localized change itself, following the playbook as usual. The user's choice wins either way. Dispatch only from the root, because the executor's workers use the remaining subagent depth.
 
 ### Ownership
 
-| Front                                                   | Executor                                                                                |
+| Thread                                                  | Executor                                                                                |
 | ------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | Intake, investigation, grilling, planning, and approval | The playbook's steps after approval, from workspace preparation through Finish delivery |
 | Every other playbook, including explanation and review  | Its own explorers, writers, testers, and reviewers                                      |
-| Every question and reply to the user                    | Questions and one report to the front                                                   |
+| Every question and reply to the user                    | Questions and one report to the thread                                                  |
 | The task checkpoint                                     | The worktree, branch, PR, decision trail, and run record                                |
 
-During a dispatched run the executor is the lead that this reference calls the root; user dialogue and the approval gate stay with the front. For a bug, the front diagnoses and gets the fix approved. Reproduction that needs new code is its own approved, disposable contract: the executor runs it in that isolated target, reports the evidence, and stops, and diagnosis returns to the front.
+During a dispatched run the executor is the lead that this reference calls the root; user dialogue and the approval gate stay with the thread. For a bug, the thread diagnoses and gets the fix approved. Reproduction that needs new code is its own approved, disposable contract: the executor runs it in that isolated target, reports the evidence, and stops, and diagnosis returns to the thread.
 
 ### Handoff brief
 
@@ -37,12 +37,12 @@ The executor starts without the conversation. Include:
 
 ### Executor run
 
-The executor treats the brief as its approved assignment and reuses that approval. A missing contract, approval, or authority is a question for the front.
+The executor treats the brief as its approved assignment and reuses that approval. A missing contract, approval, or authority is a question for the thread.
 
 - Work in the prepared worktree by absolute path and command working directory. This replaces the session move in workspace preparation.
 - Start workers as the executor's agent definition describes, in place of `subagent`.
-- Wait for required CI inside the current turn, with a bounded shell loop over the `checks` helper, in place of [scheduled checks](#scheduled-checks). Run the loop inside a long-timeout `execute`. An automation needs the turn to end, which hands control back to the front early.
-- Merge only on the brief's authority, through Advanced delivery. Return branch and worktree cleanup offers to the front.
+- Wait for required CI inside the current turn, with a bounded shell loop over the `checks` helper, in place of [scheduled checks](#scheduled-checks). Run the loop inside a long-timeout `execute`. An automation needs the turn to end, which hands control back to the thread early.
+- Merge only on the brief's authority, through Advanced delivery. Return branch and worktree cleanup offers to the thread.
 - Wherever a procedure asks the user, end the turn with a question.
 
 End the turn only with a message whose first line is `complete`, `incomplete`, or `question`:
@@ -50,7 +50,7 @@ End the turn only with a message whose first line is `complete`, `incomplete`, o
 - A **report** (`complete` or `incomplete`) carries what the playbook and Finish delivery require, the worktree, branch, base, and head, anything still uncommitted or running, and the decision trail's Attention section when there is a trail.
 - A **question** states the decision, ranked options with a recommendation and what each changes, what is already done, and the worktree, branch, and head.
 
-### Front during a run
+### Thread during a run
 
 - Record the executor's `sessionID` in the task checkpoint when there is one, and always preserve it in compaction summaries.
 - Leave the executor's worktree, branch, run record, and decision trail to the executor; read-only inspection is fine. Wait for its completion notification. A notification that starts with none of the three words below means the run is still going: keep waiting.
@@ -63,11 +63,11 @@ End the turn only with a message whose first line is `complete`, `incomplete`, o
 
 ### Records
 
-- **Checkpoint (front):** contract, approval, executor `sessionID`, record paths, open question and answer, and last reported state.
+- **Checkpoint (thread):** contract, approval, executor `sessionID`, record paths, open question and answer, and last reported state.
 - **Run record (executor, long runs):** playbook, completion checklist, worktree, branch, base and head, verification evidence, worker state, and next action.
-- **Decision trail:** the executor is its only writer from dispatch until it reports, and owns the audit and review. The front passes the user's decisions in follow-ups for the executor to log.
+- **Decision trail:** the executor is its only writer from dispatch until it reports, and owns the audit and review. The thread passes the user's decisions in follow-ups for the executor to log.
 
-For an Autonomous run, the front settles the goal, completion predicate, budget, delivery target, decisions reserved for the user, and approval. The executor iterates within them and ends with a report or question.
+For an Autonomous run, the thread settles the goal, completion predicate, budget, delivery target, decisions reserved for the user, and approval. The executor iterates within them and ends with a report or question.
 
 ## Delegation gate
 
