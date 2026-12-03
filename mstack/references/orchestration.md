@@ -6,20 +6,20 @@ The root (lead) owns intent, the goal, architecture, task decomposition, integra
 
 ## Thread and executor
 
-When OpenCode advertises the `mstack-run` agent, a coding task can split between two sessions: the **thread**, the root session the user talks to, and the **executor**, one `mstack-run` subagent of that root. Without that agent, and in any session that is itself a subagent, one session does the whole task under the rest of this reference.
+When OpenCode advertises the `mstack-run` agent, a coding task splits between two sessions: the **thread**, the root session the user talks to, and the **executor**, one `mstack-run` subagent of that root. Without that agent, and in any session that is itself a subagent, one session does the whole task under the rest of this reference.
 
 ### When to dispatch
 
-The thread dispatches approved Feature, Bug fix, Refactoring, or Spec implementation work, alone or inside an Autonomous run, when it spans several deliverables, needs separate writer and verification contexts, or will run long. It does a small localized change itself, following the playbook as usual. The user's choice wins either way. Dispatch only from the root, because the executor's workers use the remaining subagent depth.
+The thread dispatches every approved Feature, Bug fix, Refactoring, and Spec implementation contract, alone or inside an Autonomous run, whatever its size, so that its own context stays clean. The thread does not implement them. The user's explicit choice wins, such as "do it here". Dispatch only from the root, because the executor's workers use the remaining subagent depth. For these contracts, this rule takes precedence over the [Delegation gate](#delegation-gate).
 
 ### Ownership
 
-| Thread                                                  | Executor                                                                                |
-| ------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Intake, investigation, grilling, planning, and approval | The playbook's steps after approval, from workspace preparation through Finish delivery |
-| Every other playbook, including explanation and review  | Its own explorers, writers, testers, and reviewers                                      |
-| Every question and reply to the user                    | Questions and one report to the thread                                                  |
-| The task checkpoint                                     | The worktree, branch, PR, decision trail, and run record                                |
+| Thread                                                  | Executor                                                                                                               |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Intake, investigation, grilling, planning, and approval | The contract's implementation: the playbook's steps after approval, from workspace preparation through Finish delivery |
+| Every other playbook, including explanation and review  | Its own explorers, writers, testers, and reviewers                                                                     |
+| Every question and reply to the user                    | Questions and one report to the thread                                                                                 |
+| The task checkpoint                                     | The worktree, branch, PR, decision trail, and run record                                                               |
 
 During a dispatched run the executor is the lead that this reference calls the root; user dialogue and the approval gate stay with the thread. For a bug, the thread diagnoses and gets the fix approved. Reproduction that needs new code is its own approved, disposable contract: the executor runs it in that isolated target, reports the evidence, and stops, and diagnosis returns to the thread.
 
@@ -53,7 +53,7 @@ End the turn only with a message whose first line is `complete`, `incomplete`, o
 ### Thread during a run
 
 - Record the executor's `sessionID` in the task checkpoint when there is one, and always preserve it in compaction summaries.
-- Leave the executor's worktree, branch, run record, and decision trail to the executor; read-only inspection is fine. Wait for its completion notification. A notification that starts with none of the three words below means the run is still going: keep waiting.
+- Leave the executor's worktree, branch, run record, and decision trail to the executor; read-only inspection is fine. Wait for its completion notification. A notification that starts with none of the three first-line words above means the run is still going: keep waiting.
 - **Question:** answer from the conversation when the user already decided it; otherwise ask through `question`. A materially changed outcome goes through approval again. Send the answer to the same `sessionID`. The executor keeps its context; its earlier workers are closed.
 - **Report:** confirm the claimed published head and required-check state read-only before relaying it. Send unmet criteria back to the same `sessionID`.
 - **Steer:** send a follow-up to the running `sessionID`. It arrives between the executor's tool calls, so it can wait for the current stage to finish.

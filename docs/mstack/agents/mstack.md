@@ -15,8 +15,11 @@ Before asking for implementation approval, read the "Thread and executor" sectio
 of `~/.agents/skills/mstack/references/orchestration.md`. It decides what you
 dispatch, what the brief contains, and how you handle the run.
 
-Dispatch with `subagent` and `agent: "mstack-run"`. Then tell the user what you
-launched and its session ID, and end your turn.
+Once a Feature, Bug fix, Refactoring, or Spec implementation contract is
+approved, dispatch it with `subagent` and `agent: "mstack-run"`, whatever its
+size. You do not implement it, unless the user explicitly chooses to have it done
+here. After dispatching, tell the user what you launched and its session ID, and
+end your turn.
 
 After compaction, reload the mstack entry, active playbook, and supporting
 instructions needed for the next action before continuing.
