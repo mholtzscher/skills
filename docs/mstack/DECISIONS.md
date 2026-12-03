@@ -38,6 +38,8 @@ Automatic monitoring after standalone publication is superseded by [D58](#d58-se
 
 Use separate contexts when independent exploration, implementation, or review materially helps. Coupled implementation has one writer. Models and roles come from host configuration. Mandatory implementation delegation, routine design panels, and model setup are rejected. Optional delegation can fall back to disclosed direct work. Explicitly required independent review or parallel execution remains unmet until satisfied or revised.
 
+When a session has the `mstack-executor` agent, selective delegation and the disclosed direct-work fallback are superseded by [D110](#d110-move-changes-and-read-only-work-out-of-the-thread) for the thread and the executor. A single session without that agent keeps this decision.
+
 ### D08: Retain material principle citations
 
 Read relevant principle leaves before applying them and cite a principle when it materially changes a decision. Relevance determines use. Presence of a principle does not trigger heavyweight design or delegation by itself.
@@ -416,6 +418,8 @@ Accepted 2026-10-25. Remove the Plannotator Inbox guide mention from Tour's deli
 
 Accepted 2026-10-25. Approved coding tasks start in their own worktree on a fresh `<type>/<scope>-<slug>` branch, prepared by the new Workspace playbook after approval and before the first repository write. Create it with `wt switch --create <branch> --base origin/<default> --no-cd --format json`, then move the session with `session_move`. Without Worktrunk, fall back to OpenCode `worktree_create`, which starts from the invoking checkout's HEAD. Continuing tasks and existing PRs reuse their branch and worktree. Setup comes from project hooks or documented setup, never from invented steps. Hooks that need approval are shown to the user, and mstack never passes `--yes`. Edits already in the original checkout stay there unless the user agrees to move them. Read-only work and disposable experiments stay in place. Orchestration now treats the task's own worktree as its prepared workspace rather than an additional one; the necessity rule for further worktrees and the one-writer rule are unchanged. This narrows the worktree guidance restored under D19. Approval: the user chose `Always` for the worktree policy and approved the branches/worktrees sketch as written. After the Worktrunk evidence below, they chose `wt switch --create` over OpenCode `worktree_create` and plain Git. The rationale is to keep parallel sessions from sharing one checkout and to start every branch from a fresh base. On this machine, OpenCode's worktree tool uses the `worktrunk` strategy, names the branch after the worktree, and gives no control over the base. In a fixture repository, unapproved project hooks made `wt switch --create` fail non-interactively before it created anything.
 
+Inside a dispatched run, the session move is superseded by [D110](#d110-move-changes-and-read-only-work-out-of-the-thread)'s work by absolute path. Worktree preparation is otherwise unchanged.
+
 ### D92: Refuse delivery from merged or closed branches
 
 Accepted 2026-10-25. The shared Scope rule now says a branch whose PR has merged or closed is no longer a delivery branch. Before committing, Publish checks the branch's PRs and upstream tracking. A merged or closed PR, or a gone upstream, stops publication. The task's unpublished work then moves to a new topic branch from the updated base, and the user is asked when it does not apply cleanly. Publish names a branch created from the base branch the same way as Prepare. This refines the shared rule to preserve the selected delivery branch. Approval: the stale-branch guard was part of the sketch the user approved as written. Evidence: PRs 12 and 13 shared `docs/mstack-opencode-only`, the second pushed after the first merged.
@@ -529,6 +533,8 @@ Start Why with the code anchor. When the historical record answers the question 
 
 Approval: the user selected recommendation 1 with "Let's do #1" after reviewing the comparison with pstack. The shorter paths reduce required reading without removing the detailed guidance restored under D19. Reflect, model routing, and delegation policy stay unchanged.
 
+In a thread with an executor, the inline narrow How and Why paths run in a worker per [D110](#d110-move-changes-and-read-only-work-out-of-the-thread). The shorter paths themselves remain.
+
 ### D106: Wait for CI through OpenCode automations
 
 Accepted 2026-11-23. Add a Scheduled checks section to orchestration. A repeating `every` automation with `expires` sends a self-contained prompt to the current session, each check runs the compact `checks` helper, and the session deletes the automation by name when the outcome is established, the head changes, or the deadline passes. A check runs once before scheduling, so an outcome that is already established is reported without an automation. PR Watch and Finish delivery both wait this way. Finish delivery gives each head its own deadline, from the repository's usual CI duration or 30 minutes when that is unknown. Watch stays read-only and runs only on explicit request, as D58 requires; failure-log investigation still goes to a background subagent. Finish delivery's checks carry its CI-repair authority. The previous background investigator with bounded waits remains the fallback when automations are unavailable. This refines D88's placement of scheduling limits in PR Watch. Autonomous run, Advanced delivery, Help, README, and the principles keep their scheduler wording.
@@ -538,6 +544,8 @@ A repeating automation was chosen over a one-shot automation that schedules the 
 Watch no longer says that a session restart may end monitoring. Restart survival was assumed at the user's direction, not observed; see the validation snapshot.
 
 Approval: after a spike in this session, the user approved the sketch through `question` with "Approve", chose "Drop caveat" for the restart wording, and chose "Use another repo PR" for the host-level check.
+
+Inside a dispatched run, the executor waits for CI and runs a following Watch inside its turn, and a standalone Watch is one worker that waits inside its turn ([D110](#d110-move-changes-and-read-only-work-out-of-the-thread)). Scheduled automations remain for a single session.
 
 ### D107: Shape replies in the entry
 
@@ -563,25 +571,23 @@ Accepted 2026-12-01. Triage rates each valid defect **reachable**, **edge case**
 
 Approval: the user asked triage to judge whether a reported issue would occur for a user or is theoretical only, then chose to settle declined threads instead of leaving them open. The user rejected a `-1` reaction for won't-fix and chose "resolve with comment" through `question`.
 
-## Proposals
+### D110: Move changes and read-only work out of the thread
 
-Not accepted. Move an entry into the accepted decisions with its approval when the user adopts it.
+Accepted 2026-12-03. Keep one mstack skill and split a session's work three ways: the primary `mstack` agent, the thread, keeps intake, planning, approval, conversation, and every user question; an `mstack-executor` subagent carries out each approved or agreed change and starts its own leaf workers; and read-only work goes to leaf workers that the thread starts. The purpose is to keep the thread's context clean. [Thread and executor](../../mstack/references/orchestration.md#thread-and-executor) holds the dispatch rule, what the thread may still write, the handoff brief, and run mechanics. Without the `mstack-executor` agent, behavior is unchanged. The agent definitions are in [agents/](agents/); they are host configuration, outside the installable bundle (D13, D29).
 
-### P01: Move changes and read-only work out of the thread
+This decision makes these revisions:
 
-Drafted 2026-12-02 on branch `mstack-run-split`. Keep one mstack skill and split a session's work three ways: the primary `mstack` agent, the thread, keeps intake, planning, approval, conversation, and every user question; an `mstack-executor` subagent carries out each approved or agreed change and starts its own leaf workers; and read-only work goes to leaf workers that the thread starts. The purpose is to keep the thread's context clean. [Thread and executor](../../mstack/references/orchestration.md#thread-and-executor) holds the dispatch rule, what the thread may still write, the handoff brief, and run mechanics. Without the `mstack-executor` agent, behavior is unchanged. Agent drafts are in [agents/](agents/); they are host configuration, outside the installable bundle (D13, D29).
+- It revises [D07](#d07-delegate-selectively-let-hosts-own-models) for the thread: delegation is required rather than selective, taking precedence over orchestration's Delegation gate and over playbook directions to implement, write, publish, or investigate directly. This includes [D105](#d105-inline-narrow-how-and-why-investigations)'s inline narrow How and Why paths, domain modeling's inline glossary updates ([D18](#d18-restore-the-remaining-selected-vendor-procedures)), and Reflect's direct parent edits.
+- It revises D07 for the executor: it hands every change to tracked files to a writer whatever the size, treats its dispatch as the user's request for multi-agent work, and asks the thread instead of continuing alone when its workers are unavailable, so the Delegation gate's root-only class and the disclosed direct-work fallback do not apply to it.
+- It revises [D106](#d106-wait-for-ci-through-opencode-automations): the executor waits for CI and runs a following Watch inside its turn, and a standalone Watch is one worker that waits inside its turn, because an automation requires ending the turn.
+- It replaces [D91](#d91-start-approved-coding-work-in-a-prepared-worktree)'s session move inside a dispatched run with work by absolute path.
+- It corrects orchestration's statement that a running child cannot be steered.
 
-If accepted, it would:
+Deferred: an executor that goes idle without a report can stall the thread, tracked in mholtzscher/skills#21. Smaller rough edges are listed in mholtzscher/skills#22.
 
-- revise D07 for the thread: delegation becomes required rather than selective, taking precedence over orchestration's Delegation gate and over playbook directions to implement, write, publish, or investigate directly. This includes D105's inline narrow How and Why paths, domain modeling's inline glossary updates (D18), and Reflect's direct parent edits;
-- revise D07 for the executor: it hands every change to tracked files to a writer whatever the size, treats its dispatch as the user's request for multi-agent work, and asks the thread instead of continuing alone when its workers are unavailable, so the Delegation gate's root-only class and the disclosed direct-work fallback do not apply to it;
-- revise D106: the executor waits for CI and runs a following Watch inside its turn, and a standalone Watch is one worker that waits inside its turn, because an automation requires ending the turn;
-- replace D91's session move inside a dispatched run with work by absolute path;
-- correct orchestration's statement that a running child cannot be steered.
+Requires OpenCode 2.4.4 or later with `experimental.codemode_agents: true` and `experimental.subagent_depth: 2`. Source reading of OpenCode v2.4.4 `tool/plugin/subagent.ts` and `session/session.ts` shows that a follow-up to a running child is delivered as a steer.
 
-Deferred: an executor that goes idle without a report can stall the thread, tracked in mholtzscher/skills#21.
-
-Requires OpenCode 2.4.4 or later with `experimental.codemode_agents: true` and `experimental.subagent_depth: 2`. Source reading of OpenCode v2.4.4 `tool/plugin/subagent.ts` and `session/session.ts` shows that a follow-up to a running child is delivered as a steer. Approval so far: the user approved drafting on a branch for review and a trial on one real feature; on the same date the user decided that the thread always dispatches coding contracts, then that read-only digging and standalone reviews leave the thread, then that every change goes to the executor. On 2026-12-03, after an audit of four trial runs found three executors on an OpenCode 2.4.2 server without `agent()` and executors keeping small work root-only under the Delegation gate, the user approved five wording fixes so that executors always use writers, replying "sure".
+Approval: on 2026-12-02 the user approved drafting on a branch for review and a trial on one real feature; on the same date the user decided that the thread always dispatches coding contracts, then that read-only digging and standalone reviews leave the thread, then that every change goes to the executor. On 2026-12-03, after an audit of four trial runs found three executors on an OpenCode 2.4.2 server without `agent()` and executors keeping small work root-only under the Delegation gate, the user approved five wording fixes so that executors always use writers, replying "sure". Later on 2026-12-03 the user approved accepting the proposal, merging it, and installing the agent definitions, replying "yes".
 
 ## Upstream differences that are not new commitments
 
@@ -589,7 +595,9 @@ The original adaptation condensed the upstream principle set and omitted full Or
 
 ## Validation and cutover snapshot
 
-2026-12-02, P01 draft against `074fe06`: the bundle validator found one skill and 102 Markdown files; bundle and docs formatting, `git diff --check`, tooling typechecking, and all 106 tests with 356 assertions passed. One model-only review of the drafted instructions walked feature, bug-fix, spec, question, pause, and root-only scenarios; its seven findings were fixed and inspected directly, not re-reviewed. Not exercised: any live dispatch, follow-up or interrupt of a running executor, nested workers from `mstack-executor`, its question permission rule, in-turn CI waiting, and delivery of a real PR. The `skill-creator` behavioral evaluation was not run.
+2026-12-03, D110 at acceptance against `074fe06`: the bundle validator found one skill and 102 Markdown files; bundle and docs formatting, `git diff --check`, tooling typechecking, and all 106 tests with 356 assertions passed. The acceptance itself ran as a live `mstack-executor` dispatch on OpenCode 2.4.4: the executor loaded `codemode-agents` and started its writers with `agent.start()` and `agent()` inside `execute`, so a root dispatch and nested workers from the executor were exercised. Four earlier trial runs, audited the same day, found executors on an OpenCode 2.4.2 server without `agent()` and executors keeping small work root-only; the five wording fixes recorded in D110 address both. Still not exercised: follow-up or interrupt of a running executor and its question permission rule. The `skill-creator` behavioral evaluation was not run.
+
+2026-12-02, D110 draft (then P01) against `074fe06`: the bundle validator found one skill and 102 Markdown files; bundle and docs formatting, `git diff --check`, tooling typechecking, and all 106 tests with 356 assertions passed. One model-only review of the drafted instructions walked feature, bug-fix, spec, question, pause, and root-only scenarios; its seven findings were fixed and inspected directly, not re-reviewed. Not exercised: any live dispatch, follow-up or interrupt of a running executor, nested workers from `mstack-executor`, its question permission rule, in-turn CI waiting, and delivery of a real PR. The `skill-creator` behavioral evaluation was not run.
 
 2026-11-28, D107 against `1cb998c`: the bundle validator found one skill and 102 Markdown files. Formatting and `git diff --check` passed. Three fresh OpenCode evaluators each wrote replies to the same four scenarios: a mid-task status report, a failing test, an options request, and a time-estimate request. `ses_ddd7c6159ffemzkTJMYLG51ViV` read the entry at `1cb998c`. `ses_ddd7c6a6bffekt5MGvSaUnCWhl` read the first working-tree text and `ses_ddd7bd3ccffePINOp9a2fEkgBs` read the final text.
 
