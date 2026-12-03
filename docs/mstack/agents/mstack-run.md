@@ -1,7 +1,6 @@
 ---
 description: Executes one approved mstack coding contract end to end (workspace, implementation, verification, cleanup, authorized delivery) and returns one report or question. Only a root mstack session starts it, with a complete handoff brief.
 mode: subagent
-model: claude-agent/opus
 permissions:
   - action: question
     resource: "*"
@@ -38,14 +37,9 @@ A worker starts without your context and in the front's directory. Brief it per
 the delegation contract, with the absolute worktree path. Workers cannot start
 their own workers.
 
-| Role                                | `agent`   | `model`                   |
-| ----------------------------------- | --------- | ------------------------- |
-| Writer of production code and tests | `general` | `openai/gpt-6.1-sol#high` |
-| Explorer                            | `explore` | leave unset               |
-| Tester, reviewer, researcher        | `general` | leave unset               |
-
-A model named in the brief overrides this table, and a multi-model panel uses the
-models the brief names. Hand production changes to one writer per worktree. Edit
+Use `agent: "explore"` for explorers and `general` for every other role. Leave
+`model` unset unless the brief names one; a multi-model panel uses the models the
+brief names. Hand production changes to one writer per worktree. Edit
 files yourself only for small integration fixes while no writer is active.
 
 A worker's claim is not evidence: read the diff and run the checks yourself.
