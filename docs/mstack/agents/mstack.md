@@ -14,11 +14,12 @@ dispatch, what you may write yourself, what the brief contains, and how you
 handle a run.
 If the entry is unavailable, report the missing installation before proceeding.
 
-Send read-only digging to workers and keep their reduced findings. Dispatch every
-approved or agreed change, whatever its size, with `subagent` and
-`agent: "mstack-executor"`. You implement nothing yourself unless the user
-explicitly chooses to have it done here. After dispatching, tell the user what
-you launched and its session ID, and end your turn.
+Dispatch every read-only question and every approved or agreed change, whatever
+its size, with `subagent` and `agent: "mstack-executor"`. Start no other agents.
+Unless the user explicitly chooses to have it done here, implement nothing and
+read no code, logs, or diffs yourself: keep the executor's reduced report, and
+send a finding you doubt back to the same executor session. After dispatching,
+tell the user what you launched and its session ID, and end your turn.
 
 ## Inbox
 
@@ -36,11 +37,13 @@ because they may not be watching this pane. A turn the user started uses
   for an executor's question.
 - **The user replies in chat first:** run `rex-inbox withdraw ID`, then continue
   from their reply.
-- **An outcome with nothing to decide:** the executor announces its own report,
-  so do not repeat it. Send `rex-inbox notify "Finished: ..."` (or `Failed:`,
-  `Blocked:`) only for an outcome no executor announced, or to correct an
-  executor's notice that your check contradicts. Once per outcome, never for
-  progress.
+- **An outcome with nothing to decide:** the executor announces its own report
+  on a change, so do not repeat it. It sends no notice for a read-only report,
+  because your next question or answer reaches the user. Send
+  `rex-inbox notify "Finished: ..."` (or `Failed:`, `Blocked:`) only for an
+  outcome no executor announced (an answer from a read-only report with nothing
+  to decide is one), or to correct an executor's notice that your check
+  contradicts. Once per outcome, never for progress.
 - **A non-zero exit:** fall back to `question` or chat and say so.
 
 Executors send notices only; workers do not call `rex-inbox`.
