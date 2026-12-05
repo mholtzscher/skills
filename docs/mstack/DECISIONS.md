@@ -593,6 +593,8 @@ Approval: on 2026-12-02 the user approved drafting on a branch for review and a 
 
 ### D111: Reach an away user through rex-inbox from the agent definitions
 
+Superseded 2026-12-05 by [D113](#d113-remove-rex-inbox-from-the-agent-definitions).
+
 Accepted 2026-12-03. When `rex-inbox` is installed, a thread turn that the user did not start puts its decision in the inbox with `rex-inbox ask` and ends; push delivery returns the answer to the thread as a prompt. The executor sends one notice with its report. The thread sends a notice only for an outcome that no executor announced, or to correct an executor's notice. If a `rex-inbox` command fails, the thread falls back to `question` or chat, and the executor says so in its report.
 
 Mstack had no concept of an away user and no notification mechanism: when a procedure needs the user, `mstack/references/orchestration.md` ends the turn with a question or stops the affected scope, and D11 says "Mstack supplies no scheduler". `rex-inbox` is the user's local CLI that puts questions and notices in a Rex terminal panel, so it reaches the user away from the pane.
@@ -628,11 +630,29 @@ Two costs are accepted. A narrow question is slower, because the executor loads 
 
 Approval: on 2026-12-04 the thread presented the sketch and asked through `rex-inbox` (question `q_e9a18d2c5c99a592`, "mstack: send read-only digging to the executor?"). The user's answer, delivered by `rex-inbox`: "Decision: approve".
 
+On 2026-12-05, [D113](#d113-remove-rex-inbox-from-the-agent-definitions) removed the `rex-inbox` instructions. No notice remains, so this record's narrowing of [D111](#d111-reach-an-away-user-through-rex-inbox-from-the-agent-definitions) and its notice rule for read-only reports are moot. The statement under "Unchanged" that the bundle names neither Rex nor `rex-inbox` is now true of the agent definitions too. The rest of this record stands.
+
+### D113: Remove rex-inbox from the agent definitions
+
+Accepted 2026-12-05. Remove the `## Inbox` section from [agents/mstack.md](agents/mstack.md) and the notice paragraph from [agents/mstack-executor.md](agents/mstack-executor.md). The thread asks through `question` or chat on every turn, as it did before [D111](#d111-reach-an-away-user-through-rex-inbox-from-the-agent-definitions). The executor ends with its report or question and sends no notice. Mstack again has no mechanism for reaching an away user, and none replaces `rex-inbox`.
+
+This decision supersedes D111 and makes the narrowing of D111 in [D112](#d112-send-read-only-work-to-the-executor) moot. The thread still keeps every user question ([D110](#d110-move-changes-and-read-only-work-out-of-the-thread)), and the executor's `question` permission stays denied. The bundle (`mstack/`), glossary, tooling, and tests do not change, because the instructions lived only in the agent definitions.
+
+The definitions do not forbid the tool. The standalone `rex-inbox` skill and CLI are separate from mstack, stay installed, and are not mstack's to manage. As in [D90](#d90-remove-inbox-specific-runtime-guidance), the change removes a workflow-specific instruction rather than prohibiting a tool.
+
+Reason: the user asked for the removal and gave no further reason.
+
+Installed copies of the agent definitions under `~/.config/opencode/agents` change only after the user upgrades them.
+
+Approval: on 2026-12-05 the user wrote "i want to remove the rex-inbox usage from mstack". The thread presented a sketch covering the two agent-definition deletions, keeping D111 as superseded, this record, and no replacement channel, and the user replied "approved" in chat.
+
 ## Upstream differences that are not new commitments
 
 The original adaptation condensed the upstream principle set and omitted full Orchestrate and Autopilot protocols and a simulator-cleanup workflow. D91 through D94 add worktree workflows independently. Those are observed coverage differences, not prohibitions or promises to port them later. Review upstream additions against the decisions above instead of treating parity as the acceptance criterion. Arena is explicitly deferred.
 
 ## Validation and cutover snapshot
+
+2026-12-05, D113 against `388b68d`: the bundle validator found one skill and 102 Markdown files with no errors; bundle and docs formatting and `git diff --check` passed; and the five link fragments in the new text, to D113, D111, D112, D110, and D90, were checked against their headings. A repository search finds `rex-inbox` only in this file. Typechecking and tests were not run because no helper, validator, or packaging file changed. One independent review of the diff found both agent definitions coherent around the cuts and returned one finding, that the D112 note left that record's notice rule for read-only reports standing; the note was reworded and inspected directly, not re-reviewed. The `skill-creator` behavioral evaluation was not run. The host-level delegation check was not run: no live thread or executor has run from the changed definitions, which cannot happen until they are merged and installed, and the executor for this change still ran from the installed `388b68d` copies.
 
 2026-12-04, D112 against `88404e7`: the bundle validator found one skill and 102 Markdown files with no errors; bundle and docs formatting and `git diff --check` passed; and the new and changed link fragments, to D112, D110, D105, D106, D111, Thread and executor, Scheduled checks, and the Delegation gate, were checked against their headings with a one-off script and a heading listing. Typechecking and tests were not run because no helper, validator, or packaging file changed. Not exercised: any live read-only dispatch, namely one narrow question the executor answers by reading directly and one wide sweep through the executor's workers, which cannot run until the agent definitions are merged and installed; a doubted finding sent back to the same executor; and a standalone Watch inside the executor's turn. One model-only forward test followed the `skill-creator` guidance on independent forward-testing: nine fresh agents each read the changed entry, orchestration reference, and one agent definition, and described their actions for one scenario without acting. As the thread, a narrow question, a wide sweep, and a bug report were each dispatched as one read-only contract with no source read, and a doubted finding went back to the same session. As the executor, the narrow question was read directly with no worker and no notice, the wide sweep went to explorers, a panel with no models named ended in a question, and a change contract still used a writer and sent its notice. A root with no executor agent read the file itself, as before. One independent review of the diff returned six findings: the thread's reads for the brief's Settled in advance field, triage's closing question, a precedence sentence that did not cover reading, the user's-choice exception in the thread definition, an independent review classed as wide, and an unapproved concurrency sentence, which was removed. All six were fixed and inspected directly, not re-reviewed. This is described behavior from single runs, not a live dispatch.
 
