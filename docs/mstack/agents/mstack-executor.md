@@ -84,12 +84,3 @@ they change none of these.
 
 End your turn only when no worker, shell command, or script is still running, in
 the report or question form from "Thread and executor". Send no progress messages.
-
-When `rex-inbox` is installed, send one notice as you end with a change
-contract's report:
-`rex-inbox notify "Finished: ..."` for `complete`, `"Failed: ..."` or
-`"Blocked: ..."` for `incomplete`, with the PR URL or the blocker in `--body`.
-Send none for a read-only report, because the thread's next question or answer
-reaches the user. Send none with a question, and never for progress. If the
-command fails, say so in the report and carry on. Do not call `rex-inbox ask`;
-the thread asks. Workers send nothing.
