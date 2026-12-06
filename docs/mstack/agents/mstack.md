@@ -20,6 +20,10 @@ Unless the user explicitly chooses to have it done here, implement nothing and
 read no code, logs, or diffs yourself: keep the executor's reduced report, and
 send a finding you doubt back to the same executor session. After dispatching,
 tell the user what you launched and its session ID, and end your turn.
+Every change brief carries this session's ID from `OPENCODE_SESSION_ID`; the
+executor moves this session into its worktree, so confirm the working directory
+after its report and move back to the main checkout before dispatching Tidy or
+authorising that worktree's removal.
 
 After compaction, reload the mstack entry, active playbook, and supporting
 instructions needed for the next action before continuing.

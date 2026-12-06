@@ -420,6 +420,8 @@ Accepted 2026-10-25. Approved coding tasks start in their own worktree on a fres
 
 Inside a dispatched run, the session move is superseded by [D110](#d110-move-changes-and-read-only-work-out-of-the-thread)'s work by absolute path. Worktree preparation is otherwise unchanged.
 
+Since 2026-12-06, [D114](#d114-move-the-thread-into-the-executors-worktree) has the executor move the thread's session into the worktree, while the executor itself still works by absolute path.
+
 ### D92: Refuse delivery from merged or closed branches
 
 Accepted 2026-10-25. The shared Scope rule now says a branch whose PR has merged or closed is no longer a delivery branch. Before committing, Publish checks the branch's PRs and upstream tracking. A merged or closed PR, or a gone upstream, stops publication. The task's unpublished work then moves to a new topic branch from the updated base, and the user is asked when it does not apply cleanly. Publish names a branch created from the base branch the same way as Prepare. This refines the shared rule to preserve the selected delivery branch. Approval: the stale-branch guard was part of the sketch the user approved as written. Evidence: PRs 12 and 13 shared `docs/mstack-opencode-only`, the second pushed after the first merged.
@@ -577,6 +579,8 @@ Accepted 2026-12-03. Keep one mstack skill and split a session's work three ways
 
 Revised 2026-12-04 by [D112](#d112-send-read-only-work-to-the-executor): read-only work now goes to the executor, and the thread starts no workers and reads no sources.
 
+Revised 2026-12-06 by [D114](#d114-move-the-thread-into-the-executors-worktree): the replacement of D91's session move below now applies to the executor's own move call only; the thread's session moves into the worktree, triggered by the executor.
+
 This decision makes these revisions:
 
 - It revises [D07](#d07-delegate-selectively-let-hosts-own-models) for the thread: delegation is required rather than selective, taking precedence over orchestration's Delegation gate and over playbook directions to implement, write, publish, or investigate directly. This includes [D105](#d105-inline-narrow-how-and-why-investigations)'s inline narrow How and Why paths, domain modeling's inline glossary updates ([D18](#d18-restore-the-remaining-selected-vendor-procedures)), and Reflect's direct parent edits.
@@ -646,11 +650,48 @@ Installed copies of the agent definitions under `~/.config/opencode/agents` chan
 
 Approval: on 2026-12-05 the user wrote "i want to remove the rex-inbox usage from mstack". The thread presented a sketch covering the two agent-definition deletions, keeping D111 as superseded, this record, and no replacement channel, and the user replied "approved" in chat.
 
+### D114: Move the thread into the executor's worktree
+
+Accepted 2026-12-06. Under a change contract, once the executor has prepared (created or reused) a worktree, the thread's OpenCode session moves into it. The handoff brief carries the thread's own session ID, which the thread reads from `OPENCODE_SESSION_ID` in its shell. Right after preparing the worktree, the executor calls OpenCode `session.move` with that ID and the worktree's absolute path, so the thread is in the worktree for the whole run. The executor makes no move call for its own session and keeps working by absolute path and command working directory. The thread's checkpoint and every brief keep absolute paths. Before the thread dispatches Tidy or any contract whose authority includes removing that worktree, such as a merge's cleanup, it moves back to the main checkout with `session.move` and confirms the directory in a later step; Tidy never offers the current session's worktree. If the move back fails, the thread does not authorise the removal. The executor's report or question says whether the thread was moved, and to which directory. Read-only contracts prepare no worktree, so nothing moves, and behavior without the `mstack-executor` agent is unchanged. [Thread and executor](../../mstack/references/orchestration.md#thread-and-executor) holds the rule, with one sentence in the thread's agent definition and a short bullet in the executor's, both in [agents/](agents/).
+
+Reason, in the user's words: "can we have the thread move its opencode session dir to the worktree created by the executors when one is made in mstack?" Before this, the thread stayed in the original checkout for the whole run and learned the worktree path only from the executor's report or question.
+
+This decision makes these revisions:
+
+- It narrows [D110](#d110-move-changes-and-read-only-work-out-of-the-thread): the replacement of [D91](#d91-start-approved-coding-work-in-a-prepared-worktree)'s session move with work by absolute path now applies to the executor's own move call only. The thread's session does move, triggered by the executor.
+- It revises D91's dated note accordingly.
+
+Unchanged: read-only contracts, behavior without the `mstack-executor` agent, Workspace playbook step 5, Tidy's rule, the glossary, tooling, tests, and host settings.
+
+Rejected alternative, "Thread moves on first report": the thread moves itself when the executor's first report or question names the worktree. It is simpler, but the first report usually arrives at the end of the run.
+
+Host evidence, from reading OpenCode v2.4.5 (commit `891bb1ba27226896e237752663fa4d9e5067ed1d` of anomalyco/opencode) and a live trial on 2026-12-06, observed by the executor session `ses_db34dcbe6ffeCXLlzmtbnHzD9J`:
+
+- `packages/core/src/tool/plugin/opencode.ts` defines the `session.move` tool. It takes `sessionID` (default: the calling session) and `directory`, and calls `SessionMove.move` in `packages/core/src/session/move.ts`. Nothing checks that the target is the caller, its child, or its parent. The tool refuses workspace-backed sessions and asks for external-directory authorisation when the destination is outside the current project's worktrees.
+- An idle target moves at once; an active one moves at its next step boundary, delivered as a steer.
+- `move.ts` also moves the target's child sessions in the same directory, recursively, without interrupting them. Moving the thread therefore moves the executor, at its next step boundary, and any running workers. A child created after the move inherits the parent's new directory (`packages/core/src/session.ts`, `location = parent?.location`).
+- Worktrees of the same repository resolve to the same project ID, so the session stays in its project.
+- Trial 1: the executor started a throwaway worker (`ses_db34d5d97ffezhqLgWNG36Xujz`) and moved it by ID to a scratch directory. The call returned `{ sessionID, directory }` and the worker's next `pwd` printed the scratch directory.
+- Trial 2, the real move: the executor moved the thread `ses_db34fe87effeHNYuG4JSSGkXXF` from `/home/michael/code/skills` to `/home/michael/code/worktrees/skills/feat-mstack-thread-follows-worktree`. The call returned `{"sessionID":"ses_db34fe87effeHNYuG4JSSGkXXF","directory":"/home/michael/code/worktrees/skills/feat-mstack-thread-follows-worktree"}`. Inside the same `execute` call, the executor's `pwd` and a newly started worker's `pwd` still printed the main checkout. After that call returned, the host told the executor its working directory had changed to the worktree, its `pwd` printed the worktree, and a new worker started there. The executor was not interrupted and its workers finished normally.
+- Not exercised: a follow-up from the moved thread reaching the executor (source reading says prompts are keyed by session ID in `packages/core/src/tool/plugin/subagent.ts` and `packages/core/src/session/inbox.ts`, so the move should not affect them), the thread's own view of its directory, and the move back before removal.
+
+Four details were settled in drafting; none was put to the user separately. First, because OpenCode moves the executor and its workers along with the thread, "the executor does not move its own session" is implemented as "the executor makes no move call for itself and keeps absolute paths". Second, a failed move does not stop the run: the executor reports the error and the thread moves itself, and a failed move back stops the thread from authorising the removal. Third, the move also happens when the executor reuses an existing worktree for a continuing task. Fourth, the thread reads its ID from `OPENCODE_SESSION_ID`.
+
+Four costs are accepted. The executor and running workers change directory mid-run at their own step boundaries, so the family move is not atomic and only absolute paths are safe. A Tidy run by the thread's executor does not offer the worktree while the thread is still in it, and a thread that is still there when a merge's cleanup or another session removes the worktree is left in a deleted directory. A thread working on several contracts sits in the worktree of the latest one. Sessions listed by directory show the thread under the worktree during the run.
+
+Requires OpenCode 2.4.5, the version checked, with the `session.move` tool advertised to the executor.
+
+Approval: on 2026-12-06 the thread presented the sketch and asked through `question`: "Approve the sketch, and who should trigger the thread's move into the executor's worktree?" The user answered "Executor moves thread (Recommended)", whose description read: "Approve. The brief carries the thread's session ID; the executor moves the thread right after creating the worktree. Host behaviour is tested first; a failure comes back as a question."
+
+Installed copies of the agent definitions under `~/.config/opencode/agents` and the installed bundle change only after the user merges and upgrades.
+
 ## Upstream differences that are not new commitments
 
 The original adaptation condensed the upstream principle set and omitted full Orchestrate and Autopilot protocols and a simulator-cleanup workflow. D91 through D94 add worktree workflows independently. Those are observed coverage differences, not prohibitions or promises to port them later. Review upstream additions against the decisions above instead of treating parity as the acceptance criterion. Arena is explicitly deferred.
 
 ## Validation and cutover snapshot
+
+2026-12-06, D114 working-tree review against `a828653`: the bundle validator found one skill and 102 Markdown files with no errors; bundle and docs formatting and `git diff --check` passed. Host-level check: the two trials on OpenCode v2.4.5 recorded in D114, observed by the executor session `ses_db34dcbe6ffeCXLlzmtbnHzD9J`: a worker moved by ID to a scratch directory, and the thread moved into this change's worktree with the executor and a later worker following. The new and changed link fragments, to D114, D110, D91, and Thread and executor, were checked against their headings with a one-off script. One independent review of the diff returned seven findings. Five were fixed and inspected directly, not re-reviewed: the thread's own move back applies at its next step boundary, a failed move back had no rule, the move back was timed after Tidy's candidate listing, the current executor was left out of the sessions that move back, and two claims in this record were overstated. One was fixed in part: the executor's removal still runs on the brief's authority, with no added rule about where it stands. One was declined: Workspace step 5 stays as written, because orchestration's Executor run already replaces it for the executor. Typechecking and tests were not run because no helper, validator, or packaging file changed. Not exercised: a follow-up from the moved thread to the executor, the thread confirming its directory, the move back before removal or Tidy, a failed move, and a behavioral evaluation of the reworded instructions with fresh agents.
 
 2026-12-05, D113 against `388b68d`: the bundle validator found one skill and 102 Markdown files with no errors; bundle and docs formatting and `git diff --check` passed; and the five link fragments in the new text, to D113, D111, D112, D110, and D90, were checked against their headings. A repository search finds `rex-inbox` only in this file. Typechecking and tests were not run because no helper, validator, or packaging file changed. One independent review of the diff found both agent definitions coherent around the cuts and returned one finding, that the D112 note left that record's notice rule for read-only reports standing; the note was reworded and inspected directly, not re-reviewed. The `skill-creator` behavioral evaluation was not run. The host-level delegation check was not run: no live thread or executor has run from the changed definitions, which cannot happen until they are merged and installed, and the executor for this change still ran from the installed `388b68d` copies.
 

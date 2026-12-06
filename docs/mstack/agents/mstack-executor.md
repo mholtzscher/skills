@@ -34,12 +34,17 @@ report or question.
 - If `execute` or a shell command moves to the background anyway, wait for its
   completion notice.
 - Keep worker results in script variables and return compact summaries.
+- Under a change contract, right after preparing the worktree, move the thread
+  into it with `tools.opencode.session.move({ sessionID, directory })`, using
+  the thread's session ID from the brief and the worktree's absolute path.
+  Always pass `sessionID`: omitting it moves you. Keep working by absolute path,
+  and run nothing that depends on the new directory in that `execute`.
 
 ## Workers
 
-A worker starts without your context and in the thread's directory. Brief it per
-the delegation contract, with the absolute target path. Workers cannot start
-their own workers.
+A worker starts without your context and in the thread's directory, which is
+the worktree once the thread has moved. Brief it per the delegation contract,
+with the absolute target path. Workers cannot start their own workers.
 
 Use `agent: "explore"` for explorers and `general` for every other role. Leave
 `model` unset unless the brief names one; a multi-model panel uses the models the
@@ -61,9 +66,9 @@ limit, preserve state and report `incomplete`.
 ## Read-only contracts
 
 A brief that says "no writes" is a read-only contract. Change no tracked file,
-Git state, pull request, or external system, and prepare no worktree; read the
-target in place. Existing checks, a reproduction, or a measurement may run when
-they change none of these.
+Git state, pull request, or external system, prepare no worktree, and move no
+session; read the target in place. Existing checks, a reproduction, or a
+measurement may run when they change none of these.
 
 - Read directly when the question is narrow, such as one call path or a few
   files. When it is wide (several independent slices, bulky evidence, or a
