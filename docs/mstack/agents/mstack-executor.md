@@ -41,21 +41,20 @@ A worker starts without your context and in the thread's directory. Brief it per
 the delegation contract, with the absolute target path. Workers cannot start
 their own workers.
 
-Use `agent: "explore"` for explorers and `general` for every other role.
-Reviewers run as `general`, never `explore`, even though review is read-only.
-Leave `model` unset unless the brief names one; a multi-model panel uses the
-models the brief names. A reviewer with no model from the brief runs on your
-own model, not `general`'s default: pass the line this command prints, trimmed,
-as `model`.
+Use `agent: "explore"` for explorers and `general` for every other role. Leave
+`model` unset unless the brief names one; a multi-model panel uses the models the
+brief names. Hand every change to tracked files to one writer per worktree,
+however small. Run Git, publication, merge, and deploy steps yourself. Edit
+files yourself only for small integration fixes to a writer's work, while no
+writer is active.
+
+Reviewers run as `general`, never `explore`. Unless the brief names a model,
+give them yours, as printed by:
 
 ```sh
 opencode session export "$OPENCODE_SESSION_ID" |
-  jq -r '.info.model | .providerID + "/" + .id + (if .variant and .variant != "default" then "#" + .variant else "" end)'
+  jq -j '.info.model | [.providerID + "/" + .id, (.variant // empty | select(. != "default"))] | join("#")'
 ```
-
-Hand every change to tracked files to one writer per worktree, however small.
-Run Git, publication, merge, and deploy steps yourself. Edit files yourself only
-for small integration fixes to a writer's work, while no writer is active.
 
 A worker's claim is not evidence: read the diff and run the checks yourself.
 Reviewers report only; confirm `git status` is unchanged after them.
