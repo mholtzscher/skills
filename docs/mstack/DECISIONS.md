@@ -646,11 +646,23 @@ Installed copies of the agent definitions under `~/.config/opencode/agents` chan
 
 Approval: on 2026-12-05 the user wrote "i want to remove the rex-inbox usage from mstack". The thread presented a sketch covering the two agent-definition deletions, keeping D111 as superseded, this record, and no replacement channel, and the user replied "approved" in chat.
 
+### D115: Run reviewers as `general`
+
+Accepted 2026-12-06. [agents/mstack-executor.md](agents/mstack-executor.md) now says that reviewers run as `general`, never `explore`, even though review is read-only. The rule "`explore` for explorers and `general` for every other role" already sent reviewers to `general`, but it never named them, and because review is read-only it looked as if `explore` could be used. Orchestration's role table, the reviewer brief, and the bundle (`mstack/`) do not change.
+
+Evidence: a read-only investigation of recent sessions found that five of six reviewer workers ran as `general`. One executor started its reviewer with `agent: "explore"`, so that review ran on the model configured for the `explore` agent instead of the session's model.
+
+Installed copies of the agent definitions under `~/.config/opencode/agents` change only after the user upgrades them.
+
+Approval: on 2026-12-06 the thread proposed two changes: "1. In `mstack-executor.md`, say outright that reviewers run as `general`, never `explore`. 2. In the reviewer brief guidance, require the `Findings`/`Summary` report format." The user replied "fix #1 only", so the second change was not made.
+
 ## Upstream differences that are not new commitments
 
 The original adaptation condensed the upstream principle set and omitted full Orchestrate and Autopilot protocols and a simulator-cleanup workflow. D91 through D94 add worktree workflows independently. Those are observed coverage differences, not prohibitions or promises to port them later. Review upstream additions against the decisions above instead of treating parity as the acceptance criterion. Arena is explicitly deferred.
 
 ## Validation and cutover snapshot
+
+2026-12-06, D115 against `a828653`: the bundle validator found one skill and 102 Markdown files with no errors; bundle and docs formatting and `git diff --check` passed. The new text adds no link fragments; its one new link is a file link to the executor definition. Typechecking and tests were not run because no helper, validator, or packaging file changed. One independent review of the diff, run as `general`, returned no findings. One model-only forward test: three fresh agents each read one version of the executor definition and named the agent type they would use for a reviewer, an explorer, and a tester. Both readers of the new wording chose `general` for the reviewer, and one quoted the new sentence. The reader of the old wording also chose `general`, so the test did not reproduce the misreading and does not show that the new sentence prevents it. The host-level delegation check was not run: no executor has run from the changed definition, which cannot happen until it is merged and installed. The `skill-creator` behavioral evaluation was not run.
 
 2026-12-05, D113 against `388b68d`: the bundle validator found one skill and 102 Markdown files with no errors; bundle and docs formatting and `git diff --check` passed; and the five link fragments in the new text, to D113, D111, D112, D110, and D90, were checked against their headings. A repository search finds `rex-inbox` only in this file. Typechecking and tests were not run because no helper, validator, or packaging file changed. One independent review of the diff found both agent definitions coherent around the cuts and returned one finding, that the D112 note left that record's notice rule for read-only reports standing; the note was reworded and inspected directly, not re-reviewed. The `skill-creator` behavioral evaluation was not run. The host-level delegation check was not run: no live thread or executor has run from the changed definitions, which cannot happen until they are merged and installed, and the executor for this change still ran from the installed `388b68d` copies.
 

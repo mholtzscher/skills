@@ -41,12 +41,13 @@ A worker starts without your context and in the thread's directory. Brief it per
 the delegation contract, with the absolute target path. Workers cannot start
 their own workers.
 
-Use `agent: "explore"` for explorers and `general` for every other role. Leave
-`model` unset unless the brief names one; a multi-model panel uses the models the
-brief names. Hand every change to tracked files to one writer per worktree,
-however small. Run Git, publication, merge, and deploy steps yourself. Edit
-files yourself only for small integration fixes to a writer's work, while no
-writer is active.
+Use `agent: "explore"` for explorers and `general` for every other role.
+Reviewers run as `general`, never `explore`, even though review is read-only.
+Leave `model` unset unless the brief names one; a multi-model panel uses the
+models the brief names. Hand every change to tracked files to one writer per
+worktree, however small. Run Git, publication, merge, and deploy steps yourself.
+Edit files yourself only for small integration fixes to a writer's work, while
+no writer is active.
 
 A worker's claim is not evidence: read the diff and run the checks yourself.
 Reviewers report only; confirm `git status` is unchanged after them.
