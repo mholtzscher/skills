@@ -70,9 +70,9 @@ Correct the log, not the story. The audit never edits or removes a row, even an 
 
 Missing or partial transcript access, tool outcomes, or resolving evidence means a partial or unverified audit with the exact coverage gaps named, not a pass. Owner audit and independent review are distinct. A read-only audit or review request never gains write authority from these correction instructions. Propose correction rows until their append is approved.
 
-## Selective review of the trail
+## Independent review of the trail
 
-Before handing back, use an independent report-only reviewer when useful, through [orchestration](../../references/orchestration.md) and configured agents and models. The reviewer reads the audit trail and the run's transcript, then flags what the user should pay attention to. This is not a redo of the work, but a scan for what's suboptimal or risky:
+When the run completes, launch an independent report-only reviewer before handing back. At a pause, report the trail as not independently reviewed. The reviewer reads the audit trail and the run's transcript, then flags what the user should pay attention to. This is not a redo of the work, but a scan for what's suboptimal or risky:
 
 - Decisions logged with weak or absent evidence.
 - Verification steps skipped or claimed without proof in the transcript.

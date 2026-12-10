@@ -2,8 +2,6 @@
 
 Read [Question the premise](../../principles/question-the-premise.md).
 
-Follow [orchestration](../../references/orchestration.md) for who reads, writes, and reviews.
-
 Every shipped change must address a mechanism supported by runtime evidence. A precaution that "might help" remains a hypothesis, not a fix. Discard changes motivated by a refuted hypothesis, reverting only your owned, scoped edits. Preserve user work, unrelated changes, history, and diagnostic evidence.
 
 1. **Reproduce the reported failure.** Establish the intended behavior, symptom, trigger, and affected revision. Inspect existing tests, logs, traces, and relevant consumers. Drive the actual matching UI, CLI, or service boundary yourself with available tools and the relevant control skill, such as agent-browser or terminal-control, even when a debug protocol asks the user to reproduce. Drive them as far as current authority allows before asking the user, then state the specific reason they cannot reach the target. If the failure does not appear, synthesize the trigger, tighten conditions, or instrument the path within approved scope. New code or a stateful experiment requires [approval](../planning/PLAYBOOK.md#approval) and an isolated disposable target. Missing reproduction evidence leaves the cause unproven rather than making source inspection a substitute.

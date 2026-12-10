@@ -1,6 +1,6 @@
 # Explorer Prompt Template
 
-When delegating an exploration slice, build the explorer's prompt from this template. Fill in the placeholders and add the Brief fields and the explorer limits from [orchestration](../../../../references/orchestration.md). For direct research, use the same fields for each slice.
+When delegating an exploration slice, build the explorer's prompt from this template. Fill in the placeholders and add the Brief fields and the explorer limits. For direct research, use the same fields for each slice.
 
 ---
 

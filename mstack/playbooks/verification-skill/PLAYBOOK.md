@@ -57,7 +57,7 @@ Audit the verification skill and its feature map against source and live behavio
 
 1. Locate the explicitly supplied verification skill, or discover the project's skill with launch/drive instructions and a feature map. Ask if several candidates are plausible. If none exists, stop and recommend [Create](#create).
 2. Reconcile the feature index with its files. Identify missing, duplicate, dead, or unindexed entries. Record proposed corrections before editing; a read-only audit remains read-only.
-3. Establish source coverage for every feature file. Use bounded read-only explorers through [orchestration](../../references/orchestration.md) when separate context helps, grouping independent features sensibly. They return a feature summary, source entry points, likely drift or none, and a live recipe; they neither edit nor drive the app.
+3. Establish source coverage for every feature file. For more than a few feature files, use bounded read-only explorers, grouping independent features sensibly. They return a feature summary, source entry points, likely drift or none, and a live recipe; they neither edit nor drive the app.
 4. Reconcile the evidence and merge overlapping recipes into as few app states as practical. Spot-check cited drift and inspect recent source changes for unmapped user-facing surfaces; require concrete source paths. Propose a bounded correction sketch and obtain approval before changing docs, maps, or helpers. Reuse approved scope, and reopen it for materially different corrections discovered live.
 
 ### Drive and reconcile
