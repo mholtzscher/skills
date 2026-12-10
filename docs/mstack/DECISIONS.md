@@ -48,6 +48,8 @@ Read relevant principle leaves before applying them and cite a principle when it
 
 Code cleanup, prose cleanup, and comment review are distinct mandatory passes before publication. Comment review preserves useful non-obvious rationale and investigates uncertain constraints. Default-to-delete treatment of unresolved constraints is rejected.
 
+The three distinct passes are superseded by [D119](#d119-keep-only-prose-cleanup-in-the-cleanup-playbook). The three checks stay mandatory before publication, and the protection of useful rationale remains accepted.
+
 ### D10: Vendor selected procedures; keep specialists external
 
 Show-me, show complexity, spec-planner, grilling, domain modeling, orchestration, explanation, review, forensics, and related procedures are maintained mstack content behind the single entry. Service-design, go-test-effectiveness, skill-creator, writing-for-agents, agent-browser, and terminal-control stay external.
@@ -278,11 +280,15 @@ Accepted 2026-10-22. Keep standalone verification and cleanup in Publish's calle
 
 The nested publication entry and standalone preparation ownership are superseded by [D59](#d59-make-publish-a-single-prepared-operation). The stop-after-publication decision remains accepted.
 
+The cleanup passes named here are now the pre-publication checks in Finish delivery step 3, under [D119](#d119-keep-only-prose-cleanup-in-the-cleanup-playbook).
+
 ### D59: Make Publish a single prepared operation
 
 Accepted 2026-10-22. Collapse Publish into one operation at `#publish`. Verification and cleanup are caller-owned prerequisites for the scoped snapshot, including standalone publication; Publish no longer runs preparation. Finish delivery retains its verification and cleanup steps and calls `#publish`. Explain publication authority as a request including scoped commits, push, and PR creation/update. End with the verified PR URL and published head, without monitoring guidance in Publish. This supersedes D58's nested `#publication` entry and standalone preparation paragraph while preserving mandatory cleanup, write boundaries, and the separate Watch and feedback-fix workflows. Approval: the user accepted the three discussed findings from Plannotator review `pn-0f872c` with `apply those`.
 
 The user subsequently requested removing the caller-ownership sentence from Publish because it adds confusing coordination text. Preparation ownership remains recorded here and in the workflows that perform it, rather than restated in Publish.
+
+The cleanup passes named here are now the pre-publication checks in Finish delivery step 3, under [D119](#d119-keep-only-prose-cleanup-in-the-cleanup-playbook).
 
 ### D60: Remove Feature's duplicate verification invocation
 
@@ -299,6 +305,8 @@ Accepted 2026-10-22. Remove Help's instruction to use playbook and PR intent tab
 ### D63: Remove Comment review's provenance sentence
 
 Accepted 2026-10-22. Delete the introductory upstream-comparison sentence from Comment review. Its operative preservation and investigation rules remain intact, including D09's protection of unresolved rationale. This follows D38's removal of non-operative framing. Approval: the user selected all five cleanup suggestions with `apply each as their own commit`.
+
+[D119](#d119-keep-only-prose-cleanup-in-the-cleanup-playbook) moves Comment review's rules to the smell baseline, without the ban on a comment-count target.
 
 ### D64: Remove Refactoring's opening slogan
 
@@ -611,7 +619,7 @@ This decision makes these revisions:
 - It replaces the orchestration sentences that [D117](#d117-match-orchestration-to-the-current-subagent-tools) corrected. The launch, follow-up, and cancel facts stay in the Launch section. The spawn example and the rule that only advertised operations establish state are removed.
 - It narrows [D88](#d88-make-opencode-implicit-and-remove-host-adapters)'s schema inspection and discovered agent names. Orchestration now names the `explore` and `general` agents and no longer tells the root to inspect the `subagent` schema.
 
-Finish delivery gives code cleanup to the reviewer for the simplest solution, and comment review and doc prose cleanup to the reviewer for project standards and tests. Both report and apply nothing. The cleanup playbook still defines the three passes, as [D09](#d09-keep-all-three-cleanup-passes-and-useful-rationale) requires. A repair or agreed-feedback fix that a writer makes after the four reviewers ran gets one reviewer before the push.
+Finish delivery gives code cleanup to the reviewer for the simplest solution, and comment review and doc prose cleanup to the reviewer for project standards and tests. Both report and apply nothing. [D119](#d119-keep-only-prose-cleanup-in-the-cleanup-playbook) then removes Code cleanup and Comment review from the cleanup playbook. A repair or agreed-feedback fix that a writer makes after the four reviewers ran gets one reviewer before the push.
 
 Two costs are accepted. A defect that passes the checks and all four reviewers reaches the PR without the root having read it. Every change a writer made costs one run on the root's model.
 
@@ -619,11 +627,38 @@ Rejected alternatives: one writer per change, parallel writers each in a separat
 
 Approval: the user wrote "I really just want to use sub-agents to do work because I have my default general agents in Open Code to be very cheap models that we can run massively parallel. So if we need to make changes in a turn to more than two files, we should probably have a sub-agent do it." Through `question` the user chose "Split in one worktree", "Strict (Recommended)", "Cheap panel plus strong", "Every writer change (Recommended)", "Inspect, then decide (Recommended)", "Pass model parameter", and "Root judges", then wrote "I want to make sure we're doing guardrails, not a super strict workflow". The user's Plannotator comment "I'm worried this will bloat the context of the root" changed "Read the diff" to "Check the result", and the user approved that draft (`pn-2adbac`). After the first review the user approved eight additions (`pn-194669`) with the note "I want to add a cheap reviewer that also looks at the code from the perspective of is this the simplest way to solve this problem? Is it the least amount of code needed to solve the problem?" After the recheck the user approved three further edits through `question`: "Drop repeated sentence", "Fix the done-check", and "Writer keeps going". The user chose "Stack on #30" for delivery.
 
+### D119: Keep only prose cleanup in the cleanup playbook
+
+Accepted 2026-12-10. The cleanup playbook keeps its Prose cleanup section, which eight callers use, and loses Before publication, Code cleanup, and Comment review. Two explorers compared each sentence with the rest of the bundle. About half of the Code cleanup and Comment review sentences were already stated elsewhere, mostly in the Review playbook, and the code-quality lens already asks for structural simplification.
+
+- Finish delivery step 3 names the three checks before publication: unnecessary code, comments, and prose. For a change that writers made, the reviewer for the simplest solution is briefed with the code-quality lens, and the reviewer for project standards and tests is briefed with the smell baseline and prose cleanup. When the root makes the change itself, it applies the same three sources and checks the diff against project standards.
+- The comment rules move to a Comments section in the smell baseline. The section covers comments that the diff adds, changes, or removes, and unchanged comments beside changed code. The rules keep the protection of useful rationale and unresolved constraints that [D09](#d09-keep-all-three-cleanup-passes-and-useful-rationale) requires and that [D63](#d63-remove-comment-reviews-provenance-sentence) left intact.
+- The guard against removing legitimate boundary validation moves to the code-quality lens.
+- The entry routes "Clean up the scoped change" and "Review comment value" to Ordinary review. For those requests it uses only the code-quality lens, the comment rules, and prose cleanup.
+
+This supersedes D09's three distinct cleanup passes. The three checks stay mandatory before publication.
+
+Five things are lost or changed:
+
+- A standalone cleanup request gains an approval step, because Code cleanup could apply behavior-preserving changes directly and Review reports first.
+- Code cleanup's checklist no longer exists as one list, and its "deep nesting" item appears nowhere else.
+- "Prefer a focused correction over a broad rewrite" is dropped. Finish delivery step 3 says instead that a finding that changes the approved design returns to approval.
+- The bans on deleting to meet a count are dropped. The Minimize reader load principle keeps a warning about line-count quotas.
+- Comment investigation no longer links to How and Why, because a reference file may not link up to a playbook.
+
+Rejected alternative: deleting the playbook and pointing the eight prose callers at the technical-writing standard.
+
+Approval: the user chose option "2" to move the reviewer routing from the cleanup playbook into Finish delivery step 3. The user then wrote "I'm questioning whether we should keep the cleanup playbook. I feel like it is just kind of an amalgamation of things that should be in other parts of the skill stack." and chose through `question` "Keep Prose cleanup only", "Review, then apply (Recommended)", and "Add to PR #31".
+
 ## Upstream differences that are not new commitments
 
 The original adaptation condensed the upstream principle set and omitted full Orchestrate and Autopilot protocols and a simulator-cleanup workflow. D91 through D94 add worktree workflows independently. Those are observed coverage differences, not prohibitions or promises to port them later. Review upstream additions against the decisions above instead of treating parity as the acceptance criterion. Arena is explicitly deferred.
 
 ## Validation and cutover snapshot
+
+2026-12-10, D119 against `e9f8836`: the bundle validator found one skill and 102 Markdown files. Formatting and `git diff --check` passed. The two Prose cleanup paragraphs are identical to their previous text. Every link to `#prose-cleanup` and `#ordinary-review` resolves, and no link to a deleted section remains. Two writers edited eight files in one worktree on separate file lists, and the root edited this record. Every changed path was on exactly one list. Four reviewers read the change. They found that the first Comments section covered only comments the diff adds or changes, that the reviewer briefs had lost their absolute paths, that the root's own change had lost its standards check, and that the first draft of D119 listed three losses where there were five. Those findings were fixed.
+
+Not exercised: a standalone cleanup request through Ordinary review, and reviewers applying the code-quality lens and the comment rules to a change that contains code.
 
 2026-12-10, D118 against `71b8443`: the bundle validator found one skill and 102 Markdown files. Formatting and `git diff --check` passed. The moved Scheduled checks section differs from its source only by the two added sentences, and both `#scheduled-checks` links resolve. The change was made under the new guardrails in session `ses_d9e376af1ffeSMAMR2Xpsk5lFA`, and that run is the host-level check.
 

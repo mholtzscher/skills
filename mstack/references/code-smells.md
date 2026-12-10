@@ -1,6 +1,6 @@
 # Smell baseline
 
-A fixed set of code smells from chapter 3 of Fowler's _Refactoring_ that applies to a diff even when a repository documents nothing. Two rules bind it:
+A fixed set of code smells from chapter 3 of Fowler's _Refactoring_, plus the comment rules below, that applies to a diff even when a repository documents nothing. Two rules bind it:
 
 - **The repository overrides.** A documented repository standard always wins. Where it endorses something the baseline would flag, suppress the smell.
 - **Always a judgment call.** Report each smell as a labelled heuristic, such as "possible Feature Envy", never a hard violation. Skip anything tooling already enforces.
@@ -20,4 +20,13 @@ Each entry says what the smell is, then how to fix it. Match each one against th
 - **Middle Man.** A class or function that mostly just delegates onward. Fix: cut it and call the real target directly.
 - **Refused Bequest.** A subclass or implementer that ignores or overrides most of what it inherits. Fix: drop the inheritance and use composition.
 
-Report each smell with its name and the quoted hunk.
+## Comments
+
+Check the comments that the diff adds, changes, or removes, and the unchanged comments beside changed code:
+
+- Remove stale claims, commented-out abandoned code, and narration already obvious from names and control flow.
+- Preserve legal notices, public API contracts, useful issue or decision links, and concise explanations of non-obvious constraints or mechanisms.
+- Investigate "do not remove", suppressions, workarounds, and surprising assertions through source, tests, and history before proposing a change. Keep a potentially meaningful constraint until its role is understood.
+- Prefer a clearer name, type, assertion, test, or lint when it can encode the constraint more reliably.
+
+Report each smell with its name and the quoted hunk, and each comment finding with its location and suggested change.

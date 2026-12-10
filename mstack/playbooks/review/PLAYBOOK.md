@@ -22,7 +22,7 @@ Stop at the report. Do not auto-apply findings, post GitHub comments, resolve th
 
 ## Ordinary review
 
-Inspect correctness, contracts, failure cases, compatibility, and meaningful test protection. Work directly when that meets the request; use independent reviewers when useful and supported.
+Inspect correctness, contracts, failure cases, compatibility, and meaningful test protection. Work directly when that meets the request; use independent reviewers when useful and supported. For a request to clean up a change or to review its comments, use only the sources that apply: the [code-quality lens](references/code-quality-review.md), the comment rules in the [smell baseline](../../references/code-smells.md), and [prose cleanup](../cleanup/PLAYBOOK.md#prose-cleanup) for changed prose. For such a request, report the findings, apply the ones the user approves, rerun affected checks, and stop.
 
 Report findings with narrow locations, mechanism, consequence, and correction. Classify them as **Act on**, **Consider**, **Noted**, or **Dismissed**, with reasons; prioritize real defects over preference and speculative churn. Report standards findings in a separate **Standards** section, each with its bucket and citing its file and rule or naming its smell. A standards finding that is also a correctness or security defect stays in its main bucket with the citation, and its Standards entry refers to it. Include the reviewed snapshot, actual checks, and material gaps. Load the [rubric](references/rubric.md) for detailed review lenses or the [lead framework](references/lead-judgment.md) when adjudicating findings; ordinary review does not require the entire interrogate panel or report shape.
 
