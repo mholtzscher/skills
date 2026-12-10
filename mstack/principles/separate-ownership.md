@@ -8,4 +8,4 @@ Before serializing competing writes, ask whether the actors need the same mutabl
 
 Instructions and conventions are not concurrency control. State the actual mechanism and its limits rather than claiming a written rule supplies a lock.
 
-Keep one active writer per worktree. Give every shared interface and generation step an owner. Isolate concurrent writers and accept prerequisite changes before dependent integration. Verify the assembled result rather than adding together isolated green reports. Follow [orchestration](../references/orchestration.md) for ownership and acceptance.
+Give each writer its own list of files. Writers may share a worktree when their lists do not overlap and no writer needs another writer's unwritten change. The root's comparison of changed paths with the lists detects some out-of-list edits and prevents none. Give every shared interface and generation step an owner, and accept prerequisite changes before dependent work starts. Verify the assembled result rather than adding together isolated green reports. Follow [orchestration](../references/orchestration.md) for ownership and acceptance.

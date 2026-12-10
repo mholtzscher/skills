@@ -53,7 +53,7 @@ Can you tell that this code works from reading it?
 - Check the real thing, not a proxy. If the code checks liveness via file mtime or cached state instead of reading the actual value, that's a verification gap.
 - For delegated or async work: does the code verify actual output artifacts, or does it trust self-reports and summaries?
 
-Report missing protection as a verification gap, not a bug by itself. A report-only reviewer proposes needed execution to the lead or an authorized tester.
+Report missing protection as a verification gap, not a bug by itself. A report-only reviewer proposes needed execution to the lead.
 
 ## Complexity Budget
 

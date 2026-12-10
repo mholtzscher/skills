@@ -2,7 +2,7 @@
 
 Read [Question the premise](../../principles/question-the-premise.md).
 
-Use direct work or selective bounded delegation through [orchestration](../../references/orchestration.md).
+Follow [orchestration](../../references/orchestration.md) for who reads, writes, and reviews.
 
 Every shipped change must address a mechanism supported by runtime evidence. A precaution that "might help" remains a hypothesis, not a fix. Discard changes motivated by a refuted hypothesis, reverting only your owned, scoped edits. Preserve user work, unrelated changes, history, and diagnostic evidence.
 

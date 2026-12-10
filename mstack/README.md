@@ -47,7 +47,7 @@ Agents do not add doc files on their own. A new doc needs your approval, a chang
 
 Focused requests keep their own stopping points. Planning produces a proposal, review produces findings, and a checks request reports current CI. [PR operations](playbooks/pull-requests/PLAYBOOK.md) are independently selectable.
 
-Delegation is selective, with one writer for coupled implementation and OpenCode-configured models. Principles are read when relevant and cited when they materially change a decision.
+The lead agent edits at most two files in a change. Larger changes go to writers on OpenCode-configured models, and reviewers read every change a writer made. Principles are read when relevant and cited when they materially change a decision.
 
 ## Requirements
 

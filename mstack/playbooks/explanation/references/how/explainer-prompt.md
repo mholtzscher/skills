@@ -1,6 +1,6 @@
 # Explainer Prompt Template
 
-Use this template to synthesize a complex trace directly or to brief a delegated explainer. Fill in the placeholders with findings from both direct and delegated research. When delegating, add the bounded read-only contract required by [orchestration](../../../../references/orchestration.md).
+Use this template to synthesize a complex trace directly or to brief a delegated explainer. Fill in the placeholders with findings from both direct and delegated research. When delegating, add the Brief fields and the explorer limits from [orchestration](../../../../references/orchestration.md).
 
 ---
 

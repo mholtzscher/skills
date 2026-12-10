@@ -8,7 +8,7 @@ Mstack organizes engineering work through a single requested workflow.
 
 **Principle:** Decision guidance that applies across playbooks.
 
-**Role:** A bounded responsibility assigned to a delegated agent, such as explorer, implementer, or reviewer.
+**Role:** A bounded responsibility assigned to a delegated agent, such as explorer, writer, or reviewer.
 
 **Tour:** An ordered walkthrough of a change or data model for a reader outside the current chat or needing more depth, with each stop led by a visual and anchored to source. A single in-chat view is Show me, not a tour.
 
