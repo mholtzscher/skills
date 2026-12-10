@@ -5,7 +5,7 @@
 1. Agree on the outcome, dependency graph, sketch/spec, stack boundaries, and whether the request includes merging. Use small independently verifiable units rather than arbitrary file-count splits.
 2. Create a base-branch chain: root targets the intended trunk; each dependent PR targets its parent branch. Independent changes can target trunk separately. Git and `gh` suffice; Graphite is optional only when requested and installed.
 3. Give each active writer an isolated worktree, clear ownership, and an exact base. Integrate only accepted work. Record branch/PR/base/head identities in a task-specific handoff when the program spans sessions.
-4. Run local checks, mandatory cleanup, publication, and required CI for each delivery unit. Verify integration between units and after rebases/retargeting. Never force-push a shared branch as an implicit recovery step.
+4. Run local checks, the pre-publication checks in step 3 of [Finish delivery](../finish-delivery/PLAYBOOK.md), publication, and required CI for each delivery unit. Verify integration between units and after rebases/retargeting. Never force-push a shared branch as an implicit recovery step.
 5. Report the ordered stack and its actual verified state.
 
 ## Shipping

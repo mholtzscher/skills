@@ -49,11 +49,11 @@ If an explicit `@mstack` invocation cannot load this entry, report that rather t
 | Review recent work and live state                                  | [Recall](playbooks/continuity/PLAYBOOK.md#recall)                                     |
 | Retro the current session for skill lessons                        | [Reflect](playbooks/reflect/PLAYBOOK.md)                                              |
 | Summarize progress in the current conversation                     | [Catch up](playbooks/continuity/PLAYBOOK.md#catch-up)                                 |
-| Clean up the scoped change (code, prose, comments)                 | [Code cleanup](playbooks/cleanup/PLAYBOOK.md#code-cleanup)                            |
+| Clean up the scoped change (code, prose, comments)                 | [Review](playbooks/review/PLAYBOOK.md#ordinary-review)                                |
 | Write or review technical documentation                            | [Technical writing](playbooks/technical-writing/PLAYBOOK.md)                          |
 | Audit, prune, or organize project docs and specs                   | [Docs](playbooks/docs/PLAYBOOK.md)                                                    |
 | Improve prose                                                      | [Prose cleanup](playbooks/cleanup/PLAYBOOK.md#prose-cleanup)                          |
-| Review comment value                                               | [Comments](playbooks/cleanup/PLAYBOOK.md#comment-review)                              |
+| Review comment value                                               | [Review](playbooks/review/PLAYBOOK.md#ordinary-review)                                |
 | Find, apply, or survey project coding standards                    | [Coding standards](playbooks/coding-standards/PLAYBOOK.md)                            |
 | Capture lessons about project code as rules or checks              | [Capture](playbooks/coding-standards/PLAYBOOK.md#capture)                             |
 | Explain mstack usage or dependencies                               | [Help](playbooks/help/PLAYBOOK.md)                                                    |
