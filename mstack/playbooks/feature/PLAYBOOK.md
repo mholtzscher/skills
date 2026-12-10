@@ -2,7 +2,7 @@
 
 1. Inspect affected behavior, callers, ownership, and the user experience. Use [how](../explanation/PLAYBOOK.md#how) for unfamiliar subsystems. Read [Model the domain](../../principles/model-the-domain.md) and [Experience first](../../principles/experience-first.md).
 2. Follow [planning](../planning/PLAYBOOK.md), or locate the approval for an existing sketch/spec.
-3. Name deliverables, dependency order, and validation. Follow [orchestration](../../references/orchestration.md) for who writes and who reviews.
+3. Name deliverables, dependency order, and validation.
 4. Implement the smallest complete behavior. Keep a concise account of assumptions and resolve material deviations before changing the agreed design.
 5. [Finish delivery](../finish-delivery/PLAYBOOK.md).
 

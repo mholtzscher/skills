@@ -128,6 +128,8 @@ Accepted 2026-10-15. Restore the decision-trail procedure, six-column template, 
 
 The every-reply Attention-section requirement is superseded by [D86](#d86-report-trail-review-status-at-completion-or-handoff).
 
+Selective review is superseded by [D120](#d120-read-orchestration-before-every-task). The review runs when a run completes.
+
 ### D26: Restore the consolidated principles
 
 Accepted 2026-10-15. Restore substantive diagnostics and examples from the 24 principle sources into the 14 consolidated files. The user chose evidence-driven tool creation, risk-based semantic types, and declared migration phases. The proceed-first policy stays rejected.
@@ -228,9 +230,13 @@ Accepted 2026-10-20. Keep shared rules in `SKILL.md` focused on scope, approval,
 
 The separate procedural-table organization is superseded by [D48](#d48-remove-duplicate-entry-routers), and host-selection routing by [D88](#d88-make-opencode-implicit-and-remove-host-adapters), and the removal of response-style advice from the entry by [D107](#d107-shape-replies-in-the-entry); the compact shared contract remains accepted.
 
+The conditional route to orchestration is superseded by [D120](#d120-read-orchestration-before-every-task).
+
 ### D48: Remove duplicate entry routers
 
 Accepted 2026-10-20. Route PR requests directly from the main playbook table to the Pull requests playbook, whose sections own operation selection. Remove the Supporting procedures table introduced by D47. Keep necessary planning, standards, verification, and orchestration links beside the applicable contract or host guidance; publication procedures already invoke cleanup. This supersedes D03's entry-level PR intent routing and D47's separate procedural table, preserving the independent PR intents of D06 and mandatory cleanup of D09. Approval: user requested addressing annotations 1 and 2 in Plannotator review `pn-56c515`, questioning the repeated PR playbook and second router.
+
+The orchestration links beside the applicable contract are removed by [D120](#d120-read-orchestration-before-every-task).
 
 ### D49: Place orientation before routing
 
@@ -413,6 +419,8 @@ Accepted 2026-10-23. Make discovery of applicable project verification skills an
 ### D88: Make OpenCode implicit and remove host adapters
 
 Accepted 2026-10-25. Support OpenCode V2 only and remove both host adapters and all runtime platform-selection branches. Put `question` and deferred-tool discovery guidance in the entry, delegation mechanics in orchestration, session/API retrieval in history, invocation and installation in README and Help, and scheduling limits in Autonomous run and PR Watch. Callers link directly to the relevant procedure. Generated verification skills use OpenCode discovery and `@verify-<app>` invocation. Preserve actual-schema checks, configured-agent/model selection, permission boundaries, and honest reporting of unavailable capabilities. This supersedes D51 and the host-selection portions of D03 and D47. Historical Pi validation remains dated evidence, not a current support commitment. Approval: the user requested removing the Pi/OpenCode distinction because they only use OpenCode, then answered `approved` to the complete OpenCode-only sketch in this session. The rationale is to remove repeated platform choices and an adapter layer with no remaining variation.
+
+The direct links from callers to orchestration are removed by [D120](#d120-read-orchestration-before-every-task). Callers still link directly to the other procedures.
 
 ### D89: Close OpenCode-only review gaps
 
@@ -650,11 +658,43 @@ Rejected alternative: deleting the playbook and pointing the eight prose callers
 
 Approval: the user chose option "2" to move the reviewer routing from the cleanup playbook into Finish delivery step 3. The user then wrote "I'm questioning whether we should keep the cleanup playbook. I feel like it is just kind of an amalgamation of things that should be in other parts of the skill stack." and chose through `question` "Keep Prose cleanup only", "Review, then apply (Recommended)", and "Add to PR #31".
 
+### D120: Read orchestration before every task
+
+Accepted 2026-12-10. The entry says "Before starting any task, read orchestration. Read it again after compaction." No playbook, principle, or reference file links to orchestration. The bundle's README keeps its link, because it is written for people.
+
+Under [D118](#d118-replace-selective-delegation-with-guardrails-for-cheap-workers) the guardrails apply to almost every task: the two-file rule before any change, and the explorer rule for any wide read. Twenty of the 30 `PLAYBOOK.md` files linked to orchestration. The entry's pointer was conditional on a change touching more than two files. The root therefore had to predict the file count before it had read the rule. The first review of D118 found that the refactoring playbook could reach orchestration only through the entry.
+
+Two explorers classified the 34 links, and each was handled in one of five ways:
+
+- A sentence that only pointed at orchestration is deleted.
+- A sentence that carried an instruction for its own step stays without the link. Where it needs to, it names orchestration in plain words, as in "the four reviewers that orchestration requires".
+- A sentence that restated the selective policy D118 superseded is rewritten. Examples are "when useful" and "configured models rather than a fixed cheap-model fanout".
+- A sentence that repeated a guardrail is deleted. The Separate ownership principle and the Workspace playbook each lose one.
+- The entry's pointer is rewritten, and the README's link stays.
+
+Five rewrites change what a playbook does:
+
+- Decision trail launches its report-only reviewer whenever a run completes, where it launched one "when useful". At a pause it reports the trail as not independently reviewed.
+- Reflect launches a reviewer for each lens. It examines a lens directly only when that launch fails, where it examined all three directly for a narrow session.
+- Planning's spec reference no longer tells the root to check available agents and the tool schema before delegated discovery.
+- Forensics delegates bounded slices of a large artifact to workers, where it delegated "when useful and available".
+- Verification skill uses explorers for more than a few feature files, where it used them "when separate context helps".
+
+This revises the parts of three decisions that concern orchestration: [D47](#d47-keep-the-entry-contract-separate-from-procedures)'s conditional route from the entry, [D48](#d48-remove-duplicate-entry-routers)'s orchestration links beside the applicable contract, and [D88](#d88-make-opencode-implicit-and-remove-host-adapters)'s direct links from callers. Their other routes stay. It also supersedes the selective review of a decision trail that [D25](#d25-restore-decision-trails) records.
+
+Two costs are accepted. A task that never delegates reads about 860 words it does not use. A worker that is handed a prompt template has not read the entry, so the root that fills the template supplies the Brief fields.
+
+Approval: the user asked "What if we just promoted it as one of the first things read in MStack skill file and removed all the downstream links?", then wrote "I want option one." for an unconditional read over inlining the guardrails. Through `question` the user chose "Approve (Recommended)", "Make them standard" for the two optional reviews, and "Add to PR #31".
+
 ## Upstream differences that are not new commitments
 
 The original adaptation condensed the upstream principle set and omitted full Orchestrate and Autopilot protocols and a simulator-cleanup workflow. D91 through D94 add worktree workflows independently. Those are observed coverage differences, not prohibitions or promises to port them later. Review upstream additions against the decisions above instead of treating parity as the acceptance criterion. Arena is explicitly deferred.
 
 ## Validation and cutover snapshot
+
+2026-12-10, D120 against `15e71db`: the bundle validator found one skill and 102 Markdown files. Formatting and `git diff --check` passed. A search for `orchestration.md` under `mstack/` finds only the entry and the README. Three writers edited 28 files in one worktree on separate file lists, and the root edited this record. Every changed path was on exactly one list. Four reviewers read the change. They found that the first rewrites had named a read-only explorer for work that must write, had made two more delegations mandatory than the user approved, had left Reflect both examining its lenses and launching reviewers, and had given Decision trail's review no trigger at a pause. Those findings were fixed.
+
+Not exercised: a session that reads orchestration at the entry and then follows a playbook that no longer links to it, a session that resumes after compaction, and the Reflect and Decision trail reviews with a failed launch. The skill-creator behavioral evaluation was not run.
 
 2026-12-10, D119 against `e9f8836`: the bundle validator found one skill and 102 Markdown files. Formatting and `git diff --check` passed. The two Prose cleanup paragraphs are identical to their previous text. Every link to `#prose-cleanup` and `#ordinary-review` resolves, and no link to a deleted section remains. Two writers edited eight files in one worktree on separate file lists, and the root edited this record. Every changed path was on exactly one list. Four reviewers read the change. They found that the first Comments section covered only comments the diff adds or changes, that the reviewer briefs had lost their absolute paths, that the root's own change had lost its standards check, and that the first draft of D119 listed three losses where there were five. Those findings were fixed.
 

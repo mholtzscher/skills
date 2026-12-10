@@ -101,7 +101,7 @@ Records are exempt from the tests. Check their links, and leave their content as
 
 **True.** Check every named path, symbol, flag, and command against the source. Run a command when running it is safe and read-only. Report a claim you could not check as unchecked, not as true. Unchecked claims do not fail the test: the doc keeps its verdict and the report lists them.
 
-**Usable.** For a guide, give an independent reader only the doc and a disposable worktree, and have it follow the steps and report where it stopped. For explanation and reference, give the reader the doc and its stated question. Use [orchestration](../../references/orchestration.md) for the reader. Without one, judge by reading and report the reader check as not run. The reader check belongs to the [audit](#audit) or an explicit request. In other workflows, judge this test by reading.
+**Usable.** For a guide, give an independent reader only the doc and a disposable worktree, and have it follow the steps and report where it stopped. For explanation and reference, give the reader the doc and its stated question. Launch a separate worker as the reader. Without one, judge by reading and report the reader check as not run. The reader check belongs to the [audit](#audit) or an explicit request. In other workflows, judge this test by reading.
 
 **Durable.** The doc fails when it depends on line numbers, counts, version numbers, a list that mirrors the code, status, or future tense about work that has shipped.
 
@@ -122,7 +122,7 @@ The audit reads and reports. It edits nothing until the user selects findings.
 
 1. **Run the helper.** Run [`docs.ts`](../../scripts/README.md#docs-audit-helper) from the repository. Pass `--since` with the revision of the last audit when known, or the output of `git rev-list -1 --before="90 days ago" HEAD`. Its findings are candidates for the steps below, not verdicts.
 2. **Confirm the mechanical findings.** Read each broken link and path candidate in place. Path candidates include examples and deliberate mentions of removed files.
-3. **Judge each living doc** against the [quality](#quality) tests, in order. Include docs outside the layout. For the root `README.md` and `GLOSSARY.md`, apply the True test only. For many docs, delegate independent groups through [orchestration](../../references/orchestration.md) and verify each returned verdict.
+3. **Judge each living doc** against the [quality](#quality) tests, in order. Include docs outside the layout. For the root `README.md` and `GLOSSARY.md`, apply the True test only. For many docs, delegate independent groups to explorers and verify each returned verdict.
 4. **Run the reader check** on every guide that passed tests 1 and 2. Run it on explanation and reference docs only when the user asks.
 5. **Sort each spec.** Read it and compare its deliverables with the code and merged PRs.
    - _Implemented_: the deliverables exist. Propose deleting the spec.

@@ -11,7 +11,7 @@ Select the matching playbook and briefly name it. Playbooks define procedures; p
 
 Track the playbook’s completion conditions in a checklist. If no playbook fits, define a task-specific checklist with an explicit deliverable and stopping condition.
 
-Before a task whose change will touch more than two files, and before launching explorers, writers, or reviewers, read [orchestration](references/orchestration.md).
+Before starting any task, read [orchestration](references/orchestration.md). Read it again after compaction.
 
 If an explicit `@mstack` invocation cannot load this entry, report that rather than substituting another skill.
 

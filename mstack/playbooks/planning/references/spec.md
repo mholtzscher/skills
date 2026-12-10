@@ -49,7 +49,7 @@ Phase: CLARIFY | Waiting for: answers to questions 1-4
 
 Explore directly by default using file and search tools. Identify key files, abstractions, patterns, integration points, types, interfaces, and project-layout constraints.
 
-For delegated discovery, check available agents and the actual tool schema. Use [orchestration](../../../references/orchestration.md). Assign bounded read-only discovery tasks. Launch independent tasks separately in the background, wait for results before dependent steps, and consume results before drafting.
+For delegated discovery, assign bounded read-only tasks to explorers. Launch independent tasks separately in the background, wait for results before dependent steps, and consume results before drafting.
 
 | Target             | What to Find                                       |
 | ------------------ | -------------------------------------------------- |

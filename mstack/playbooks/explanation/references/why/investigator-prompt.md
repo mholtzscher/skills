@@ -1,6 +1,6 @@
 # Investigator Prompt Template
 
-Fill in the placeholders. For a delegated assignment, add the Brief fields and the explorer limits from [orchestration](../../../../references/orchestration.md). For direct research, follow the same loop and preserve the same evidence fields. Read the one category reference for the assigned source through the [source-playbook index](../../../../references/explanation/why/source-playbook.md). If the target code looks defensive (null checks, retry logic, timeout handling, rate limiting, feature flags, egress guards, OOM handlers), also read [incident-postmortem](../../../../references/explanation/why/sources/incident-postmortem.md) so the investigator runs incident-flavored queries inside its own source.
+Fill in the placeholders. For a delegated assignment, add the Brief fields and the explorer limits. For direct research, follow the same loop and preserve the same evidence fields. Read the one category reference for the assigned source through the [source-playbook index](../../../../references/explanation/why/source-playbook.md). If the target code looks defensive (null checks, retry logic, timeout handling, rate limiting, feature flags, egress guards, OOM handlers), also read [incident-postmortem](../../../../references/explanation/why/sources/incident-postmortem.md) so the investigator runs incident-flavored queries inside its own source.
 
 ---
 

@@ -1,6 +1,6 @@
 # Synthesizer Prompt Template
 
-Fill in the placeholders. Use directly or for a bounded, read-only delegated synthesis under [orchestration](../../../../references/orchestration.md).
+Fill in the placeholders. Use it directly, or for a bounded, read-only delegated synthesis.
 
 ---
 

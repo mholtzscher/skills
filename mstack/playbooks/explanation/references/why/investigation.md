@@ -2,7 +2,7 @@
 
 Start with the original question, code anchor, and evidence from the caller. The code anchor identifies the target paths, line ranges, symbols, and relevant commits, PRs, and ticket IDs. Pass it to every investigator and to the synthesizer.
 
-Keep all research read-only, including external systems. Use configured agents and models, actual discovered tools, and [orchestration](../../../../references/orchestration.md) when independent bulky research or synthesis materially helps.
+Keep all research read-only, including external systems. Use configured agents and models and actual discovered tools.
 
 Read [epistemics](../../../../references/explanation/why/epistemics.md) for the full confidence framework and phrasing guide. Follow it during investigation and synthesis, whether direct or delegated.
 

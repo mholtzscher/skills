@@ -15,7 +15,7 @@ Load applicable guidance together; defer conditional reads until their condition
 
 1. Inspect Git status, the intended base, the scoped changed paths, and existing PR identity. Discover the default branch rather than assuming `main`. Preserve the current appropriate delivery branch and unrelated staged/unstaged/untracked work. If on the base branch, create a topic branch named as in [Prepare](../workspace/PLAYBOOK.md#prepare) without discarding edits.
 2. Confirm the branch can still deliver. List its PRs with `gh pr list --head <branch> --state all` and inspect its upstream tracking. After a merged or closed PR, or a gone upstream, the branch can no longer deliver, so stop before committing. Move this task's unpublished work to a new topic branch from the updated base by carrying uncommitted edits with `git switch -c <new-branch> origin/<base>` and cherry-picking task commits the base lacks. If either step does not apply cleanly, report and ask.
-3. Account for every scoped changed path, reading surrounding code where ownership or behavior needs context. A diff stat is not a review. For a change that writers made, the reading by the reviewers under [orchestration](../../references/orchestration.md) is that review, and the root accounts for each path from the file lists and the reviewers' reports. If review is incomplete, report the unreviewed scope and stop before committing, pushing, or creating/updating the PR. Check prepared visual evidence against the scoped snapshot; report missing or stale captures.
+3. Account for every scoped changed path, reading surrounding code where ownership or behavior needs context. A diff stat is not a review. For a change that writers made, the reading by the four reviewers that orchestration requires is that review, and the root accounts for each path from the file lists and the reviewers' reports. If review is incomplete, report the unreviewed scope and stop before committing, pushing, or creating/updating the PR. Check prepared visual evidence against the scoped snapshot; report missing or stale captures.
 4. Commit only the relevant paths with truthful Conventional Commit subjects. Use coherent commits; avoid empty commits or broad staging that includes unrelated work. Push the intended topic branch without rewriting shared history.
 5. Update the unambiguous existing PR for this repository/head/base or create one. When writing metadata, use the visual metadata format and visual components for the change outline. Include applicable visual evidence and its gaps. Preserve existing title/body unless rewriting was requested or the calling coding task authorizes an accurate update. When visual evidence applies and the body must be preserved, add or update a task-owned evidence comment if comments are permitted. Do not create duplicate PRs or evidence comments.
 6. Verify the published PR URL, head SHA, any metadata or evidence comment written, and attached media access. If already published with no changes, verify rather than repeating writes.
@@ -77,8 +77,6 @@ Read [PR targeting](references/pr-targeting.md). Standalone checks are immediate
 When called by a coding playbook, return this evidence to its authorized CI-repair loop.
 
 ## Watch
-
-Read [orchestration](../../references/orchestration.md).
 
 Watch an exact repository, PR number, and published head SHA from a start time until a deadline 30 minutes later, unless the user selected another budget. Watch is read-only: it cannot edit, commit, push, react, resolve, or merge.
 

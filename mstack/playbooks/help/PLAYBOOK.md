@@ -1,6 +1,6 @@
 # Mstack help
 
-Identify what the user is trying to accomplish and explain only the applicable path. Give an `@mstack` invocation. For delegation or session retrieval questions, read [orchestration](../../references/orchestration.md) or [history](../../references/history.md), respectively. Inspect actual availability before claiming a tool or background capability works.
+Identify what the user is trying to accomplish and explain only the applicable path. Give an `@mstack` invocation. For session retrieval questions, read [history](../../references/history.md). Inspect actual availability before claiming a tool or background capability works.
 
 ## Usage
 
@@ -27,7 +27,7 @@ Explicit spec paths and PR URLs or numbers are accepted. Planning, investigation
 | Browser/terminal verification | Appropriate tools, optionally agent-browser/terminal-control skills |
 | Durable scheduling            | A verified scheduler/launcher; mstack itself provides none          |
 
-The helpers have no production package dependencies. Read [helper usage](../../scripts/README.md) for arguments, JSON contracts, exit codes, and limits. When a launch fails, follow [orchestration](../../references/orchestration.md). Explicit independence or scheduling requirements remain unmet until the capability exists or the user revises the requirement.
+The helpers have no production package dependencies. Read [helper usage](../../scripts/README.md) for arguments, JSON contracts, exit codes, and limits. Explicit independence or scheduling requirements remain unmet until the capability exists or the user revises the requirement.
 
 ## Installation questions
 

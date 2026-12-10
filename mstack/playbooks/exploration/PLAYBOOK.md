@@ -1,6 +1,6 @@
 # Architecture, arena, and swarm
 
-Read [orchestration](../../references/orchestration.md). Select the actual intent.
+Select the actual intent.
 
 ## Architecture
 
@@ -90,7 +90,7 @@ Evaluate against the agreed criteria and real checks. Choose a base and identify
 
 Fan out N actual parallel workers, drain their results, and return one consolidated report. Workers may cover separate slices, race the same brief, mix both, or run a gauntlet of defined checks. Local workers are not cloud machines. An explicit remote-machine or model-race requirement remains unmet when the backend or requested models are unavailable.
 
-Before launching anything, open a checklist for Frame, Fan out, Aggregate, and Report. Use [orchestration](../../references/orchestration.md). Implementation or executable experiments need the existing sketch/spec approval; read-only coverage does not authorize fixes or delivery.
+Before launching anything, open a checklist for Frame, Fan out, Aggregate, and Report. Implementation or executable experiments need the existing sketch/spec approval; read-only coverage does not authorize fixes or delivery.
 
 ### Phase A: Frame
 
