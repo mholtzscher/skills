@@ -611,7 +611,7 @@ This decision makes these revisions:
 - It replaces the orchestration sentences that [D117](#d117-match-orchestration-to-the-current-subagent-tools) corrected. The launch, follow-up, and cancel facts stay in the Launch section. The spawn example and the rule that only advertised operations establish state are removed.
 - It narrows [D88](#d88-make-opencode-implicit-and-remove-host-adapters)'s schema inspection and discovered agent names. Orchestration now names the `explore` and `general` agents and no longer tells the root to inspect the `subagent` schema.
 
-Cleanup gives code cleanup to the reviewer for the simplest solution, and comment review and doc prose cleanup to the reviewer for project standards and tests. Both report and apply nothing. A repair or agreed-feedback fix that a writer makes after the four reviewers ran gets one reviewer before the push.
+Finish delivery gives code cleanup to the reviewer for the simplest solution, and comment review and doc prose cleanup to the reviewer for project standards and tests. Both report and apply nothing. The cleanup playbook still defines the three passes, as [D09](#d09-keep-all-three-cleanup-passes-and-useful-rationale) requires. A repair or agreed-feedback fix that a writer makes after the four reviewers ran gets one reviewer before the push.
 
 Two costs are accepted. A defect that passes the checks and all four reviewers reaches the PR without the root having read it. Every change a writer made costs one run on the root's model.
 

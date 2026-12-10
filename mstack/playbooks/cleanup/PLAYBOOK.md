@@ -10,9 +10,7 @@ Before publication, run these three dedicated passes on the scoped change. Read 
 2. [Prose cleanup](#prose-cleanup) for changed docs, user-facing prose, commit messages, and PR metadata.
 3. [Comment review](#comment-review) for stale narration and the value of non-obvious rationale.
 
-For a change that writers made, two reviewers under [orchestration](../../references/orchestration.md) cover these passes. The reviewer for the simplest solution covers code cleanup. The reviewer for project standards and tests covers comment review, and prose cleanup of changed docs and user-facing prose. Give each brief the absolute path of this playbook, name its sections, and say that the reviewer reports proposed changes and applies none. A writer applies the findings the root confirms. The root runs prose cleanup on the commit and PR text it writes. For other changes, use independent report-only review for code and comments when it adds confidence. If a pass has no relevant changed surface, record that result rather than inventing edits.
-
-The implementation owner evaluates findings and applies accepted in-scope changes. Preserve behavior and useful constraints. Report material accepted/rejected findings and unresolved blockers, not a deletion-count target.
+For a change that writers made, route these passes as step 3 of [Finish delivery](../finish-delivery/PLAYBOOK.md) describes. If a pass has no relevant changed surface, record that result rather than inventing edits. Preserve behavior and useful constraints. Report material accepted/rejected findings and unresolved blockers, not a deletion-count target.
 
 ## Code cleanup
 
