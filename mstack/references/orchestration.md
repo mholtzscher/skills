@@ -31,7 +31,6 @@ subagent({
   agent: "general",
   description: "Review cancellation behavior",
   prompt: "Bounded contract with absolute cwd, scope, evidence and constraints",
-  background: true,
 });
 ```
 
@@ -43,7 +42,7 @@ For each launch:
 2. Prepare the role and bounded delegation contract as the child brief; do not assume the agent has the whole conversation.
 3. Include the worktree's absolute path and base revision in the brief.
 4. Launch with `subagent`; compose multi-step or parallel work as described below.
-5. Retain the returned `sessionID` and output and inspect the result before integrating it or starting dependent work.
+5. Retain the returned `sessionID`. When the completion notification arrives, inspect the result before integrating it or starting dependent work.
 
 Keep one writer per cwd/worktree; give concurrent writers separate worktrees or genuinely isolated output targets. An approved coding task's own worktree is its prepared workspace, not an additional one. Do not create or switch to additional worktrees unless isolation is necessary; explain that need first. Do not assign competing fixes unless the root explicitly requests alternative approaches. Read-only reviewers may inspect the same immutable snapshot. Do not dispatch a replacement writer until the previous writer's state is known.
 
@@ -110,13 +109,13 @@ Resolve exceptions by correcting the implementation, assigning the missing depen
 
 ## Execution and parallelism
 
-Use background execution by default for independent work.
+Subagents always run in the background. A launch returns a `sessionID` at once, and the result arrives later as a completion notification.
 
 Launch separate children for independent tasks and wait for results before launching dependent steps. Never batch dependent tasks or writers with overlapping ownership. Inspect results before starting dependent implementation; schedule ready work by actual dependencies.
 
-Do useful independent root work without duplicating assignments, then yield for native completion notifications. Do not sleep or poll for reassurance. Use blocking execution for a genuine dependency when the parent has no independent work; a final review or gate alone does not require blocking execution.
+Do useful independent root work without duplicating assignments, then yield for native completion notifications. Do not sleep or poll for reassurance. When the parent has no independent work, end the turn and wait for the notification.
 
-Continue a completed child with its returned `sessionID` when its retained context is useful. Otherwise supply a fresh child with the consolidated brief and prior evidence. The standard `subagent` tool has no list, cancel, or steer-running action. Use only advertised operations for state, waiting, or stopping. Cancellation is not success: inspect partial changes and resolve any remaining scope. Never infer that a child stopped because a status file changed.
+Continue a completed child with its returned `sessionID` when its retained context is useful. Otherwise supply a fresh child with the consolidated brief and prior evidence. A follow-up sent to a running child with its `sessionID` joins its current run. Stop a child with the `cancel` tool. A cancelled child sends no completion notification, so the cancel result is the final record of it. Use only advertised operations for state, waiting, or stopping. Cancellation is not success: inspect partial changes and resolve any remaining scope. Never infer that a child stopped because a status file changed.
 
 ## Scheduled checks
 
