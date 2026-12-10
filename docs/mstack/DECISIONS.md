@@ -625,7 +625,7 @@ The original adaptation condensed the upstream principle set and omitted full Or
 
 ## Validation and cutover snapshot
 
-2026-12-10, D118 against `e7f8707`: the bundle validator found one skill and 102 Markdown files. Formatting and `git diff --check` passed. The moved Scheduled checks section differs from its source only by the two added sentences, and both `#scheduled-checks` links resolve. The change was made under the new guardrails in session `ses_d9e376af1ffeSMAMR2Xpsk5lFA`, and that run is the host-level check.
+2026-12-10, D118 against `71b8443`: the bundle validator found one skill and 102 Markdown files. Formatting and `git diff --check` passed. The moved Scheduled checks section differs from its source only by the two added sentences, and both `#scheduled-checks` links resolve. The change was made under the new guardrails in session `ses_d9e376af1ffeSMAMR2Xpsk5lFA`, and that run is the host-level check.
 
 - **Explorers:** three `explore` subagents mapped the affected lines, the references to removed parts, and the validator's link rules.
 - **Writers:** three `general` writers (`ses_d9e1dc03effejoe45YW2dJWoQ7`, `ses_d9e1d8a00ffeM1xKjWQ6gWVG1z`, `ses_d9e1d60f9ffe1tcsFmLCYNZEki`) edited 22 files in one worktree on separate file lists, over two to four rounds each. After each round, `git status --porcelain -uall` showed every changed path on exactly one list and none outside a list.
