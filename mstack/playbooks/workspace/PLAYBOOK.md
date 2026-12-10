@@ -2,7 +2,7 @@
 
 ## Prepare
 
-Run once per approved coding task, after approval and before the first repository write. Read-only work stays in place, and a disposable experiment needs only its own isolated target. Delegated writers receive worktrees through [orchestration](../../references/orchestration.md); this section prepares the task's own workspace.
+Run once per approved coding task, after approval and before the first repository write. Read-only work stays in place, and a disposable experiment needs only its own isolated target. Writers share the task's workspace under [orchestration](../../references/orchestration.md). This section prepares that workspace.
 
 1. Inspect the current checkout's status and branch, and `wt list --format json`. Fetch the remote and find the default branch. Edits already in the current checkout stay there. If they belong to this task, ask before moving them.
 2. Reuse the workspace of a task that continues: a resumption, CI repair, or agreed feedback on an existing PR. Use the worktree already on its branch, or create one for the existing branch with `wt switch <branch> --no-cd --format json`. An existing PR keeps its head branch. A worktree another session or child may still own stays untouched until its owner is confirmed.

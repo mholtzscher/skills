@@ -13,9 +13,9 @@ Load applicable guidance together; defer conditional reads until their condition
 - [Visual evidence](../../references/visual-evidence.md) when the scoped change affects visible output or interaction, including when preserving existing metadata.
 - [Technical-writing standard](../../references/technical-writing.md) before drafting metadata, applying its sentence-level layers while preserving the required PR format.
 
-1. Inspect Git status, the intended base, complete scoped diff, and existing PR identity. Discover the default branch rather than assuming `main`. Preserve the current appropriate delivery branch and unrelated staged/unstaged/untracked work. If on the base branch, create a topic branch named as in [Prepare](../workspace/PLAYBOOK.md#prepare) without discarding edits.
+1. Inspect Git status, the intended base, the scoped changed paths, and existing PR identity. Discover the default branch rather than assuming `main`. Preserve the current appropriate delivery branch and unrelated staged/unstaged/untracked work. If on the base branch, create a topic branch named as in [Prepare](../workspace/PLAYBOOK.md#prepare) without discarding edits.
 2. Confirm the branch can still deliver. List its PRs with `gh pr list --head <branch> --state all` and inspect its upstream tracking. After a merged or closed PR, or a gone upstream, the branch can no longer deliver, so stop before committing. Move this task's unpublished work to a new topic branch from the updated base by carrying uncommitted edits with `git switch -c <new-branch> origin/<base>` and cherry-picking task commits the base lacks. If either step does not apply cleanly, report and ask.
-3. Account for every scoped changed path, reading surrounding code where ownership or behavior needs context. A diff stat is not a review. If review is incomplete, report the unreviewed scope and stop before committing, pushing, or creating/updating the PR. Check prepared visual evidence against the scoped snapshot; report missing or stale captures.
+3. Account for every scoped changed path, reading surrounding code where ownership or behavior needs context. A diff stat is not a review. For a change that writers made, the reading by the reviewers under [orchestration](../../references/orchestration.md) is that review, and the root accounts for each path from the file lists and the reviewers' reports. If review is incomplete, report the unreviewed scope and stop before committing, pushing, or creating/updating the PR. Check prepared visual evidence against the scoped snapshot; report missing or stale captures.
 4. Commit only the relevant paths with truthful Conventional Commit subjects. Use coherent commits; avoid empty commits or broad staging that includes unrelated work. Push the intended topic branch without rewriting shared history.
 5. Update the unambiguous existing PR for this repository/head/base or create one. When writing metadata, use the visual metadata format and visual components for the change outline. Include applicable visual evidence and its gaps. Preserve existing title/body unless rewriting was requested or the calling coding task authorizes an accurate update. When visual evidence applies and the body must be preserved, add or update a task-owned evidence comment if comments are permitted. Do not create duplicate PRs or evidence comments.
 6. Verify the published PR URL, head SHA, any metadata or evidence comment written, and attached media access. If already published with no changes, verify rather than repeating writes.
@@ -51,7 +51,7 @@ Do not react, reply, resolve threads, or modify code here. Suggest [fix](#fix-ag
 Read [PR targeting](references/pr-targeting.md).
 
 1. Reuse the current conversation's agreed verdicts, evidence, thread/comment IDs, and PR identity. Process the entire agreed report, leaving unclear/unapproved outcomes pending. Do not silently re-triage or reinterpret agreement. Missing discussion/IDs or a mismatched PR requires triage and agreement first.
-2. Work in the PR's [prepared workspace](../workspace/PLAYBOOK.md#prepare) and confirm it matches the discussed target. Apply the smallest agreed fixes. The approved feedback proposal satisfies the implementation gate; materially different fixes need renewed agreement.
+2. Work in the PR's [prepared workspace](../workspace/PLAYBOOK.md#prepare) and confirm it matches the discussed target. Apply the smallest agreed fixes. A fix that a writer made gets one reviewer before the push, as a finding fix does under [orchestration](../../references/orchestration.md). The approved feedback proposal satisfies the implementation gate; materially different fixes need renewed agreement.
 3. Run affected [verification](../../references/verification.md) and [cleanup](../cleanup/PLAYBOOK.md#before-publication). Rerun affected checks after cleanup, commit relevant changes, and push to the discussed PR. Preserve its metadata unless instructed otherwise; publish new or refreshed media and any evidence gaps in a task-owned PR comment where permitted. Confirm published head and media access. For already-addressed items, verify the fix exists in the published revision. Avoid empty commits and duplicate evidence comments when no update is needed.
 4. Until required media is linked from the PR and accessible to reviewers, delivery is incomplete, even when attaching evidence is prohibited. Only after successful validation and delivery, update settled outcomes:
    - Fixed and published: react `+1` to evaluated comments and resolve the thread.
@@ -82,11 +82,26 @@ Read [orchestration](../../references/orchestration.md).
 
 Watch an exact repository, PR number, and published head SHA from a start time until a deadline 30 minutes later, unless the user selected another budget. Watch is read-only: it cannot edit, commit, push, react, resolve, or merge.
 
-Schedule the observations through [scheduled checks](../../references/orchestration.md#scheduled-checks). Each check runs the `checks` command from the [helpers](../../scripts/README.md) and rechecks PR identity and head. To investigate a completed failure, launch one background investigator with the absolute mstack paths and the same read-only limits.
+Schedule the observations through [scheduled checks](#scheduled-checks). Each check runs the `checks` command from the [helpers](../../scripts/README.md) and rechecks PR identity and head. To investigate a completed failure, launch one background investigator with the absolute mstack paths and the same read-only limits.
 
 Stop, delete the automation, and report **superseded** if the head changes, **complete** when the relevant check outcome is established, **expired/pending** at the deadline, or **blocked** when access/capability prevents observation. Missing required-check knowledge is a limitation, not a successful gate.
 
 If automations are unavailable, launch one background investigator instead, with the same target, deadline, and limits and the absolute mstack paths in its contract. It waits with bounded waits and delivers the result through its completion notification. If neither is available, report that and offer an immediate checks snapshot. Do not claim monitoring started merely because instructions or a status file were written.
+
+## Scheduled checks
+
+Watch and Finish delivery call this procedure. It is not a requested operation.
+
+To wait for an external result such as CI, schedule checks with OpenCode automations instead of a waiting subagent. Find `automation.create`, `automation.list`, and `automation.delete` in the tool catalog. If they are unavailable, the caller's fallback applies.
+
+1. Run the check once now. If it already establishes the outcome, report it without scheduling.
+2. Name the automation after its target, such as `watch-pr17-5c66d59`. Call `automation.list` first. If an active automation has that name, reuse it instead of creating another.
+3. Create an `every` trigger with a 5-minute interval unless the caller sets another. Set `expires` to one interval after the deadline, so one check runs after the deadline passes. Send a `prompt` action to the current session, which is the default when `to` is omitted.
+4. Write a prompt that stands alone, because compaction may remove this context before a check arrives. Include the automation name, repository, PR number, head SHA, the deadline as an absolute UTC time, the command with the absolute directory to run it in, the possible outcomes, and the authority the caller grants. Tell a check that finds nothing new to reply in one line. Each check costs one model turn.
+5. Delete the automation, found by name through `automation.list`, when the outcome is established, when the head changes, or when the deadline has passed. A finished automation stays listed until you delete it.
+6. Keep large evidence out of the session. Run the compact check in each turn and give log investigation to a background subagent.
+
+Monitoring starts when `automation.create` returns an active automation, not when the prompt is written.
 
 ## Sync with base
 

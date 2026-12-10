@@ -1,6 +1,6 @@
 # Visual PR metadata
 
-Review the full scoped change before drafting. Classify the title from actual behavior, not the branch name: new user-visible behavior is a feature; behavior-preserving restructuring is a refactor. Use a concise Conventional Commit title with a meaningful scope when useful.
+Know the full scoped change before drafting. For a change that writers made, use the briefs, the reviewers' reports, and the hunks the outline shows instead of rereading the whole diff. Classify the title from actual behavior, not the branch name: new user-visible behavior is a feature; behavior-preserving restructuring is a refactor. Use a concise Conventional Commit title with a meaningful scope when useful.
 
 Use this body structure, unless explicit user or repository instructions require another format:
 

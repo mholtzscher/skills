@@ -27,7 +27,7 @@ Explicit spec paths and PR URLs or numbers are accepted. Planning, investigation
 | Browser/terminal verification | Appropriate tools, optionally agent-browser/terminal-control skills |
 | Durable scheduling            | A verified scheduler/launcher; mstack itself provides none          |
 
-The helpers have no production package dependencies. Read [helper usage](../../scripts/README.md) for arguments, JSON contracts, exit codes, and limits. Optional delegation can fall back to disclosed direct work where sound; explicit independence or scheduling requirements remain unmet until the capability exists or the user revises the requirement.
+The helpers have no production package dependencies. Read [helper usage](../../scripts/README.md) for arguments, JSON contracts, exit codes, and limits. When a launch fails, follow [orchestration](../../references/orchestration.md). Explicit independence or scheduling requirements remain unmet until the capability exists or the user revises the requirement.
 
 ## Installation questions
 

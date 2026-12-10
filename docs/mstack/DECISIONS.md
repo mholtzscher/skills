@@ -38,6 +38,8 @@ Automatic monitoring after standalone publication is superseded by [D58](#d58-se
 
 Use separate contexts when independent exploration, implementation, or review materially helps. Coupled implementation has one writer. Models and roles come from host configuration. Mandatory implementation delegation, routine design panels, and model setup are rejected. Optional delegation can fall back to disclosed direct work. Explicitly required independent review or parallel execution remains unmet until satisfied or revised.
 
+Selective delegation for writing and for review of a change that writers made, the one-writer statement, and the rejection of mandatory implementation delegation are superseded by [D118](#d118-replace-selective-delegation-with-guardrails-for-cheap-workers). Host-owned models and the rule for explicitly required independent review remain accepted.
+
 ### D08: Retain material principle citations
 
 Read relevant principle leaves before applying them and cite a principle when it materially changes a decision. Relevance determines use. Presence of a principle does not trigger heavyweight design or delegation by itself.
@@ -416,6 +418,8 @@ Accepted 2026-10-25. Remove the Plannotator Inbox guide mention from Tour's deli
 
 Accepted 2026-10-25. Approved coding tasks start in their own worktree on a fresh `<type>/<scope>-<slug>` branch, prepared by the new Workspace playbook after approval and before the first repository write. Create it with `wt switch --create <branch> --base origin/<default> --no-cd --format json`, then move the session with `session_move`. Without Worktrunk, fall back to OpenCode `worktree_create`, which starts from the invoking checkout's HEAD. Continuing tasks and existing PRs reuse their branch and worktree. Setup comes from project hooks or documented setup, never from invented steps. Hooks that need approval are shown to the user, and mstack never passes `--yes`. Edits already in the original checkout stay there unless the user agrees to move them. Read-only work and disposable experiments stay in place. Orchestration now treats the task's own worktree as its prepared workspace rather than an additional one; the necessity rule for further worktrees and the one-writer rule are unchanged. This narrows the worktree guidance restored under D19. Approval: the user chose `Always` for the worktree policy and approved the branches/worktrees sketch as written. After the Worktrunk evidence below, they chose `wt switch --create` over OpenCode `worktree_create` and plain Git. The rationale is to keep parallel sessions from sharing one checkout and to start every branch from a fresh base. On this machine, OpenCode's worktree tool uses the `worktrunk` strategy, names the branch after the worktree, and gives no control over the base. In a fixture repository, unapproved project hooks made `wt switch --create` fail non-interactively before it created anything.
 
+The one-writer rule and the necessity rule for further worktrees are superseded by [D118](#d118-replace-selective-delegation-with-guardrails-for-cheap-workers). The prepared worktree remains accepted.
+
 ### D92: Refuse delivery from merged or closed branches
 
 Accepted 2026-10-25. The shared Scope rule now says a branch whose PR has merged or closed is no longer a delivery branch. Before committing, Publish checks the branch's PRs and upstream tracking. A merged or closed PR, or a gone upstream, stops publication. The task's unpublished work then moves to a new topic branch from the updated base, and the user is asked when it does not apply cleanly. Publish names a branch created from the base branch the same way as Prepare. This refines the shared rule to preserve the selected delivery branch. Approval: the stale-branch guard was part of the sketch the user approved as written. Evidence: PRs 12 and 13 shared `docs/mstack-opencode-only`, the second pushed after the first merged.
@@ -539,6 +543,8 @@ Watch no longer says that a session restart may end monitoring. Restart survival
 
 Approval: after a spike in this session, the user approved the sketch through `question` with "Approve", chose "Drop caveat" for the restart wording, and chose "Use another repo PR" for the host-level check.
 
+[D118](#d118-replace-selective-delegation-with-guardrails-for-cheap-workers) moves the Scheduled checks section to the pull-requests playbook. The procedure remains accepted.
+
 ### D107: Shape replies in the entry
 
 Accepted 2026-11-28. Add a Replies section to `SKILL.md` between the shared rules and the principles. It shapes every reply so the user can act on it without rereading the conversation: the answer, result, or needed action first; numbered steps; a one-line position in multi-step work; visible results and plain failure reports; one issue at a time; ranked lists of at most five items per group with the remainder counted; estimates in concrete units; and one owned next action last. User instructions, the host, and a playbook's output contract take precedence. Explanations and option requests keep their full content. This supersedes D47's removal of response-style advice from the entry; the rest of D47's compact shared contract is unchanged.
@@ -584,11 +590,49 @@ The rules that cancellation is not success and that only advertised operations e
 
 Approval: after a comparison of orchestration with the session's tool schemas, the user said "Seems like we have some updates to do around tooling", then chose "Fixes only (Recommended)" through `question`.
 
+### D118: Replace selective delegation with guardrails for cheap workers
+
+Accepted 2026-12-10. The user's `general` and `explore` agents run a cheap model that can run in parallel in large numbers, and the root runs an expensive one. Orchestration is rewritten from about 2,440 words to about 860 as a list of guardrails. Inside the guardrails, the root judges how to split, brief, and order the work.
+
+- **Two files.** The root edits at most two files in one change, and a change is everything the task will put in its PR. A larger change goes to writers unless the user says to do it directly. When writers are unavailable, the root asks before it writes more than two files.
+- **File lists.** Several writers share one worktree. Each writer has its own list of files, including the files it will create.
+- **Check the result.** The root compares the changed paths, and each writer's reported paths, with the lists, and runs the formatter and the full checks once. It leaves the full diff to the reviewers and reads only an out-of-list edit and the lines a finding cites.
+- **Review.** Before publication, every change a writer made gets four reviewers: correctness against the brief, project standards and tests, the simplest solution with the least code, and one on the root's model for the whole diff. The root confirms each finding, and one reviewer rechecks a fix.
+- **Two tries.** A failed result goes back to the same writer once. After a second failure the root makes the fix.
+- **Reading.** The root still judges when to read source itself and when to launch explorers.
+
+This decision makes these revisions:
+
+- It supersedes [D07](#d07-delegate-selectively-let-hosts-own-models)'s selective delegation for writing and for review of a change that writers made, and its rejection of mandatory implementation delegation. Host-owned models stay, with one standing exception: the root reads its own model from `opencode api GET /api/session/$OPENCODE_SESSION_ID` and passes it to one reviewer.
+- It supersedes the one-writer rule and the necessity rule for further worktrees that [D91](#d91-start-approved-coding-work-in-a-prepared-worktree) left unchanged, and the sentence "Keep one active writer per worktree" in the Separate ownership principle. The path comparison detects an edit to a file outside every list and an edit that a writer reports outside its own list. It does not detect an unreported edit to another writer's file, and it prevents nothing.
+- It narrows [D19](#d19-restore-orchestration-and-explanation-evidence). The tester and researcher roles, the six-field contract, the spec-deliverable mapping, handoff acceptance, shared-worktree validation, the six-stage workflow, publication by a child, most of the blockers list, and two cautions are removed. The cautions said that a worktree is not a security sandbox and that agent-type instructions are not proof of enforced permissions. D19's rule that publication stops when the scoped diff review is incomplete stays. For a change that writers made, the reviewers' reading is that review.
+- It moves [D106](#d106-wait-for-ci-through-opencode-automations)'s Scheduled checks section unchanged into the pull-requests playbook, with two added sentences that name its two callers. The section concerns CI, not delegation, and both callers are playbooks.
+- It replaces [D116](#d116-revert-the-thread-and-executor-split)'s return to the Delegation gate. D116's reason stands: this design has no middle layer, and the root keeps narrow reading.
+- It replaces the orchestration sentences that [D117](#d117-match-orchestration-to-the-current-subagent-tools) corrected. The launch, follow-up, and cancel facts stay in the Launch section. The spawn example and the rule that only advertised operations establish state are removed.
+- It narrows [D88](#d88-make-opencode-implicit-and-remove-host-adapters)'s schema inspection and discovered agent names. Orchestration now names the `explore` and `general` agents and no longer tells the root to inspect the `subagent` schema.
+
+Cleanup gives code cleanup to the reviewer for the simplest solution, and comment review and doc prose cleanup to the reviewer for project standards and tests. Both report and apply nothing. A repair or agreed-feedback fix that a writer makes after the four reviewers ran gets one reviewer before the push.
+
+Two costs are accepted. A defect that passes the checks and all four reviewers reaches the PR without the root having read it. Every change a writer made costs one run on the root's model.
+
+Rejected alternatives: one writer per change, parallel writers each in a separate worktree, a configured reviewer agent in place of the `model` parameter, a root that reads no source ([D116](#d116-revert-the-thread-and-executor-split) reverted that as slow for narrow questions), and a root that reads the full diff.
+
+Approval: the user wrote "I really just want to use sub-agents to do work because I have my default general agents in Open Code to be very cheap models that we can run massively parallel. So if we need to make changes in a turn to more than two files, we should probably have a sub-agent do it." Through `question` the user chose "Split in one worktree", "Strict (Recommended)", "Cheap panel plus strong", "Every writer change (Recommended)", "Inspect, then decide (Recommended)", "Pass model parameter", and "Root judges", then wrote "I want to make sure we're doing guardrails, not a super strict workflow". The user's Plannotator comment "I'm worried this will bloat the context of the root" changed "Read the diff" to "Check the result", and the user approved that draft (`pn-2adbac`). After the first review the user approved eight additions (`pn-194669`) with the note "I want to add a cheap reviewer that also looks at the code from the perspective of is this the simplest way to solve this problem? Is it the least amount of code needed to solve the problem?" After the recheck the user approved three further edits through `question`: "Drop repeated sentence", "Fix the done-check", and "Writer keeps going". The user chose "Stack on #30" for delivery.
+
 ## Upstream differences that are not new commitments
 
 The original adaptation condensed the upstream principle set and omitted full Orchestrate and Autopilot protocols and a simulator-cleanup workflow. D91 through D94 add worktree workflows independently. Those are observed coverage differences, not prohibitions or promises to port them later. Review upstream additions against the decisions above instead of treating parity as the acceptance criterion. Arena is explicitly deferred.
 
 ## Validation and cutover snapshot
+
+2026-12-10, D118 against `e7f8707`: the bundle validator found one skill and 102 Markdown files. Formatting and `git diff --check` passed. The moved Scheduled checks section differs from its source only by the two added sentences, and both `#scheduled-checks` links resolve. The change was made under the new guardrails in session `ses_d9e376af1ffeSMAMR2Xpsk5lFA`, and that run is the host-level check.
+
+- **Explorers:** three `explore` subagents mapped the affected lines, the references to removed parts, and the validator's link rules.
+- **Writers:** three `general` writers (`ses_d9e1dc03effejoe45YW2dJWoQ7`, `ses_d9e1d8a00ffeM1xKjWQ6gWVG1z`, `ses_d9e1d60f9ffe1tcsFmLCYNZEki`) edited 22 files in one worktree on separate file lists, over two to four rounds each. After each round, `git status --porcelain -uall` showed every changed path on exactly one list and none outside a list.
+- **Root's model:** `opencode api GET /api/session/$OPENCODE_SESSION_ID` returned `claude-agent/fable` with variant `high`. A reviewer launched with `model: "claude-agent/fable#high"` reported that model through the same API. Writer A and the two default reviewers reported `opencode-go/deepseek-v4.1-flash`.
+- **Reviewers:** the reviewers for correctness, standards, and the whole diff ran together. The reviewer for the simplest solution ran later, after the user added it. The two default reviewers of the first round found unclear wording, stale references, and the missing decision record. The reviewer on the root's model found the gaps behind the eight additions to the approved text. Its recheck found one more gap and several claims in the first draft of D118 that the diff did not support. The simplicity reviewer found four places that restated a rule orchestration owns.
+
+Not exercised: a writer that creates, deletes, or renames a file, a writer that edits outside its list, a second failure that sends the fix to the root, unavailable writers, a change that contains code and tests, and the cost compared with the previous workflow. Every writer brief in this run gave literal old and new text, so the run does not show how the cheap model writes from a looser brief. The skill-creator behavioral evaluation was not run.
 
 2026-12-10, D117 against `bc230ec`: the bundle validator found one skill and 102 Markdown files. Formatting and `git diff --check` passed. No heading changed, so no link fragment changed. The host-level check ran in session `ses_d9e376af1ffeSMAMR2Xpsk5lFA` with two read-only `explore` subagents launched in the documented call shape. Each launch returned a `sessionID` and no output. A follow-up by `sessionID` to the running `ses_d9e33907cffeS9l7WuvPz9jlWd` produced one completion notification that held both the original table and the added line, and the child reported that the follow-up arrived after 10 of its 30 file reads. `cancel` on the running `ses_d9e338653ffe89R3W2PvedaTDq` returned `Cancelled`, and no completion notification from that child had arrived when the change was published.
 

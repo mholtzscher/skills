@@ -14,7 +14,7 @@ These are distinct procedures, not automatic stages. Use [PR triage](../pull-req
 
 Establish intent, exact base/target revisions, and whether local edits belong in scope. Inventory changed paths, including new/deleted/renamed files. Review the full relevant diff, not just classifier output or a summary. Preserve unrelated files and external state. Run [Coding standards: Find](../coding-standards/PLAYBOOK.md#find) and review the diff against those standards as its [Apply](../coding-standards/PLAYBOOK.md#apply) section describes. Check each added or edited doc against the [doc quality tests](../docs/PLAYBOOK.md#quality), and report a new doc file with no evident approval as a finding.
 
-When delegating, use [orchestration](../../references/orchestration.md). Give reviewers the original intent and immutable snapshot, absolute cwd and base revision, bounded scope, standards source paths with their scopes and the [smell baseline](../../references/code-smells.md), evidence requirements, and report-only stopping point. Reviewers do not edit files, run builds, install dependencies, commit, or post comments. A reviewer needing execution returns the precise proposed check; the lead may perform it only within allowed scope or assign an authorized tester contract. Reviewer status does not silently become tester authority.
+When delegating, use [orchestration](../../references/orchestration.md). Give reviewers the original intent and immutable snapshot, absolute cwd and base revision, bounded scope, standards source paths with their scopes and the [smell baseline](../../references/code-smells.md), evidence requirements, and report-only stopping point. Reviewers do not edit files, run builds, install dependencies, commit, or post comments. A reviewer needing execution returns the precise proposed check; the lead may perform it only within allowed scope or brief a worker to run exactly that check without editing files. Reviewer status does not silently become authority to run checks.
 
 The lead verifies every proposed finding and consolidates duplicates. Ask for concrete triggering conditions, consequences, and evidence. Model agreement raises a lead, not proof. Missing tests or speculative risks alone are not validated defects.
 
@@ -48,7 +48,7 @@ Before spawning reviewers, state the intent in one clear paragraph from the user
 
 A narrow adversarial review can be direct; disclose the lack of independence. Explicit independent review or diversity cannot be silently replaced with direct work.
 
-For an authorized multi-model panel, launch one reviewer per selected available configured model, labeled Reviewer A, B, and so on. Launch independent reviewers together when available capacity permits. Use actual discovered agents and schemas, not fixed agent names, model defaults, a model sheet, or a model-setup PR. Omit model overrides unless the user requests a model or explicitly authorizes diversity. Record only identities confirmed by tool calls or returned metadata.
+For an authorized multi-model panel, launch one reviewer per selected available configured model, labeled Reviewer A, B, and so on. Launch independent reviewers together when available capacity permits. Use actual discovered agents and schemas, not fixed agent names, model defaults, a model sheet, or a model-setup PR. Omit model overrides unless the user requests a model or explicitly authorizes diversity. The reviewers that [orchestration](../../references/orchestration.md) requires for a change writers made are not this panel. Launch them as its Launch table says, including the model override for the reviewer on the root's model. Record only identities confirmed by tool calls or returned metadata.
 
 If a requested model or diversity is unavailable, report the exact gap. A same-model second reviewer may provide independent context, but is not model diversity. Do not silently substitute rejected models or change OpenCode configuration.
 
@@ -99,7 +99,7 @@ Step 4 is usually one small script that imports the same library the app ships a
 
 Existing authorized read-only checks may run within their actual side-effect limits. Writing a new script or test is a code experiment: it needs an already-approved or newly approved sketch and an isolated, explicitly disposable target. State what will run, what it can write or affect, and the observation that would falsify the safety claim. Keep product files, unrelated files, dependencies, and external state unchanged unless separately authorized; this analysis does not authorize installations or app/environment mutations. A worktree is not a security sandbox.
 
-Reviewer delegates remain report-only. Assign execution separately to a tester with an explicit authorized contract or have the lead run it within allowed scope. Do not infer execution permission from a request for read-only review.
+Reviewer delegates remain report-only. Have the lead run a proposed check within allowed scope. Do not infer execution permission from a request for read-only review.
 
 If execution, tools, data, or approval are missing, mark the safety fact **unproven**, state the highest attained proof level and exact gap, and propose the smallest reproducible check. Include the proposed script/check in the report when useful, clearly labeled unrun; obtain approval before writing code to disk.
 
