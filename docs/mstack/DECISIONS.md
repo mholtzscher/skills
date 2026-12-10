@@ -569,11 +569,30 @@ Accepted 2026-12-08. Revert D110 through D115, from `d8feac0` to `cbc5701`, and 
 
 Approval: the user asked "i want to undo the multi layer mstack executor changes. my workflow seems slower and more expensive", then chose through `question` to revert all 15 commits and log the reversal, delivered as a branch and PR.
 
+### D117: Match orchestration to the current subagent tools
+
+Accepted 2026-12-10. Orchestration described a `subagent` tool that OpenCode no longer provides. Four statements change. No heading changes, and no ownership rule changes.
+
+- The spawn example drops `background: true`. The schema has no such parameter, and every subagent runs in the background.
+- A launch returns a `sessionID` and no output, so the launch steps inspect the result when its completion notification arrives.
+- "Use blocking execution for a genuine dependency" becomes "end the turn and wait for the notification", because the `subagent` tool has no blocking mode. The clause that a final review or gate does not require blocking execution is removed with it.
+- "The standard `subagent` tool has no list, cancel, or steer-running action" is replaced by the two operations that now exist. A follow-up by `sessionID` joins a running child's current run, and the `cancel` tool stops a child.
+
+The rules that cancellation is not success and that only advertised operations establish state stay. This refines [D88](#d88-make-opencode-implicit-and-remove-host-adapters)'s placement of delegation mechanics in orchestration and leaves [D07](#d07-delegate-selectively-let-hosts-own-models) unchanged.
+
+[D106](#d106-wait-for-ci-through-opencode-automations) chose one prompt per check because Code Mode had no shell tool. On 2026-12-10 the Code Mode catalog lists `tools.shell`, and `automation.create` accepts `code` and `shell` actions, so that reason no longer holds. Scheduled checks stay as D106 wrote them, because a model-free check has not been run inside an automation and the user approved the four fixes only.
+
+Approval: after a comparison of orchestration with the session's tool schemas, the user said "Seems like we have some updates to do around tooling", then chose "Fixes only (Recommended)" through `question`.
+
 ## Upstream differences that are not new commitments
 
 The original adaptation condensed the upstream principle set and omitted full Orchestrate and Autopilot protocols and a simulator-cleanup workflow. D91 through D94 add worktree workflows independently. Those are observed coverage differences, not prohibitions or promises to port them later. Review upstream additions against the decisions above instead of treating parity as the acceptance criterion. Arena is explicitly deferred.
 
 ## Validation and cutover snapshot
+
+2026-12-10, D117 against `bc230ec`: the bundle validator found one skill and 102 Markdown files. Formatting and `git diff --check` passed. No heading changed, so no link fragment changed. The host-level check ran in session `ses_d9e376af1ffeSMAMR2Xpsk5lFA` with two read-only `explore` subagents launched in the documented call shape. Each launch returned a `sessionID` and no output. A follow-up by `sessionID` to the running `ses_d9e33907cffeS9l7WuvPz9jlWd` produced one completion notification that held both the original table and the added line, and the child reported that the follow-up arrived after 10 of its 30 file reads. `cancel` on the running `ses_d9e338653ffe89R3W2PvedaTDq` returned `Cancelled`, and no completion notification from that child had arrived when the change was published.
+
+Not exercised: cancelling a writer that has partial changes, a follow-up to a child that has already finished, and a model-free check inside an automation.
 
 2026-11-28, D107 against `1cb998c`: the bundle validator found one skill and 102 Markdown files. Formatting and `git diff --check` passed. Three fresh OpenCode evaluators each wrote replies to the same four scenarios: a mid-task status report, a failing test, an options request, and a time-estimate request. `ses_ddd7c6159ffemzkTJMYLG51ViV` read the entry at `1cb998c`. `ses_ddd7c6a6bffekt5MGvSaUnCWhl` read the first working-tree text and `ses_ddd7bd3ccffePINOp9a2fEkgBs` read the final text.
 
