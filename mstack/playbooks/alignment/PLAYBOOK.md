@@ -1,6 +1,6 @@
-# Grilling
+# Alignment
 
-Interview the user relentlessly until you reach a shared understanding. Map the decisions as a **design tree**: every decision branches into the decisions that hang off it. Read the conversation, then relevant code and docs. Reuse settled answers and established constraints. Probe edge cases, cost of ownership, tradeoffs, and what would invalidate the preferred design.
+Align with the user relentlessly until you share one understanding of the design. Map the decisions as a **design tree**: every decision branches into the decisions that hang off it. Read the conversation, then relevant code and docs. Reuse settled answers and established constraints. Probe edge cases, cost of ownership, tradeoffs, and what would invalidate the preferred design.
 
 ## Decisions
 

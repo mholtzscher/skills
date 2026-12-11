@@ -42,7 +42,7 @@ Report applied, proposed, and dropped rows separately.
 Use when the user asks to discover or bootstrap standards, or to look for rules missing from an existing file. Aim for a short first draft of the best-evidenced rules; Capture grows it from real mistakes.
 
 1. **Explore.** Collect and classify evidence using the [survey sources](references/survey-sources.md). Sample representative modules and bound history by an explicit window. For a large codebase, delegate independent areas to explorers. Done when every candidate has a class, cited examples, and counterexamples, and every inaccessible source is a named gap.
-2. **Interview.** Follow [Grilling](../grilling/PLAYBOOK.md). Ground every decision in the exploration evidence. Cover:
+2. **Interview.** Follow [Alignment](../alignment/PLAYBOOK.md). Ground every decision in the exploration evidence. Cover:
    - consistent conventions, confirmed in batches;
    - mixed or in-transition patterns, recommending which one is the standard;
    - surprising patterns, recommending each as deliberate or legacy;

@@ -19,11 +19,11 @@ For a new proposal, choose its depth, follow the sketch or spec section, then se
 
 Before drafting the sketch, read and apply the [technical-writing standard](../../references/technical-writing.md). Preserve the sketch's structure and distinguish proposed behavior from current behavior.
 
-For a sketch, show the intended behavior and a focused code/data/file diff, decisive tradeoff, and verification in the reply, even when a round arrives with the sketch. Use one view from [visual components](../../references/visual-components.md) where it clarifies the change. Label the view as proposed and anchor it to source `file:line`. Form a recommended answer for each consequential unknown and present it as a decision in a [grilling](../grilling/PLAYBOOK.md) round that arrives with the sketch. Say in the reply that accepting every decision approves the sketch. When the sketch has no consequential decision, skip the round. Keep the sketch in conversation unless a file is useful or requested.
+For a sketch, show the intended behavior and a focused code/data/file diff, decisive tradeoff, and verification in the reply, even when a round arrives with the sketch. Use one view from [visual components](../../references/visual-components.md) where it clarifies the change. Label the view as proposed and anchor it to source `file:line`. Form a recommended answer for each consequential unknown and present it as a decision in an [alignment](../alignment/PLAYBOOK.md) round that arrives with the sketch. Say in the reply that accepting every decision approves the sketch. When the sketch has no consequential decision, skip the round. Keep the sketch in conversation unless a file is useful or requested.
 
 ## Spec
 
-For a spec, use [grilling](../grilling/PLAYBOOK.md) to settle open decisions and [domain-modeling](../domain-modeling/PLAYBOOK.md) when terminology matters or for glossary/decision-record work. The full-spec procedure's PROPOSE rounds are Grilling rounds. The spec builds on the rounds already answered, so it reuses settled decisions instead of reopening them.
+For a spec, use [alignment](../alignment/PLAYBOOK.md) to settle open decisions and [domain-modeling](../domain-modeling/PLAYBOOK.md) when terminology matters or for glossary/decision-record work. The full-spec procedure's PROPOSE rounds are Alignment rounds. The spec builds on the rounds already answered, so it reuses settled decisions instead of reopening them.
 
 Read and follow the [full-spec procedure](references/spec.md) only when the spec depth is selected.
 
