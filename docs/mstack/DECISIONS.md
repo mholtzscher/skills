@@ -778,11 +778,24 @@ Rejected alternatives: a standalone playbook beside Grilling, an entry-level rul
 
 Approval: the user wrote "i'd like to integrate lplan's style into mstack". Round 1 put nine decisions in the conversation. The user replied "i want to use the html from lplan and have it open in plannotator". Round 2 was a page in Plannotator review `pn-7aeb08`. The user annotated the alternative "Copy the template into mstack/playbooks/grilling/references/ with credit." with "do this", and the alternative "Always use the page, whatever the count." with "do this". Round 3 was a page in Plannotator review `pn-3f0ae4`, which the user approved. After the pull request opened, the user asked "Is grilling the right term" and "What about alignment", then answered "Yes" to renaming the playbook in the same pull request.
 
+### D123: Scope series reviews and label verification
+
+Accepted 2026-12-11. A retro of OpenCode session `ses_d9d1badacffeYXWajN10bF0ESK`, which reviewed six merged telemetry PRs and then fixed the findings, produced these review rules.
+
+- Rows 1 and 2, series scope. Review gives each PR in a stack or another series its own diff, judges findings against the target revision recorded at the start, and files a defect a later PR fixed under Noted as fixed later. One reviewer covers cross-PR consistency. The session did this without written guidance: the per-PR reviewers judged against main and listed later fixes, and only the cross-series reviewer found that Core treated a device's refusal as a fault while the SDK and MCP treated it as a modeled outcome.
+- Row 6, claims about other sources. Review verifies a claim about another repository or a deployment by reading that source at a cited revision, and reports the claim as false when the source contradicts it and unchecked when the source is unavailable. A guide stated that a deployment existed, and the deployment repository had no trace of it.
+- Row 9, reclassified outcomes. Review finds the alerts, saved searches, and dashboards that select on a reclassified outcome, code, or severity, reports each one that stops matching, and asks whether the case should still page. Moving three codes from fault to modeled outcome silenced the only failure alert, and no step asked. The rule sits in Shared scope rather than Blast radius because the session never ran Blast radius.
+- Row 5, verification levels. Each finding carries a verification level in the report, and the lead claims every finding verified only when none is unchecked. The session's report said it had checked every item while one rested on an unchecked source.
+
+Report-only authority, the immutable-snapshot requirement, and [D20](#d20-restore-review-and-blast-radius-evidence)'s evidence-led judgment are unchanged. Approval: after the retro listed these as rows 1, 2, 5, 6, and 9, the user wrote "let's fix the review playbook findings".
+
 ## Upstream differences that are not new commitments
 
 The original adaptation condensed the upstream principle set and omitted full Orchestrate and Autopilot protocols and a simulator-cleanup workflow. D91 through D94 add worktree workflows independently. Those are observed coverage differences, not prohibitions or promises to port them later. Review upstream additions against the decisions above instead of treating parity as the acceptance criterion. Arena is explicitly deferred.
 
 ## Validation and cutover snapshot
+
+2026-12-11, D123 against `6cccc6f`: the bundle validator found one skill and 100 Markdown files. Formatting and `git diff --check` passed. The skill-creator behavioral evaluation was not run.
 
 2026-12-10, D122 against `f547ff0`: the bundle validator found one skill and 100 Markdown files. Formatting and `git diff --check` passed. `round.html` differs from the lplan source at `fef030e` only in the header comment, the title, the eyebrow, and the repeat comment. Four writers edited ten of the changed files in one worktree on separate file lists, and the root edited `mstack/README.md` and this record. Every changed path was on exactly one list. Pull request 33 merged during the review. The branch was rebased onto it, and the writer's edit to the Help playbook's dependency table was dropped because D121 deletes that playbook. The root started the rebase while one writer was still editing this file, which doubled its content. The file was rebuilt from the three clean versions with `git merge-file --union`, and it differs from `f547ff0` only by added lines.
 

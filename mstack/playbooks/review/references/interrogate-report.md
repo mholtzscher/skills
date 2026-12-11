@@ -10,23 +10,23 @@
 
 ## Act On
 
-[Each: description, which reviewers/models raised it, why it matters, narrow location, triggering mechanism/consequence, and concrete correction where supported.]
+[Each: description, which reviewers/models raised it, why it matters, narrow location, triggering mechanism/consequence, concrete correction where supported, and verification level.]
 
 ## Consider
 
-[Each: description, which reviewers/models raised it, the tradeoff.]
+[Each: description, which reviewers/models raised it, the tradeoff, and verification level.]
 
 ## Noted
 
-[Brief list with attribution and rationale.]
+[Brief list with attribution, rationale, and verification level.]
 
 ## Dismissed
 
-[Each with attribution and a brief rationale.]
+[Each with attribution, a brief rationale, and verification level.]
 
 ## Standards
 
-[Each: bucket, documented breach or judgment call, the standards file and rule or the smell name, narrow location, which reviewers/models raised it, and the correction. A standards finding that is also a correctness or security defect appears in its main bucket above with the citation; here, refer to that entry. State which standards files and scopes were reviewed, or that none exist.]
+[Each: bucket, documented breach or judgment call, the standards file and rule or the smell name, narrow location, which reviewers/models raised it, the correction, and verification level. A standards finding that is also a correctness or security defect appears in its main bucket above with the citation; here, refer to that entry. State which standards files and scopes were reviewed, or that none exist.]
 
 ## Agreement Map
 

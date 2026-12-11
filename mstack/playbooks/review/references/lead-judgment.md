@@ -54,6 +54,8 @@ Be especially careful about dismissing security findings and correctness bugs. T
 
 A good verdict is useful, not an unfiltered dump. The user should be able to read the "Act On" section, fix those issues, and ship with confidence within the reviewed scope and stated verification limits. If your "Act On" list has more than 5 items, recheck whether you're filtering hard enough and merging duplicates. This is a calibration signal, not a cap: retain every validated blocking finding.
 
+Give each finding its verification level: read at the cited source, executed, or unchecked, naming what blocked verification. Claim every finding verified only when none is unchecked.
+
 The "Dismissed" section is not busywork. It's a trust mechanism. Showing the user what you rejected and why lets them override your judgment where they disagree. This is more valuable than hiding the rejected findings.
 
 Give every finding one of the four verdicts, with reviewer/model attribution and a rationale: Act on, Consider, Noted, or Dismissed. Preserve disagreements in the agreement map. No finding is automatically applied; stop at the report unless agreed fixes are separately approved.
