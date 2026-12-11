@@ -30,7 +30,7 @@ Other requests include:
 - Plan a change, refine a spec, or implement an approved spec.
 - Investigate behavior, explain a design, or review a change.
 - Triage PR feedback, apply agreed fixes, or inspect checks.
-- Build a visual explanation or a guided tour.
+- Build a visual explanation.
 - Measure performance, diagnose a trace, or refactor code.
 - Resume work, summarize progress, or reflect on session lessons.
 - Create or maintain a project verification skill.

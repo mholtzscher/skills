@@ -212,6 +212,8 @@ The skill author/evaluation route is retired by [D53](#d53-keep-reflect-and-dele
 
 Accepted 2026-10-19. Add a Tour playbook with an owned views catalog for ordered visual walkthroughs of a change or data model. Show me stays the single in-chat view. Tours cover change and data-model subjects only, stay tool-agnostic, default to Markdown opened in Plannotator, and remain read-only. Every tour pins its revision, anchors each stop to source, gives each changed path one owning chapter, and explains rather than reviews. Catalog ownership superseded by [D45](#d45-promote-views-catalog-to-cross-cutting) on 2026-10-21; tour structure rules are unchanged. Approval: sketch approved plus owning-chapter fix for PR 5 feedback, 2026-10-19.
 
+Superseded by [D121](#d121-remove-the-tour-and-help-playbooks) on 2026-12-10.
+
 ### D44: Retire upstream-provenance tracking
 
 Accepted 2026-10-21. Delete `docs/mstack/PROVENANCE.md` and stop revision-level upstream tracking. Mstack is now owned work in this repository. Upstream parity was already not a goal under D01, and the user confirmed there is no intent to stay in sync. MIT copyright notices remain in [LICENSE](../../mstack/LICENSE). Big-pics-little-words remains independently worded guidance from a source without a declared license, not vendored MIT material. Older `PROVENANCE.md` section links in this record are historical revision evidence, not live dependencies. Approval: user directive on 2026-10-21 to treat the skill as owned work plus full delete option.
@@ -219,6 +221,8 @@ Accepted 2026-10-21. Delete `docs/mstack/PROVENANCE.md` and stop revision-level 
 ### D45: Promote views catalog to cross-cutting
 
 Accepted 2026-10-21. Move the views catalog from `mstack/playbooks/tour/references/views.md` to `mstack/references/visual-components.md` as shared component guidance for tour, planning, show-me, and future visual consumers. Generalize catalog wording from stops to sections and cover proposal labeling alongside pinned revisions; starting component set and legend are unchanged. The catalog has since grown with responsibility tree, pseudocode, layout tree and file-layout diff, deliverable matrix, config map, UI component tree and component diff, control-flow diff, and screenshot reference, with show-me trimmed to reuse it. Tour structure, pinning, chapter ownership, delivery, and read-only rules stay in the Tour playbook. Planning sketch and spec link the shared catalog and label views as proposed. This partially supersedes the owned-catalog outcome in [D43](#d43-add-a-tour-playbook-for-shared-visual-walkthroughs). Approval: user directive yes to the promotion in the 2026-10-21 session.
+
+The Tour-specific parts are superseded by [D121](#d121-remove-the-tour-and-help-playbooks) on 2026-12-10.
 
 ### D46: Retire integrated-source audit
 
@@ -307,6 +311,8 @@ Accepted 2026-10-22. Remove the OpenCode question-call tutorial and hardcoded to
 ### D62: Remove Help's stale navigation instruction
 
 Accepted 2026-10-22. Remove Help's instruction to use playbook and PR intent tables already in context. PR operation selection lives in Pull requests under D48, so Help no longer assumes an entry-level PR intent table. Approval: the user selected cleanup suggestion 5 with `let's do 1, 2, 5` and requested separate commits.
+
+Superseded by [D121](#d121-remove-the-tour-and-help-playbooks) on 2026-12-10.
 
 ### D63: Remove Comment review's provenance sentence
 
@@ -420,7 +426,7 @@ Accepted 2026-10-23. Make discovery of applicable project verification skills an
 
 Accepted 2026-10-25. Support OpenCode V2 only and remove both host adapters and all runtime platform-selection branches. Put `question` and deferred-tool discovery guidance in the entry, delegation mechanics in orchestration, session/API retrieval in history, invocation and installation in README and Help, and scheduling limits in Autonomous run and PR Watch. Callers link directly to the relevant procedure. Generated verification skills use OpenCode discovery and `@verify-<app>` invocation. Preserve actual-schema checks, configured-agent/model selection, permission boundaries, and honest reporting of unavailable capabilities. This supersedes D51 and the host-selection portions of D03 and D47. Historical Pi validation remains dated evidence, not a current support commitment. Approval: the user requested removing the Pi/OpenCode distinction because they only use OpenCode, then answered `approved` to the complete OpenCode-only sketch in this session. The rationale is to remove repeated platform choices and an adapter layer with no remaining variation.
 
-The direct links from callers to orchestration are removed by [D120](#d120-read-orchestration-before-every-task). Callers still link directly to the other procedures.
+The direct links from callers to orchestration are removed by [D120](#d120-read-orchestration-before-every-task). Callers still link directly to the other procedures. The placement of invocation and installation guidance in Help is superseded by [D121](#d121-remove-the-tour-and-help-playbooks) on 2026-12-10.
 
 ### D89: Close OpenCode-only review gaps
 
@@ -429,6 +435,8 @@ Accepted 2026-10-25. After the independent Opus 5.5 critique of PR 12, replace t
 ### D90: Remove Inbox-specific runtime guidance
 
 Accepted 2026-10-25. Remove the Plannotator Inbox guide mention from Tour's delivery instructions. Mstack does not specify Inbox usage; this removes a workflow-specific instruction rather than prohibiting the tool. Tour retains its Markdown annotation default and explicit-request rules for HTML and PR bodies. Shared requested-artifact-review guidance remains in Tools. Approval: after reviewing the four current Plannotator references, the user directed `i want to not specify inbox usage`.
+
+The Tour delivery rules this record changed are superseded by [D121](#d121-remove-the-tour-and-help-playbooks) on 2026-12-10.
 
 ### D91: Start approved coding work in a prepared worktree
 
@@ -561,6 +569,8 @@ Approval: after a spike in this session, the user approved the sketch through `q
 
 [D118](#d118-replace-selective-delegation-with-guardrails-for-cheap-workers) moves the Scheduled checks section to the pull-requests playbook. The procedure remains accepted.
 
+Help's share of that scheduler wording is removed by [D121](#d121-remove-the-tour-and-help-playbooks) on 2026-12-10; the other files keep theirs.
+
 ### D107: Shape replies in the entry
 
 Accepted 2026-11-28. Add a Replies section to `SKILL.md` between the shared rules and the principles. It shapes every reply so the user can act on it without rereading the conversation: the answer, result, or needed action first; numbered steps; a one-line position in multi-step work; visible results and plain failure reports; one issue at a time; ranked lists of at most five items per group with the remainder counted; estimates in concrete units; and one owned next action last. User instructions, the host, and a playbook's output contract take precedence. Explanations and option requests keep their full content. This supersedes D47's removal of response-style advice from the entry; the rest of D47's compact shared contract is unchanged.
@@ -686,11 +696,36 @@ Two costs are accepted. A task that never delegates reads about 860 words it doe
 
 Approval: the user asked "What if we just promoted it as one of the first things read in MStack skill file and removed all the downstream links?", then wrote "I want option one." for an unconditional read over inlining the guardrails. Through `question` the user chose "Approve (Recommended)", "Make them standard" for the two optional reviews, and "Add to PR #31".
 
+### D121: Remove the Tour and Help playbooks
+
+Accepted 2026-12-10. Tour and Help are deleted because almost no session used them. The evidence is a read-only analysis of the OpenCode session database, `~/.local/share/opencode/opencode.db`, run in session `ses_d9d360629ffenHUisipYiNAyOY`. It covered root sessions created from 2026-10-11 to 2026-12-10 and counted each one together with its subagents. It excluded the 43 sessions in this repository and its worktrees, which authored mstack, along with 7 context-probe runs and 1 earlier usage analysis. Of the 584 sessions left, 327 used mstack: they ran on the mstack agent, loaded the skill, named mstack in a user message, or read a playbook or principle file. A tool call read the Tour playbook in 2 of them and the Help playbook in 1. No other playbook linked to either one.
+
+The entry loses both routing rows, and no row replaces them. A request for a walkthrough now falls to Show me for a single in-chat view, to Investigation for an explanation, to Review when it names a PR, or to a task-specific checklist. Usage, dependency, and installation questions fall to the task-specific checklist. The README answers them, and the entry does not link to it. The shared visual-components catalog stays, because planning, Show me, and PR metadata use it.
+
+These instructions were lost with the playbooks:
+
+- **Tour's structure.** Pin the base and head revisions, or the single data-model revision, in the tour. Order stops data first: Map, Shapes, Flow, Behavior, then Glue. Open each stop with a visual and anchor it to source. Split a change into chapters by logical unit, and give every changed path one owning chapter or an entry in a **Not covered** list with a reason.
+- **Tour's boundaries.** A tour is read-only. It presents code without reviewing it, researching its history, or proposing changes. Without that boundary, a walkthrough request that names a PR can return review findings. A tour includes local edits only when the user agrees. It produces an HTML page or a PR body only on request, and it treats a write to a PR or another remote as publication that needs explicit authority.
+- **Tour's delivery.** One Markdown file with Mermaid diagrams, at the path the user names or at a temporary path outside the repository, opened in Plannotator when available. The report gives the path, the pinned revision or range, and, for a change, the coverage result.
+- **Help.** An invocation may carry an explicit spec path or a PR URL or number. Requests are natural language, not subcommands. Inspect actual availability before claiming that a tool or background capability works. Help also required separate authorization for installation, and the README keeps only part of that rule: installation changes do not uninstall other tools or alter OpenCode configuration.
+
+The list is partial. It leaves out Tour's smaller drafting steps, its data-model procedure, and its choice of change-specific views.
+
+Rejected alternative: folding Tour into Show me as a section.
+
+This supersedes D43 and D62 in full, the Tour-specific parts of D45 and D90, and the Help references in D88 and D106. The README keeps invocation and installation guidance.
+
+Approval: after the usage analysis, the user wrote "prune tour and help".
+
 ## Upstream differences that are not new commitments
 
 The original adaptation condensed the upstream principle set and omitted full Orchestrate and Autopilot protocols and a simulator-cleanup workflow. D91 through D94 add worktree workflows independently. Those are observed coverage differences, not prohibitions or promises to port them later. Review upstream additions against the decisions above instead of treating parity as the acceptance criterion. Arena is explicitly deferred.
 
 ## Validation and cutover snapshot
+
+2026-12-10, D121 against `1ce1957`: the bundle validator found one skill and 100 Markdown files, two fewer than before. Formatting and `git diff --check` passed, and `bun test` in `tooling/mstack` passed with 106 tests. Apart from this entry, a search for `playbooks/tour` and `playbooks/help` finds only this record's history. One writer edited seven paths on one file list. Four reviewers read the change. They found no defect in the bundle. In the first draft of D121 they found, among other defects, a miscounted list, an account of the losses that left out Tour's permission boundaries and one Help instruction, usage figures without a source, and routing claims that named only Show me and credited the entry with answers that only the README gives. Those findings were fixed.
+
+Not exercised: a walkthrough request, and a usage or installation question, routed through the entry after the removal. The typecheck did not run, because the tooling dependencies were not installed. The skill-creator behavioral evaluation was not run.
 
 2026-12-10, D120 against `15e71db`: the bundle validator found one skill and 102 Markdown files. Formatting and `git diff --check` passed. A search for `orchestration.md` under `mstack/` finds only the entry and the README. Three writers edited 28 files in one worktree on separate file lists, and the root edited this record. Every changed path was on exactly one list. Four reviewers read the change. They found that the first rewrites had named a read-only explorer for work that must write, had made two more delegations mandatory than the user approved, had left Reflect both examining its lenses and launching reviewers, and had given Decision trail's review no trigger at a pause. Those findings were fixed.
 
