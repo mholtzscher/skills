@@ -3,49 +3,21 @@
 ### Workflow Phases
 
 ```
-CLARIFY ──[user responds]──► DISCOVER ──[done]──► DRAFT ──[complete]──► REFINE ──[approved]──► DONE
-   │                            │                   │                      │
-   └──[still ambiguous]──◄──────┴───────────────────┴────[gaps found]──────┘
+DISCOVER ──[done]──────────► PROPOSE ──[answered]──► DRAFT ──[complete]──► REFINE ──[approved]──► DONE
+   │                            │                      │                     │
+   └──[still ambiguous]──◄──────┴──────────────────────┴────[gaps found]─────┘
 ```
 
 **State phase at end of every response while following the spec path:**
 
 ```
 ---
-Phase: CLARIFY | Waiting for: answers to questions 1-4
+Phase: PROPOSE | Waiting for: answers to decisions 1-6
 ```
 
 ---
 
-### Phase 1: CLARIFY (Mandatory)
-
-**Hard rule:** No spec until user has responded to at least one round of questions. Read existing decisions first; an earlier clarification or grilling round in this conversation counts. Reuse settled answers rather than restarting the interview.
-
-1. Identify gaps in: scope, motivation, constraints, edge cases, success criteria, and expected implementation shape
-2. Ask 2-4 pointed questions that would change the approach. Use `question` when available; otherwise ask in conversation.
-3. **Wait for responses**
-
-| Category       | Example                                                  |
-| -------------- | -------------------------------------------------------- |
-| Scope          | "Share where? Social media? Direct link? Embed?"         |
-| Motivation     | "What user problem are we actually solving?"             |
-| Constraints    | "Does this need to work with existing privacy settings?" |
-| Success        | "How will we know this worked?"                          |
-| Implementation | "Which types, boundaries, or modules will change?"       |
-
-**Escape prevention:** For a new interview, even if the request seems complete, ask 2+ clarifying questions. Skip only for mechanical requests (e.g., "rename X to Y").
-
-**Anti-patterns to resist:**
-
-- "Just give me a rough plan" → Still needs scope questions
-- "I'll figure out the details" → Those details ARE the spec
-- Very long initial request → Longer ≠ clearer; probe assumptions
-
-**Transition:** User answered AND no new ambiguities → DISCOVER
-
----
-
-### Phase 2: DISCOVER
+### Phase 1: DISCOVER
 
 Explore directly by default using file and search tools. Identify key files, abstractions, patterns, integration points, types, interfaces, and project-layout constraints.
 
@@ -64,7 +36,35 @@ For delegated discovery, assign bounded read-only tasks to explorers. Launch ind
 
 **Output:** Brief architecture summary before proposing solutions, including current type, interface, and project-layout constraints.
 
-**Transition:** System context understood → DRAFT
+**Transition:** System context understood → PROPOSE
+
+---
+
+### Phase 2: PROPOSE (Mandatory)
+
+**Hard rule:** No spec until the user has responded to at least one round of decisions. Read existing decisions first. A round earlier in this conversation counts. Reuse settled answers rather than restarting.
+
+1. Identify gaps in: scope, motivation, constraints, edge cases, success criteria, and expected implementation shape.
+2. Write each gap as a decision with the recommended answer, based on what DISCOVER found, and put the round to the user.
+3. **Wait for the response.**
+
+| Category       | Example                                                                          |
+| -------------- | -------------------------------------------------------------------------------- |
+| Scope          | "Share by direct link only. Social posts and embeds are out of this version."    |
+| Motivation     | "Solve lost context when a recipient opens a shared link."                       |
+| Constraints    | "Reuse the existing privacy settings and add no new permission prompt."          |
+| Success        | "A recipient with the link sees the shared view without signing in."             |
+| Implementation | "Add a `sharing` module that owns link tokens. The API handler delegates to it." |
+
+**Escape prevention:** Present at least one round even when the request seems complete. Skip the round only for mechanical requests such as "rename X to Y".
+
+**Anti-patterns to resist:**
+
+- "Just give me a rough plan" → The round still carries scope decisions.
+- "I'll figure out the details" → Those details are the spec, so decide them now.
+- Very long initial request → A long request is not necessarily a clear one. Probe its assumptions.
+
+**Transition:** The user answered and no decision is open → DRAFT
 
 ---
 
@@ -146,7 +146,7 @@ Run completeness check:
 
 **If any criterion fails:** Return to dialogue. "To finalize, I need clarity on: [failing criteria]."
 
-Present the written spec and its consequential choices, then wait for explicit approval. Assigned open questions must be non-blocking; unresolved implementation-contract choices return to clarification. Estimates express uncertainty rather than promises; use the [estimation guidance](estimation.md).
+Present the written spec and its consequential choices, then wait for explicit approval. Assigned open questions must be non-blocking; unresolved implementation-contract choices return to PROPOSE. Estimates express uncertainty rather than promises; use the [estimation guidance](estimation.md).
 
 **Transition:** All criteria pass + user approval → DONE
 

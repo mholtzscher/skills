@@ -64,6 +64,8 @@ Use structured host questions for decisions, with conversational fallback. Inbox
 
 The entry-level Inbox/Plannotator recommendation is retired by [D49](#d49-place-orientation-before-routing); host-question policy remains accepted.
 
+Planning and grilling rounds no longer use host questions, by [D122](#d122-settle-planning-decisions-in-rounds-on-a-page). Host questions remain the default for a single decision outside a round. Rounds also open Plannotator without a request. Every other review stays opt-in.
+
 ### D13: Build and publish before a separate cutover
 
 Building, deprecating the standalone orchestrator, and publishing are authorized independently of installation, global host configuration, and workflow-tools removal. Installation requires the entire `mstack/` directory under a skill search root.
@@ -86,9 +88,13 @@ Accepted 2026-10-15. Restore the complete show-me body with all ten worked examp
 
 Accepted 2026-10-15. Restore the full spec-planner workflow and all four references with formatting changes only. Keep the sketch route, both approval gates, prior-answer reuse, explicit output paths, proposal-only refinement, and host tool adaptations.
 
+The mandatory 2 to 4 question CLARIFY phase is replaced by PROPOSE after DISCOVER, by [D122](#d122-settle-planning-decisions-in-rounds-on-a-page).
+
 ### D18: Restore the remaining selected vendor procedures
 
 Accepted 2026-10-15. Restore show-complexity, grilling, and domain-modeling in full, including the visual-selection table, whole-frontier interview contract, and glossary and ADR formats. Keep host questions, selective delegation, prior-answer reuse, read-only scope, and sketch or spec approval before implementation.
+
+The whole-frontier question interview is replaced by rounds, by [D122](#d122-settle-planning-decisions-in-rounds-on-a-page). The visual-selection table, glossary and ADR formats, read-only scope, and sketch or spec approval before implementation stay.
 
 ### D19: Restore orchestration and explanation evidence
 
@@ -248,6 +254,8 @@ Accepted 2026-10-20. Move the playbook/principle/role explanation and unmatched-
 
 [D89](#d89-close-opencode-only-review-gaps) places the requested-artifact-review tool instruction in the entry. It does not restore an unsolicited Plannotator or Inbox recommendation.
 
+Rounds open Plannotator without a request under [D122](#d122-settle-planning-decisions-in-rounds-on-a-page), which leaves the entry-level placement and every non-round review unchanged.
+
 ### D50: Tighten the entry introduction
 
 Accepted 2026-10-20. Replace the expanded introduction with four short paragraphs covering playbook selection and conditional loading, completion checklists and unmatched requests, orchestration, and missing-entry handling. Remove repeated identity, terminology, and scope exposition; the shared contract and glossary retain those responsibilities. This refines D49's orientation wording without changing its placement. Approval: the user directed `do that` after reviewing the exact proposed introduction.
@@ -307,6 +315,8 @@ Accepted 2026-10-22. Feature calls Finish delivery directly, whose first step al
 ### D61: Remove the question-tool tutorial from spec planning
 
 Accepted 2026-10-22. Remove the OpenCode question-call tutorial and hardcoded tool constraints from full-spec planning, retaining the 2–4-question interview, structured-tool preference, conversational fallback, wait, and prior-answer reuse. This supersedes D17's retained host-tool tutorial detail; interview and approval requirements are unchanged. Approval: the user selected cleanup suggestion 2 with `let's do 1, 2, 5` and requested separate commits.
+
+The retained 2 to 4 question interview is replaced by PROPOSE after DISCOVER in [D122](#d122-settle-planning-decisions-in-rounds-on-a-page).
 
 ### D62: Remove Help's stale navigation instruction
 
@@ -377,6 +387,8 @@ Accepted 2026-10-22. Replace the discovery explanation above Domain modeling's m
 ### D76: Simplify Grilling's conversational fallback format
 
 Accepted 2026-10-22. Replace the emoji-and-separator question template with numbered questions, choices, and a recommended answer. This supersedes D18's retained fallback presentation format while preserving whole-frontier rounds, recommendations, prior-answer reuse, waiting for answers, and final confirmation. Approval: the user selected all five proposed cleanups with `apply each as their own commit`, after the fallback change was identified as an output-format change.
+
+The numbered-question format and whole-frontier rounds are replaced by the round page in [D122](#d122-settle-planning-decisions-in-rounds-on-a-page).
 
 ### D77: Remove Prototype's repeated delivery summary
 
@@ -717,11 +729,67 @@ This supersedes D43 and D62 in full, the Tour-specific parts of D45 and D90, and
 
 Approval: after the usage analysis, the user wrote "prune tour and help".
 
+### D122: Settle planning decisions in rounds on a page
+
+Accepted 2026-12-10. The user asked to integrate lplan's style into mstack, and the change moves planning decisions from numbered `question` calls into rounds on an HTML page. Grilling owns the round format: what a decision is, what a round holds, how the round is ordered, how replies are read, and how the page is rendered. Planning uses the format at both depths, and the Coding standards Survey interview inherits it through its link to Grilling.
+
+A decision is one choice the user owns, written as the recommended answer, and it stays open until the user accepts it. A round holds up to 10 of the open decisions the root can recommend an answer for, including ones that depend on earlier decisions in the same round. When more than 10 are ready, it takes the 10 whose rejection would change most of the plan, and the decision whose rejection changes most comes first.
+
+A round is not asked through `question`. `question` stays outside a round for one consequential decision or a selection from a list. A plain question in the reply remains only for something the user alone knows, where no assumption can stand in.
+
+The spec path drops CLARIFY. Its phases are DISCOVER, PROPOSE, DRAFT, REFINE, and DONE. The hard rule is that no spec is written until the user has responded to at least one round. The rest of the full-spec procedure is unchanged.
+
+Typed replies use lplan's grammar without `implement`: `accept`, `accept, but not 4`, and `3b`. After a typed pushback, later decisions count as unread and may be rewritten and renumbered. The first message after an answer opens with one line that says how the answer was read and which decisions are still open. At sketch depth, accepting every decision with none open approves the sketch. A written spec still gets its own approval.
+
+Every round is rendered as an HTML page and opened in Plannotator with an Approve button. Each decision's rationale and alternatives are collapsed on the page. Without Plannotator the root still writes the page, gives its path, and takes typed answers. There is no inline format. Plannotator's Approve accepts every decision that no annotation sent with it changes. With annotations, every decision without an annotation is accepted.
+
+The page template is copied to `mstack/playbooks/grilling/references/round.html` from `lucasmeijer/lucas-skills` at commit `fef030e782c9acc4304d5bbbf185610fb03f0bd9`, file `skills/lplan/fallback-render.html`. Compared with the source, the header comment changes, and the title, the eyebrow, and one comment say "decisions" in place of "proposals". The playbook prose is rewritten for mstack. It follows lplan's rules closely, so the exception covers the adapted rules as well as the copied template.
+
+Review of the change added these rules:
+
+- A sketch's reply says that accepting every decision approves the sketch. An answer that accepts every decision as recommended approves it with no second confirmation. When an answer changes a decision, the changed parts of the sketch are shown again and approval is asked for the changed sketch.
+- An annotation is read by its text. Agreement accepts its decision, a picked alternative or a dictated answer settles it that way, and anything else is pushback.
+- An accepted decision is open again when a pushback changes what it depends on.
+- An annotation or typed reply whose meaning for the decisions is unclear accepts nothing.
+- `accept, but not 4` leaves decision 4 open.
+- When a typed answer to the round arrives while the page is open, the root closes that Plannotator review. An answer from an earlier round's page changes nothing.
+- The Answers table sits in the Grilling playbook itself, and the first round's reply repeats it.
+- The template's header comment tells the root to delete the comment from the copy, to escape HTML special characters, and to wrap code in `<code>`.
+- The spec path's PROPOSE rounds are Grilling rounds. The Planning playbook states this because `spec.md` may not link to a playbook.
+- The entry's Tools rule scopes rounds to Planning, Grilling, and playbooks that follow Grilling, and keeps `question` elsewhere for one decision or a selection from a list.
+- Domain modeling puts a domain decision in the open round when Planning or Grilling called it. `mstack/README.md` lists Plannotator under Requirements.
+
+The unit is called a decision, not a proposal, because Planning already uses Proposal for the sketch or spec that awaits approval.
+
+On 2026-12-10 the `lucasmeijer/lucas-skills` repository declared no license, and this repository is public under MIT. [D32](#d32-add-big-pictures-little-words-as-a-show-me-mode) declined to vendor text from an unlicensed source. The user chose to copy the template with credit anyway, so this is a deliberate exception to D32's precedent for both the template file and the adapted rules. The file's header comment names the source repository and commit. No copyright line was added to `mstack/LICENSE`. A license from the upstream author would settle the question, and the missing license is a known gap.
+
+This decision revises these earlier records:
+
+- [D12](#d12-host-questions-are-the-default-review-interface). Planning and grilling rounds no longer use `question`. `question` remains the default for a single decision outside a round, with the same structured-tool preference and conversational fallback.
+- [D49](#d49-place-orientation-before-routing), and its note about [D89](#d89-close-opencode-only-review-gaps). Rounds now open Plannotator without a request. Outside a round the policy is unchanged, including the entry-level placement that D89 set.
+- [D17](#d17-restore-spec-planner-source-fidelity) and [D61](#d61-remove-the-question-tool-tutorial-from-spec-planning). CLARIFY is replaced by PROPOSE after DISCOVER, and the retained 2 to 4 question interview goes with it. The sketch route, both approval gates, prior-answer reuse, explicit output paths, proposal-only refinement, and waiting for answers stay.
+- [D18](#d18-restore-the-remaining-selected-vendor-procedures) and [D76](#d76-simplify-grillings-conversational-fallback-format). The whole-frontier interview contract and its numbered-question fallback are replaced by rounds. Recommendations, prior-answer reuse, fact lookup, read-only scope, the visual-selection table, the glossary and ADR formats, sketch or spec approval, waiting for answers, and final confirmation stay.
+
+Three costs are accepted. Every round opens a browser page, even a round with one decision. A rejected early decision can waste the later decisions in the same round. The bundle ships one file from an unlicensed source.
+
+Rejected alternatives: a standalone playbook beside Grilling, an entry-level rule for every decision in every playbook, `question` as the carrier with one question per decision, CLARIFY with its questions phrased as recommendations, frontier-only rounds, lplan's `implement` keyword, and an inline format with rationale in the reply (used for round 1 of this change, then replaced at the user's request). Also rejected: reading the template from the installed lplan skill at run time, writing a fresh template, using the page only for rounds of four or more decisions, calling the unit a "proposal", a fallback path inside the repository for hosts that cannot write outside it, a rule that a decision number is never reused (the user accepted renumbering of unread decisions), and a rule that decisions below the lowest annotation stay open (used in round 2 of this change, where it reopened two decisions on a page the user had already submitted).
+
+Approval: the user wrote "i'd like to integrate lplan's style into mstack". Round 1 put nine decisions in the conversation. The user replied "i want to use the html from lplan and have it open in plannotator". Round 2 was a page in Plannotator review `pn-7aeb08`. The user annotated the alternative "Copy the template into mstack/playbooks/grilling/references/ with credit." with "do this", and the alternative "Always use the page, whatever the count." with "do this". Round 3 was a page in Plannotator review `pn-3f0ae4`, which the user approved.
+
 ## Upstream differences that are not new commitments
 
 The original adaptation condensed the upstream principle set and omitted full Orchestrate and Autopilot protocols and a simulator-cleanup workflow. D91 through D94 add worktree workflows independently. Those are observed coverage differences, not prohibitions or promises to port them later. Review upstream additions against the decisions above instead of treating parity as the acceptance criterion. Arena is explicitly deferred.
 
 ## Validation and cutover snapshot
+
+2026-12-10, D122 against `f547ff0`: the bundle validator found one skill and 100 Markdown files. Formatting and `git diff --check` passed. `round.html` differs from the lplan source at `fef030e` only in the header comment, the title, the eyebrow, and the repeat comment. Four writers edited ten of the changed files in one worktree on separate file lists, and the root edited `mstack/README.md` and this record. Every changed path was on exactly one list. Pull request 33 merged during the review. The branch was rebased onto it, and the writer's edit to the Help playbook's dependency table was dropped because D121 deletes that playbook. The root started the rebase while one writer was still editing this file, which doubled its content. The file was rebuilt from the three clean versions with `git merge-file --union`, and it differs from `f547ff0` only by added lines.
+
+- **Reviewers:** four `general` subagents read the change, one of them on the root's model: correctness against the brief (`ses_d9cffca03ffe6d3VoUscH6keCM`), standards and prose (`ses_d9cff8f6cffeXhnVVbBbhhhv0F`), the simplest solution (`ses_d9cff549fffewuhPJCYE2Ab18a`), and the behavior of the whole diff (`ses_d9cff0a64ffeXL3GuZ7V4FEGWe`). The behavior review found four ways a sketch could be approved without the user having approved what was shown. Those findings and the others the root confirmed are the rules listed under D122. One reviewer (`ses_d9ceee035ffemto0g0A00Ggsb0`) rechecked the fixes, confirmed all thirteen, and found three more defects in the fix text, which were fixed and rechecked. The root made the last correction to the Approve row itself, and no reviewer read that one cell after the change.
+- **Behavior, first run:** the skill-creator behavioral evaluation ran with `general` subagents on two planning requests against the baseline bundle at `1ce1957` and the candidate before the review fixes. The evaluators wrote the `question` and Plannotator calls they would make instead of making them. On the sketch request the baseline put its choices in prose, and the candidate wrote five numbered decisions, a filled page, the Plannotator call with the gate, and the reply table. On the spec request the baseline asked four questions through `question` under `Phase: CLARIFY`. The candidate summarized discovery, wrote seven decisions on a page under `Phase: PROPOSE`, and wrote no spec. After a typed `2b`, both candidates opened with the reading line, kept the later decisions as unread, and wrote a second page. One reply table said `approve` for `accept`, which is why the Answers table now sits in the playbook.
+- **Behavior, second run:** the two candidate requests ran again after the first fix pass and before the last four corrections. Both pages had no placeholder, no header comment, and code in `<code>` tags. The sketch candidate said that accepting every decision approves the sketch. Given feedback in Plannotator's annotation format that chose alternative B of decision 2, it settled decision 2 as B, counted the other four as accepted, showed the changed rule and diff, asked for approval of the changed sketch, and started nothing. The spec candidate read a typed `2b` correctly, wrote the call that closes the open review, and wrote a second page. Both candidates opened the second reply with the action needed from the user and gave the reading line in the next paragraph. The spec candidate's close call named `all` because the simulated open call had returned no session id.
+- **Host:** rounds 2 and 3 of this change were pages built by hand from lplan's template and opened with the Plannotator annotate tool and its gate (`pn-7aeb08`, `pn-3f0ae4`). Annotations inside the collapsed backgrounds and the approval both reached the session.
+
+Not exercised: a page that the new playbook opens in a real Plannotator review, an Approve sent together with annotations, an answer from an earlier round's page, a round with more than 10 ready decisions, a round after compaction, a standalone Grilling request, the Survey interview, and Domain modeling inside a round. The behavioral evaluation was not repeated after the last four corrections: the open-decision condition on sketch approval, the scope of the page-closing rule, the Approve row, and the example title.
 
 2026-12-10, D121 against `1ce1957`: the bundle validator found one skill and 100 Markdown files, two fewer than before. Formatting and `git diff --check` passed, and `bun test` in `tooling/mstack` passed with 106 tests. Apart from this entry, a search for `playbooks/tour` and `playbooks/help` finds only this record's history. One writer edited seven paths on one file list. Four reviewers read the change. They found no defect in the bundle. In the first draft of D121 they found, among other defects, a miscounted list, an account of the losses that left out Tour's permission boundaries and one Help instruction, usage figures without a source, and routing claims that named only Show me and credited the entry with answers that only the README gives. Those findings were fixed.
 
