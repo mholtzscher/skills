@@ -642,7 +642,7 @@ Accepted 2026-12-10. The cleanup playbook keeps its Prose cleanup section, which
 - Finish delivery step 3 names the three checks before publication: unnecessary code, comments, and prose. For a change that writers made, the reviewer for the simplest solution is briefed with the code-quality lens, and the reviewer for project standards and tests is briefed with the smell baseline and prose cleanup. When the root makes the change itself, it applies the same three sources and checks the diff against project standards.
 - The comment rules move to a Comments section in the smell baseline. The section covers comments that the diff adds, changes, or removes, and unchanged comments beside changed code. The rules keep the protection of useful rationale and unresolved constraints that [D09](#d09-keep-all-three-cleanup-passes-and-useful-rationale) requires and that [D63](#d63-remove-comment-reviews-provenance-sentence) left intact.
 - The guard against removing legitimate boundary validation moves to the code-quality lens.
-- The entry routes "Clean up the scoped change" and "Review comment value" to Ordinary review. For those requests it uses only the code-quality lens, the comment rules, and prose cleanup.
+- The entry's one Review row covers cleanup requests, and the Review playbook's selector sends them to Ordinary review. For those requests it uses only the code-quality lens, the comment rules, and prose cleanup. The entry had separate rows for "Clean up the scoped change" and "Review comment value". They were merged into the Review row after the user noted that several rows linked to Review.
 
 This supersedes D09's three distinct cleanup passes. The three checks stay mandatory before publication.
 

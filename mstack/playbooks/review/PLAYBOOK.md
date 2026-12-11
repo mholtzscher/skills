@@ -4,7 +4,7 @@ Review is report-only unless fixes are requested and approved.
 
 Select the requested procedure locally:
 
-- [Ordinary review](#ordinary-review) for a direct or independent scoped review.
+- [Ordinary review](#ordinary-review) for a direct or independent scoped review, or a request to clean up a change or review its comments.
 - [Interrogate](#interrogate) for an adversarial review, challenge, stress test, or explicitly requested multi-model review.
 - [Blast radius](#blast-radius) for what a change could break elsewhere and proof of its deciding safety fact.
 

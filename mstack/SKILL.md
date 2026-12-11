@@ -17,46 +17,44 @@ If an explicit `@mstack` invocation cannot load this entry, report that rather t
 
 ## Playbooks
 
-| Request                                                            | Playbook                                                                              |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
-| New or changed behavior                                            | [Feature](playbooks/feature/PLAYBOOK.md)                                              |
-| Repair a reported defect                                           | [Bug fix](playbooks/bug-fix/PLAYBOOK.md)                                              |
-| Behavior-preserving restructuring                                  | [Refactoring](playbooks/refactoring/PLAYBOOK.md)                                      |
-| New proposal, sketch or spec                                       | [Planning](playbooks/planning/PLAYBOOK.md)                                            |
-| Refine an existing proposal                                        | [Spec refinement](playbooks/planning/PLAYBOOK.md#refine)                              |
-| Implement a spec                                                   | [Spec implementation](playbooks/spec-implement/PLAYBOOK.md)                           |
-| Read-only investigation of code or architecture                    | [Investigation](#investigation)                                                       |
-| Prototype or visual-parity work                                    | [Prototype](playbooks/prototype/PLAYBOOK.md)                                          |
-| Performance measurements, fixes, or hillclimbing                   | [Performance](playbooks/performance/PLAYBOOK.md)                                      |
-| Diagnose a live symptom or captured trace                          | [Forensics](playbooks/forensics/PLAYBOOK.md)                                          |
-| Independent review or blast-radius analysis                        | [Review](playbooks/review/PLAYBOOK.md)                                                |
-| Architecture, competing designs, or partitioned exploration        | [Exploration](playbooks/exploration/PLAYBOOK.md)                                      |
-| Publish, rewrite, triage, fix feedback, inspect checks, or monitor | [PR workflows](playbooks/pull-requests/PLAYBOOK.md)                                   |
-| Rebase a PR or tidy merged branches and worktrees                  | [PR workflows](playbooks/pull-requests/PLAYBOOK.md)                                   |
-| Explicit stack or merge                                            | [Advanced delivery](playbooks/advanced-delivery/PLAYBOOK.md)                          |
-| Long active-session task or project-scale run                      | [Autonomous run](playbooks/autonomous/PLAYBOOK.md)                                    |
-| Keep or audit a reviewable decision trail                          | [Decision trail](playbooks/decision-trail/PLAYBOOK.md)                                |
-| Resume prior work                                                  | [Pickup](playbooks/continuity/PLAYBOOK.md#pickup)                                     |
-| Hand off or pause work                                             | [Pause](playbooks/continuity/PLAYBOOK.md#pause)                                       |
-| Create a project verification skill                                | [Create](playbooks/verification-skill/PLAYBOOK.md#create)                             |
-| Maintain a project verification skill                              | [Maintain](playbooks/verification-skill/PLAYBOOK.md#maintain)                         |
-| Stress-test a proposal through questions                           | [Grilling](playbooks/grilling/PLAYBOOK.md)                                            |
-| Clarify domain terms or record a glossary/decision                 | [Domain modeling](playbooks/domain-modeling/PLAYBOOK.md)                              |
-| Explain with a diagram or code-shape sketch                        | [Show me](playbooks/show-me/PLAYBOOK.md)                                              |
-| Explain in HTML with large visuals and minimal text                | [Big pictures, little words](playbooks/show-me/PLAYBOOK.md#big-pictures-little-words) |
-| Walk a reader through a change or data model as a shared tour      | [Tour](playbooks/tour/PLAYBOOK.md)                                                    |
-| Assess complexity without changing code                            | [Show complexity](playbooks/show-complexity/PLAYBOOK.md)                              |
-| Review recent work and live state                                  | [Recall](playbooks/continuity/PLAYBOOK.md#recall)                                     |
-| Retro the current session for skill lessons                        | [Reflect](playbooks/reflect/PLAYBOOK.md)                                              |
-| Summarize progress in the current conversation                     | [Catch up](playbooks/continuity/PLAYBOOK.md#catch-up)                                 |
-| Clean up the scoped change (code, prose, comments)                 | [Review](playbooks/review/PLAYBOOK.md#ordinary-review)                                |
-| Write or review technical documentation                            | [Technical writing](playbooks/technical-writing/PLAYBOOK.md)                          |
-| Audit, prune, or organize project docs and specs                   | [Docs](playbooks/docs/PLAYBOOK.md)                                                    |
-| Improve prose                                                      | [Prose cleanup](playbooks/cleanup/PLAYBOOK.md#prose-cleanup)                          |
-| Review comment value                                               | [Review](playbooks/review/PLAYBOOK.md#ordinary-review)                                |
-| Find, apply, or survey project coding standards                    | [Coding standards](playbooks/coding-standards/PLAYBOOK.md)                            |
-| Capture lessons about project code as rules or checks              | [Capture](playbooks/coding-standards/PLAYBOOK.md#capture)                             |
-| Explain mstack usage or dependencies                               | [Help](playbooks/help/PLAYBOOK.md)                                                    |
+| Request                                                                                   | Playbook                                                                              |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| New or changed behavior                                                                   | [Feature](playbooks/feature/PLAYBOOK.md)                                              |
+| Repair a reported defect                                                                  | [Bug fix](playbooks/bug-fix/PLAYBOOK.md)                                              |
+| Behavior-preserving restructuring                                                         | [Refactoring](playbooks/refactoring/PLAYBOOK.md)                                      |
+| New proposal, sketch or spec                                                              | [Planning](playbooks/planning/PLAYBOOK.md)                                            |
+| Refine an existing proposal                                                               | [Spec refinement](playbooks/planning/PLAYBOOK.md#refine)                              |
+| Implement a spec                                                                          | [Spec implementation](playbooks/spec-implement/PLAYBOOK.md)                           |
+| Read-only investigation of code or architecture                                           | [Investigation](#investigation)                                                       |
+| Prototype or visual-parity work                                                           | [Prototype](playbooks/prototype/PLAYBOOK.md)                                          |
+| Performance measurements, fixes, or hillclimbing                                          | [Performance](playbooks/performance/PLAYBOOK.md)                                      |
+| Diagnose a live symptom or captured trace                                                 | [Forensics](playbooks/forensics/PLAYBOOK.md)                                          |
+| Independent review, blast-radius analysis, or cleanup of a change (code, prose, comments) | [Review](playbooks/review/PLAYBOOK.md)                                                |
+| Architecture, competing designs, or partitioned exploration                               | [Exploration](playbooks/exploration/PLAYBOOK.md)                                      |
+| Publish, rewrite, triage, fix feedback, inspect checks, or monitor                        | [PR workflows](playbooks/pull-requests/PLAYBOOK.md)                                   |
+| Rebase a PR or tidy merged branches and worktrees                                         | [PR workflows](playbooks/pull-requests/PLAYBOOK.md)                                   |
+| Explicit stack or merge                                                                   | [Advanced delivery](playbooks/advanced-delivery/PLAYBOOK.md)                          |
+| Long active-session task or project-scale run                                             | [Autonomous run](playbooks/autonomous/PLAYBOOK.md)                                    |
+| Keep or audit a reviewable decision trail                                                 | [Decision trail](playbooks/decision-trail/PLAYBOOK.md)                                |
+| Resume prior work                                                                         | [Pickup](playbooks/continuity/PLAYBOOK.md#pickup)                                     |
+| Hand off or pause work                                                                    | [Pause](playbooks/continuity/PLAYBOOK.md#pause)                                       |
+| Create a project verification skill                                                       | [Create](playbooks/verification-skill/PLAYBOOK.md#create)                             |
+| Maintain a project verification skill                                                     | [Maintain](playbooks/verification-skill/PLAYBOOK.md#maintain)                         |
+| Stress-test a proposal through questions                                                  | [Grilling](playbooks/grilling/PLAYBOOK.md)                                            |
+| Clarify domain terms or record a glossary/decision                                        | [Domain modeling](playbooks/domain-modeling/PLAYBOOK.md)                              |
+| Explain with a diagram or code-shape sketch                                               | [Show me](playbooks/show-me/PLAYBOOK.md)                                              |
+| Explain in HTML with large visuals and minimal text                                       | [Big pictures, little words](playbooks/show-me/PLAYBOOK.md#big-pictures-little-words) |
+| Walk a reader through a change or data model as a shared tour                             | [Tour](playbooks/tour/PLAYBOOK.md)                                                    |
+| Assess complexity without changing code                                                   | [Show complexity](playbooks/show-complexity/PLAYBOOK.md)                              |
+| Review recent work and live state                                                         | [Recall](playbooks/continuity/PLAYBOOK.md#recall)                                     |
+| Retro the current session for skill lessons                                               | [Reflect](playbooks/reflect/PLAYBOOK.md)                                              |
+| Summarize progress in the current conversation                                            | [Catch up](playbooks/continuity/PLAYBOOK.md#catch-up)                                 |
+| Write or review technical documentation                                                   | [Technical writing](playbooks/technical-writing/PLAYBOOK.md)                          |
+| Audit, prune, or organize project docs and specs                                          | [Docs](playbooks/docs/PLAYBOOK.md)                                                    |
+| Improve prose                                                                             | [Prose cleanup](playbooks/cleanup/PLAYBOOK.md#prose-cleanup)                          |
+| Find, apply, or survey project coding standards                                           | [Coding standards](playbooks/coding-standards/PLAYBOOK.md)                            |
+| Capture lessons about project code as rules or checks                                     | [Capture](playbooks/coding-standards/PLAYBOOK.md#capture)                             |
+| Explain mstack usage or dependencies                                                      | [Help](playbooks/help/PLAYBOOK.md)                                                    |
 
 ## Investigation
 
