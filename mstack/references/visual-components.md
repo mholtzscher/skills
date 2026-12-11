@@ -376,4 +376,4 @@ Viewport 1440px · seeded rows 1-3 · revision badge visible
 - Label each view with its source: generated from a named artifact at a revision, or drawn by hand from cited `file:line` locations.
 - Check that every type, field, table, column, function, and event named in a view exists at the pinned revision, or for a proposal, in the cited source or proposed spec paths. Search for any name you did not read directly.
 - Render each Mermaid diagram when a renderer is available, and fix any that fail. When none is available, say the diagrams were not rendered. Keep to common Mermaid syntax, because GitHub and Plannotator run different Mermaid versions. Unrendered diagrams fail most often on a semicolon inside a sequence message, which ends the statement, and on unquoted parentheses or brackets in flowchart labels.
-- In a change tour or proposal, show before and after against the pinned base (or proposal base), not against memory of earlier code.
+- For a change or a proposal, show before and after against the pinned base (or proposal base), not against memory of earlier code.

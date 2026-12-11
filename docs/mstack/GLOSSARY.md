@@ -10,8 +10,6 @@ Mstack organizes engineering work through a single requested workflow.
 
 **Role:** A bounded responsibility assigned to a delegated agent, such as explorer, writer, or reviewer.
 
-**Tour:** An ordered walkthrough of a change or data model for a reader outside the current chat or needing more depth, with each stop led by a visual and anchored to source. A single in-chat view is Show me, not a tour.
-
 **Prepared workspace:** The worktree an approved coding task works in. It holds the task's own topic branch from a fresh base and is set up and baseline-verified before the first write.
 
 **Record:** A dated doc that states what was decided at that time, such as an ADR. It is superseded, never edited to follow the code.
