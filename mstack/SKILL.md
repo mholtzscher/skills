@@ -40,7 +40,7 @@ If an explicit `@mstack` invocation cannot load this entry, report that rather t
 | Hand off or pause work                                                                    | [Pause](playbooks/continuity/PLAYBOOK.md#pause)                                       |
 | Create a project verification skill                                                       | [Create](playbooks/verification-skill/PLAYBOOK.md#create)                             |
 | Maintain a project verification skill                                                     | [Maintain](playbooks/verification-skill/PLAYBOOK.md#maintain)                         |
-| Stress-test a proposal through questions                                                  | [Grilling](playbooks/grilling/PLAYBOOK.md)                                            |
+| Stress-test a proposal or settle its decisions in rounds                                  | [Grilling](playbooks/grilling/PLAYBOOK.md)                                            |
 | Clarify domain terms or record a glossary/decision                                        | [Domain modeling](playbooks/domain-modeling/PLAYBOOK.md)                              |
 | Explain with a diagram or code-shape sketch                                               | [Show me](playbooks/show-me/PLAYBOOK.md)                                              |
 | Explain in HTML with large visuals and minimal text                                       | [Big pictures, little words](playbooks/show-me/PLAYBOOK.md#big-pictures-little-words) |
@@ -115,8 +115,8 @@ Read relevant principles before applying them within the task's scope. Cite each
 
 ## Tools
 
-Use `question` for consequential decisions, with a recommendation and meaningful alternatives; fall back to conversation when unavailable. Look up facts rather than asking the user to supply them.
+Decisions that Planning, Grilling, or a playbook that follows Grilling puts to the user go in a [Grilling](playbooks/grilling/PLAYBOOK.md) round. Elsewhere use `question` as the playbook says, for one decision or a selection from a list, with a recommendation and meaningful alternatives, and fall back to conversation when `question` is unavailable. Look up facts rather than asking the user to supply them.
 
 Discover deferred tools through the available catalog rather than guessing tool names.
 
-Use the available Plannotator tools when the user requests artifact review.
+Use the available Plannotator tools for Grilling's rounds and when the user requests artifact review.

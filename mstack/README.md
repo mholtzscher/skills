@@ -51,7 +51,8 @@ The lead agent edits at most two files in a change. Larger changes go to writers
 
 ## Requirements
 
-- OpenCode V2 with file-reading tools; decisions use `question` and delegation uses `subagent` when available.
+- OpenCode V2 with file-reading tools; a decision outside a round uses `question` and delegation uses `subagent` when available.
+- Plannotator for decision rounds, which open as a page with an Approve button. Without it, the page is written to a file and you answer in the conversation.
 - Git, authenticated `gh`, and repository permissions for publication.
 - The `wt` command from [Worktrunk](https://worktrunk.dev) for task worktrees and branch cleanup. Without it, task worktrees fall back to OpenCode's worktree tool and branch cleanup is unavailable.
 - Bun for the bundled PR, decision-log, and docs-audit helpers. See [script usage](scripts/README.md).

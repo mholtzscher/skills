@@ -39,7 +39,7 @@ Sample representative modules across the codebase, not one directory. Look at:
 | Class                  | Evidence                                                  | Outcome                                                            |
 | ---------------------- | --------------------------------------------------------- | ------------------------------------------------------------------ |
 | Consistent             | Holds across modules and authors with few counterexamples | Confirm in the interview, then propose a rule                      |
-| Mixed or in transition | Competing patterns coexist; history may show a direction  | Interview question, recommending the newer direction if one exists |
+| Mixed or in transition | Competing patterns coexist; history may show a direction  | Interview decision, recommending the newer direction if one exists |
 | Tool-enforced          | Configuration already enforces it                         | No rule; note the enforcing check                                  |
 | Mechanical, unenforced | A fixed pattern a deterministic check could decide        | Propose a check                                                    |
 | Incidental             | Few examples, one author or module, or copy-paste         | Drop                                                               |

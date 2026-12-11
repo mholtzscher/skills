@@ -19,17 +19,17 @@ For a new proposal, choose its depth, follow the sketch or spec section, then se
 
 Before drafting the sketch, read and apply the [technical-writing standard](../../references/technical-writing.md). Preserve the sketch's structure and distinguish proposed behavior from current behavior.
 
-For a sketch, show the intended behavior and a focused code/data/file diff, decisive tradeoff, and verification. Use one view from [visual components](../../references/visual-components.md) where it clarifies the change. Label the view as proposed and anchor it to source `file:line`. Resolve consequential unknowns through `question`. Keep the sketch in conversation unless a file is useful or requested.
+For a sketch, show the intended behavior and a focused code/data/file diff, decisive tradeoff, and verification in the reply, even when a round arrives with the sketch. Use one view from [visual components](../../references/visual-components.md) where it clarifies the change. Label the view as proposed and anchor it to source `file:line`. Form a recommended answer for each consequential unknown and present it as a decision in a [grilling](../grilling/PLAYBOOK.md) round that arrives with the sketch. Say in the reply that accepting every decision approves the sketch. When the sketch has no consequential decision, skip the round. Keep the sketch in conversation unless a file is useful or requested.
 
 ## Spec
 
-For a spec, use [grilling](../grilling/PLAYBOOK.md) to settle open decisions and [domain-modeling](../domain-modeling/PLAYBOOK.md) when terminology matters or for glossary/decision-record work. These build on one interview rather than asking the same questions again.
+For a spec, use [grilling](../grilling/PLAYBOOK.md) to settle open decisions and [domain-modeling](../domain-modeling/PLAYBOOK.md) when terminology matters or for glossary/decision-record work. The full-spec procedure's PROPOSE rounds are Grilling rounds. The spec builds on the rounds already answered, so it reuses settled decisions instead of reopening them.
 
 Read and follow the [full-spec procedure](references/spec.md) only when the spec depth is selected.
 
 ## Approval
 
-Present the complete proposal and ask for approval. **Stop before implementation on both paths.** A request to plan or create a spec ends here. For an ongoing coding task, resume its selected playbook after approval.
+Present the complete proposal and ask for approval. A round that arrives with a sketch carries that request: once no decision is open, an answer that accepted every decision as recommended approves the sketch, and no second confirmation follows. When an answer changes a decision, show the changed parts of the sketch in the next reply, with the next round if one is needed, and ask for approval of the changed sketch. A written spec still gets its own approval. **Stop before implementation on both paths.** A request to plan or create a spec ends here. For an ongoing coding task, resume its selected playbook after approval.
 
 Done means the proposal is understandable, acceptance is testable, material unknowns are explicit, and the approval state is accurately reported.
 
