@@ -40,7 +40,7 @@ If the Plannotator tool is unavailable, still write the page, give its path, and
 Read each answer by its evident intent:
 
 - An annotation that agrees accepts its decision. One that picks an alternative or dictates an answer settles the decision that way. Any other annotation is pushback and leaves the decision open.
-- An accepted decision is open again when a pushback changes what it depends on. Name it in the opening line.
+- An accepted decision is open again when an answer changes what it depends on. Name it in the opening line.
 - When you cannot tell what an annotation or typed reply means for the decisions, it accepts nothing. Respond to it and keep the round open.
 - After a typed pushback you may rewrite and renumber the open and unread decisions.
 - When a typed answer to the round arrives while the page is open, close its Plannotator review. An answer from an earlier round's page changes nothing. Say so if one arrives.
