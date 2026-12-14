@@ -42,7 +42,8 @@ ffprobe -v error -show_entries format=duration -of csv=p=0 proof.wav
 ## Rehearse, reset, record
 
 Run the whole sequence once without recording. Verify the result, correct any unsupported narration and regenerate changed lines.
-Reset the fixtures and starting view. Record at a readable scale, leaving a short hold on each result.
+Reset the fixtures and starting view. Record the full app, including its navigation and header. Match the viewport to the output aspect ratio
+when practical. Leave a short hold on each result.
 
 - **Browser:** Use one unique session for the real app. Repeat the snapshot and action pair as needed, using current refs. Close the session even on failure.
 
@@ -77,6 +78,10 @@ Run every inspection and render from the project directory with `mise run video:
 Running the binary directly on NixOS bypasses the wrapper's x264 library path.
 
 Align each action with its WAV. Extend the result hold or shorten and remeasure the line if speech runs past the shot.
+
+Start and finish with the full app in view. Keep that framing by default, fitting the recording without cropping or stretching it.
+When a key control or change is hard to see, ease in briefly as the narration points it out. Keep enough context to locate it,
+then ease back out to show the result. Skip the zoom if the action is already clear at review size.
 
 Inspect the MP4 with `ffprobe` for video and audio streams, duration and file size. Play it back at review size. Check narration against the visible actions,
 readable evidence, unobstructed controls and privacy across cuts, including URLs, terminal paths and notifications. Fix and recheck any failures.
