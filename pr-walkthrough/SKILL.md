@@ -1,11 +1,11 @@
 ---
 name: pr-walkthrough
-description: Create a narrated, captioned video for a branch or pull request. Use when asked to record a PR walkthrough or show a feature working on video.
+description: Create a narrated video for a branch or pull request. Use when asked to record a PR walkthrough or show a feature working on video.
 ---
 
 # PR walkthrough
 
-Deliver a local MP4. Aim for 60–90 seconds; finish sooner when one action proves the change.
+Deliver a local MP4 with narration. Leave captions off unless explicitly requested. Aim for 60–90 seconds; finish sooner when one action proves the change.
 
 ## Ground the story
 
@@ -32,7 +32,7 @@ Use mise's pinned fframes version. Skip upstream installation and upgrade steps,
 Pick one outcome from the diff. Write a short line per shot: name the **problem**, show the **action**, then point to visible **proof**.
 For a saved filter, reload the page and show that the same rows remain.
 
-Generate one Kokoro WAV per line. Measure each file in seconds and use the spoken text for captions.
+Generate one Kokoro WAV per line. Measure each file in seconds to time the corresponding shot.
 
 ```sh
 mise run video:narrate -- "Reload the page. The filter is still active." proof.wav
@@ -69,16 +69,16 @@ Create the project in the scratch directory. On NixOS, default to the portable C
 mise run video:cargo -- fframes new walkthrough --format landscape --fps 30 --backend cpu --yes
 ```
 
-Enable the `captions` feature on the generated `fframes` dependency. For WebM, replace the generated `include_media_dir!` provider:
+For WebM, replace the generated `include_media_dir!` provider:
 fframes 1.4.4 rejects these recordings at compile time. Load `media/` at runtime with `MediaDirectory::read_folder("media")`,
 call `process_media_source()` and pass the result to `RenderOptions.media`. Point `Clip` at the original recording.
 
 Run every inspection and render from the project directory with `mise run video:cargo -- run --release -- …`, including repeats.
 Running the binary directly on NixOS bypasses the wrapper's x264 library path.
 
-Align each action with its WAV and caption. Extend the result hold or shorten and remeasure the line if speech runs past the shot.
+Align each action with its WAV. Extend the result hold or shorten and remeasure the line if speech runs past the shot.
 
-Inspect the MP4 with `ffprobe` for video and audio streams, duration and file size. Play it back at review size. Check speech and caption sync,
+Inspect the MP4 with `ffprobe` for video and audio streams, duration and file size. Play it back at review size. Check narration against the visible actions,
 readable evidence, unobstructed controls and privacy across cuts, including URLs, terminal paths and notifications. Fix and recheck any failures.
 Return the local path, head SHA, duration and size.
 
