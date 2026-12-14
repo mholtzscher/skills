@@ -119,6 +119,7 @@ Report the old and new heads, base revision, resolved conflicts, and verificatio
 Tidy needs Worktrunk's `wt` command. Without it, report Tidy unavailable. It removes local worktrees and branches only. Remote branches stay.
 
 1. Fetch with `--prune`. For the whole repository, preview with `wt step prune --dry-run --format json`, keeping its default minimum age so newly created work is not mistaken for merged work. For named branches, such as a just-merged PR, read their `default_branch.integration` in `wt list --branches --format json`.
-2. Offer only integrated candidates, each with its reason, as a multiple-choice `question`. The current session's worktree is never a candidate. Report unmerged, dirty, or too-recent branches as kept without offering them.
-3. Remove each selection with `wt remove <branch> --foreground --format json`. Worktrunk's integration check governs branch deletion: run it without `-D`, `--force`, or `--yes`, and report hooks that need approval instead of approving them.
-4. Report each `branch_outcome`, plus everything retained and why.
+2. For each integrated candidate with a worktree, find processes whose working directory is inside the worktree's path. On Linux, read the `/proc/<pid>/cwd` links. On macOS, use `lsof -d cwd`. Keep a worktree that has running processes and report each process's PID and command. Do not stop them: Tidy cannot tell who started a process.
+3. Offer only integrated candidates, each with its reason, as a multiple-choice `question`. The current session's worktree is never a candidate. Report unmerged, dirty, too-recent, or in-use branches as kept without offering them.
+4. Remove each selection with `wt remove <branch> --foreground --format json`. Worktrunk's integration check governs branch deletion: run it without `-D`, `--force`, or `--yes`, and report hooks that need approval instead of approving them.
+5. Report each `branch_outcome`, plus everything retained and why.

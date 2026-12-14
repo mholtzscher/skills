@@ -789,11 +789,19 @@ Accepted 2026-12-11. A retro of OpenCode session `ses_d9d1badacffeYXWajN10bF0ESK
 
 Report-only authority, the immutable-snapshot requirement, and [D20](#d20-restore-review-and-blast-radius-evidence)'s evidence-led judgment are unchanged. Approval: after the retro listed these as rows 1, 2, 5, 6, and 9, the user wrote "let's fix the review playbook findings".
 
+### D124: Keep worktrees that have running processes in Tidy
+
+Accepted 2026-12-14. Before offering an integrated candidate, Tidy finds processes whose working directory is inside its worktree, through `/proc/<pid>/cwd` on Linux or `lsof -d cwd` on macOS. A worktree with running processes is kept and reported with each process's PID and command. Tidy does not stop them: it usually runs in a later session than the work, with no record of who started a process, so a match could be the user's editor or shell. This refines [D94](#d94-tidy-merged-branches-and-worktrees-through-worktrunk). Its local-only scope, Worktrunk integration check, and user selection are unchanged.
+
+Approval: the user asked that cleanup after a merge also cover long-running processes started during the work. Of the proposed changes, they chose "just do three and four": the Tidy check and this record. Recording process identities during verification and stopping them in Finish delivery were not adopted.
+
 ## Upstream differences that are not new commitments
 
 The original adaptation condensed the upstream principle set and omitted full Orchestrate and Autopilot protocols and a simulator-cleanup workflow. D91 through D94 add worktree workflows independently. Those are observed coverage differences, not prohibitions or promises to port them later. Review upstream additions against the decisions above instead of treating parity as the acceptance criterion. Arena is explicitly deferred.
 
 ## Validation and cutover snapshot
+
+2026-12-14, D124 against `8d0c5b9`: the bundle validator found one skill and 100 Markdown files. Formatting and `git diff --check` passed. A `sleep` started inside a scratch directory under `/tmp/opencode/` was the only process the `/proc/<pid>/cwd` scan matched, and the probe stopped it afterward. The macOS `lsof` path and the skill-creator behavioral evaluation were not run.
 
 2026-12-11, D123 against `6cccc6f`: the bundle validator found one skill and 100 Markdown files. Formatting and `git diff --check` passed. The skill-creator behavioral evaluation was not run.
 
