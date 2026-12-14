@@ -1,24 +1,34 @@
 ---
-name: pr-walkthrough
-description: Create a narrated video for a branch or pull request. Use when asked to record a PR walkthrough or show a feature working on video.
+name: video-walkthrough
+description: Create narrated video walkthroughs of apps, workflows, terminal commands, or code changes. Use for screen demos, tutorials, PR videos, or adding narration to existing footage.
 ---
 
-# PR walkthrough
+# Video walkthrough
 
-Deliver a local MP4 with narration. Leave captions off unless explicitly requested. Aim for 60–90 seconds; finish sooner when one action proves the change.
+Deliver a local MP4 with narration. Leave captions off unless explicitly requested. Aim for 60–90 seconds for a feature demo.
+For tutorials, give each step enough time to follow. Finish once the viewer can see the result.
 
 ## Ground the story
 
-Confirm the repository and target. Pin `base` and `head` to commit SHAs before inspecting the change:
+Identify what the viewer should be able to do or understand by the end. Start with the source the user provided:
+
+- **App or workflow:** Find the starting screen, command or document and the observable result. A repository or diff is not required.
+- **Existing footage:** Inspect the recording first. Note timestamps for actions and results, then fit narration to those moments.
+  Skip rehearsal and capture unless a necessary step is missing. Ask before substituting a different source.
+- **Branch or PR comparison:** Use the revision checks below only when the walkthrough depends on a specific change.
+
+Keep media and the render project in a private scratch directory outside any checkout. For live demonstrations, use trusted code,
+an isolated session and sample data. Keep credentials, private information and production changes out of the demonstration.
+
+### Only for revision comparisons
+
+Confirm the repository and pin `base` and `head` to commit SHAs:
 
 - **PR:** Run `gh pr view "$pr" --json url,baseRefOid,headRefOid` in the repository. Save the returned URL as `pr_url` and the two OIDs as `base` and `head`.
 - **Branch:** Resolve the intended base and feature refs with `git rev-parse --verify "$ref^{commit}"` for each.
 
 Fetch missing refs or history from the confirmed remote as needed. Verify both commits and their merge base are available locally with `git merge-base "$base" "$head"`.
 Inspect `git diff "$base...$head"` for either target. Use a clean demo checkout at the pinned `head`.
-
-Run only trusted code in an isolated demo with fake data, a fresh profile and no production access. Keep media and the render project in a private
-scratch directory outside the checkout.
 
 ## Check the host
 
@@ -29,7 +39,7 @@ Use mise's pinned fframes version. Skip upstream installation and upgrade steps,
 
 ## Time the narration first
 
-Pick one outcome from the diff. Write a short line per shot: name the **problem**, show the **action**, then point to visible **proof**.
+Write a short line per shot. Introduce the goal, explain the actions in order, then point to the result.
 For a saved filter, reload the page and show that the same rows remain.
 
 Choose one random British male Kokoro voice per video. Run the first line before the others so mise saves the choice in the video's scratch directory.
@@ -41,7 +51,7 @@ mise run video:narrate -- --voice-file voice.txt "Reload the page. The filter is
 ffprobe -v error -show_entries format=duration -of csv=p=0 proof.wav
 ```
 
-## Rehearse, reset, record
+## When capturing new footage
 
 Run the whole sequence once without recording. Verify the result, correct any unsupported narration and regenerate changed lines.
 Reset the fixtures and starting view. Record the full app, including its navigation and header. Match the viewport to the output aspect ratio
@@ -61,7 +71,7 @@ when practical. Leave a short hold on each result.
   ```
 
 - **CLI or TUI:** Record a clean `termctrl` session showing the command and its actual output.
-- **Internal change:** Show a legible excerpt from the head alongside the relevant diff or real test output. Distinguish code inspection from observed behavior.
+- **Code:** Show a legible excerpt alongside relevant output or a diff. Distinguish code inspection from observed behavior.
 
 ## Render and verify
 
@@ -81,22 +91,23 @@ Running the binary directly on NixOS bypasses the wrapper's x264 library path.
 
 Align each action with its WAV. Extend the result hold or shorten and remeasure the line if speech runs past the shot.
 
-Start and finish with the full app in view. Keep that framing by default, fitting the recording without cropping or stretching it.
+Start and finish with the full app or source in view. Keep that framing by default, fitting the recording without cropping or stretching it.
 When a key control or change is hard to see, ease in briefly as the narration points it out. Keep enough context to locate it,
 then ease back out to show the result. Skip the zoom if the action is already clear at review size.
 
 Inspect the MP4 with `ffprobe` for video and audio streams, duration and file size. Play it back at review size. Check narration against the visible actions,
 readable evidence, unobstructed controls and privacy across cuts, including URLs, terminal paths and notifications. Fix and recheck any failures.
-Return the local path, head SHA, duration and size.
+Return the local path, duration and size. For a revision comparison, include the recorded head SHA. Stop here unless the user requested publication.
 
-## Publish only on explicit request
+## Attach to a GitHub PR only on explicit request
 
-Use the confirmed full PR URL (`pr_url`) from the scratch directory. Check the attachment size limit and existing comments. If a matching upload exists, return its link.
-Immediately before uploading, run `gh pr view "$pr_url" --json headRefOid --jq .headRefOid`. If it fails or differs from the recorded `head`, stop without uploading.
-Report the recorded and current SHAs on mismatch.
+Confirm the full PR URL (`pr_url`), attachment size limit and existing comments. If a matching upload exists, return its link.
+Immediately before uploading, run `gh pr view "$pr_url" --json headRefOid --jq .headRefOid`. Stop if the lookup fails.
+For a revision comparison, stop and report both SHAs if the PR head differs from the recorded `head`.
+Set `description` to a short summary of the walkthrough. Only claim a specific revision when verified.
 
 Check that `gh pr comment --help` lists `--attach`. If not, keep the MP4 local and ask the user to update GitHub CLI through mise
-or attach the file manually. Otherwise, post with `gh pr comment "$pr_url" --body "Walkthrough for $head" --attach "$mp4"`.
+or attach the file manually. Otherwise, post with `gh pr comment "$pr_url" --body "$description" --attach "$mp4"`.
 Edit only when requested: use `--edit-last` only if the authenticated user's last comment is the intended one, preserving unrelated text.
 After posting or an uncertain response, reread the PR and verify the attachment on the intended comment before reporting its URL or considering a retry.
 
