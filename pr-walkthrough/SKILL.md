@@ -32,10 +32,12 @@ Use mise's pinned fframes version. Skip upstream installation and upgrade steps,
 Pick one outcome from the diff. Write a short line per shot: name the **problem**, show the **action**, then point to visible **proof**.
 For a saved filter, reload the page and show that the same rows remain.
 
-Generate one Kokoro WAV per line. Measure each file in seconds to time the corresponding shot.
+Choose one random British male Kokoro voice per video. Run the first line before the others so mise saves the choice in the video's scratch directory.
+Reuse that same voice file for every line and re-render. If the user names a voice, add `--voice <id>` on the first line instead.
+Generate one WAV per line and measure its duration to time the shot.
 
 ```sh
-mise run video:narrate -- "Reload the page. The filter is still active." proof.wav
+mise run video:narrate -- --voice-file voice.txt "Reload the page. The filter is still active." proof.wav
 ffprobe -v error -show_entries format=duration -of csv=p=0 proof.wav
 ```
 
@@ -93,7 +95,8 @@ Use the confirmed full PR URL (`pr_url`) from the scratch directory. Check the a
 Immediately before uploading, run `gh pr view "$pr_url" --json headRefOid --jq .headRefOid`. If it fails or differs from the recorded `head`, stop without uploading.
 Report the recorded and current SHAs on mismatch.
 
-For a new comment, use `gh pr comment "$pr_url" --body "Walkthrough for $head" --attach "$mp4"`.
+Check that `gh pr comment --help` lists `--attach`. If not, keep the MP4 local and ask the user to update GitHub CLI through mise
+or attach the file manually. Otherwise, post with `gh pr comment "$pr_url" --body "Walkthrough for $head" --attach "$mp4"`.
 Edit only when requested: use `--edit-last` only if the authenticated user's last comment is the intended one, preserving unrelated text.
 After posting or an uncertain response, reread the PR and verify the attachment on the intended comment before reporting its URL or considering a retry.
 
