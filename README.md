@@ -13,6 +13,7 @@ Skills live in their own directories with a `SKILL.md` entry point and supportin
 | `classify-code-review`       | Route code reviews with the OpenCode SDLC classifiers, then verify findings against source.                            |
 | `conventional-commits`       | Conventional commit guidance for commit messages.                                                                      |
 | `go-test-effectiveness`      | Design and review Go tests for meaningful fault detection.                                                             |
+| `pr-walkthrough`             | Record a narrated, captioned feature walkthrough for a branch or pull request.                                         |
 | `service-design`             | Blueprint for designing and refactoring modular Go services.                                                           |
 | `show-complexity`            | Visualize essential and accidental complexity and evaluate worthwhile simplifications.                                 |
 | `spec-planner`               | Turn vague feature ideas into implementation-ready specs.                                                              |
