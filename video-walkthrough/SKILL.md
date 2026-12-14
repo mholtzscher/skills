@@ -5,7 +5,7 @@ description: Create narrated video walkthroughs of apps, workflows, terminal com
 
 # Video walkthrough
 
-Deliver a local MP4 with narration. Leave captions off unless explicitly requested. Aim for 60–90 seconds for a feature demo.
+Deliver a narrated MP4 and a matching PNG thumbnail. Leave captions off unless explicitly requested. Aim for 60–90 seconds for a feature demo.
 For tutorials, give each step enough time to follow. Finish once the viewer can see the result.
 
 ## Ground the story
@@ -89,15 +89,30 @@ call `process_media_source()` and pass the result to `RenderOptions.media`. Poin
 Run every inspection and render from the project directory with `mise run video:cargo -- run --release -- …`, including repeats.
 Running the binary directly on NixOS bypasses the wrapper's x264 library path.
 
+### Opening title and thumbnail
+
+Make frame zero a finished title card, not a fade-in. Darken a representative frame of the actual app or source.
+Place the project or subject at top left and the PR number at top right when relevant. Below, set a short, specific title in large,
+high-contrast type on one or two lines. Use the project's accent color sparingly. Prefer “Adding Automation Triggers” to “Feature Demo”.
+
+Hold the card for two seconds, then fade the title and dimming away together to reveal the full view.
+Shift footage, narration and zooms together so the intro covers none of the first action. Keep the title off the rest of the video.
+
+Export frame zero at full resolution with `mise run video:cargo -- run --release -- frame 0`. Save the PNG beside the MP4 with the same stem.
+Inspect it at 320 pixels wide: the topic should be clear without the filename. Check both the PNG and the encoded opening for private details.
+Some players choose a later frame automatically; use the PNG wherever a custom thumbnail is supported.
+
+### Walkthrough and delivery
+
 Align each action with its WAV. Extend the result hold or shorten and remeasure the line if speech runs past the shot.
 
-Start and finish with the full app or source in view. Keep that framing by default, fitting the recording without cropping or stretching it.
+After the title, start and finish with the full app or source in view. Keep that framing by default, fitting the recording without cropping or stretching it.
 When a key control or change is hard to see, ease in briefly as the narration points it out. Keep enough context to locate it,
 then ease back out to show the result. Skip the zoom if the action is already clear at review size.
 
 Inspect the MP4 with `ffprobe` for video and audio streams, duration and file size. Play it back at review size. Check narration against the visible actions,
 readable evidence, unobstructed controls and privacy across cuts, including URLs, terminal paths and notifications. Fix and recheck any failures.
-Return the local path, duration and size. For a revision comparison, include the recorded head SHA. Stop here unless the user requested publication.
+Return both local paths and the video's duration and size. For a revision comparison, include the recorded head SHA. Stop here unless the user requested publication.
 
 ## Attach to a GitHub PR only on explicit request
 
