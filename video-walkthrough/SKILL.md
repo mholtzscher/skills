@@ -37,18 +37,38 @@ Run `mise run --skip-tools video:check` in the scratch directory to avoid instal
 For missing dependencies, get permission before running `mise install` followed by `mise run bootstrap:video`, then repeat the check.
 Use mise's pinned fframes version. Skip upstream installation and upgrade steps, Homebrew and automatic global changes.
 
-## Time the narration first
+## Write the walkthrough
 
-Write a short line per shot. Introduce the goal, explain the actions in order, then point to the result.
-For a saved filter, reload the page and show that the same rows remain.
+Write as a knowledgeable colleague sharing something over a screen share. Assume the viewer is capable but new to this particular task.
+Keep the tone relaxed and quietly enthusiastic. Use contractions, varied sentence lengths and natural pauses. Let humour arise from the situation.
+Cut sales pitches, forced excitement and artificial familiarity.
+
+Build the story around one idea. A real situation, someone's motivation, a point of friction, a discovery or a payoff can each give the viewer
+a reason to care. Choose only what fits, in whatever order serves this subject. Ground claims in what the source actually shows.
+
+Choose a perspective and stay with it. Explain intentions, decisions and consequences. Let the viewer see obvious clicks and give important
+moments room to breathe. A thought can span several shots, and a result can land in silence.
+
+### Editorial review before recording
+
+Before generating audio, read the whole script as one conversation alongside the planned footage. Rewrite anything that sounds like documentation read aloud.
+
+- Does the opening give this viewer a reason to care?
+- Would a colleague actually say this? Does it add something the picture alone can't convey?
+- Does each moment advance the story? Could the final image replace the closing line?
+- Could the same script fit an unrelated feature? Replace generic passages with details specific to this situation.
+
+Revise the opening, rhythm and ending for this walkthrough. Avoid stock introductions, recurring transitions and signature sign-offs.
+
+### Time the narration
 
 Choose one random British male Kokoro voice per video. Run the first line before the others so mise saves the choice in the video's scratch directory.
 Reuse that same voice file for every line and re-render. If the user names a voice, add `--voice <id>` on the first line instead.
-Generate one WAV per line and measure its duration to time the shot.
+Split the script at natural pauses. For each spoken passage, set `text` to its words and `wav` to a unique output path.
 
 ```sh
-mise run video:narrate -- --voice-file voice.txt "Reload the page. The filter is still active." proof.wav
-ffprobe -v error -show_entries format=duration -of csv=p=0 proof.wav
+mise run video:narrate -- --voice-file voice.txt "$text" "$wav"
+ffprobe -v error -show_entries format=duration -of csv=p=0 "$wav"
 ```
 
 ## When capturing new footage
@@ -104,7 +124,8 @@ Some players choose a later frame automatically; use the PNG wherever a custom t
 
 ### Walkthrough and delivery
 
-Align each action with its WAV. Extend the result hold or shorten and remeasure the line if speech runs past the shot.
+Time visual changes to the meaning of the narration, preserving deliberate pauses. If speech runs past the relevant footage,
+hold the result longer or shorten and remeasure the passage.
 
 After the title, start and finish with the full app or source in view. Keep that framing by default, fitting the recording without cropping or stretching it.
 When a key control or change is hard to see, ease in briefly as the narration points it out. Keep enough context to locate it,
