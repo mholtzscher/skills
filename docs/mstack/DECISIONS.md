@@ -789,11 +789,21 @@ Accepted 2026-12-11. A retro of OpenCode session `ses_d9d1badacffeYXWajN10bF0ESK
 
 Report-only authority, the immutable-snapshot requirement, and [D20](#d20-restore-review-and-blast-radius-evidence)'s evidence-led judgment are unchanged. Approval: after the retro listed these as rows 1, 2, 5, 6, and 9, the user wrote "let's fix the review playbook findings".
 
+### D124: Attach approved sketches and specs as GitHub PR artifacts
+
+Accepted 2026-12-20. [Publish](../../mstack/playbooks/pull-requests/PLAYBOOK.md#publish) attaches any approved sketch or spec for the task as a Markdown PR artifact through the `gh-pr-artifact` skill, under a stable name (`sketch` or the spec's name) with `--commit ''` so it stays visible across later commits. Step 6 verifies the written artifact, and the Publish report includes its URL or any gap. If `gh pr-artifact` is unavailable or fails, Publish reports the gap without blocking PR delivery.
+
+Placing the rule in Publish covers every coding playbook and direct PR publication in one edit without changing `SKILL.md` or individual playbooks. Spec deletion in [Spec implementation](../../mstack/playbooks/spec-implement/PLAYBOOK.md) stays unchanged; Publish reads a deleted spec from conversation context or git history.
+
+Approval: the user asked for the smallest possible change to attach sketches or specs to PRs as GitHub artifacts, confirmed no extra edits were needed for the tradeoffs, and approved the sketch with "Approved".
+
 ## Upstream differences that are not new commitments
 
 The original adaptation condensed the upstream principle set and omitted full Orchestrate and Autopilot protocols and a simulator-cleanup workflow. D91 through D94 add worktree workflows independently. Those are observed coverage differences, not prohibitions or promises to port them later. Review upstream additions against the decisions above instead of treating parity as the acceptance criterion. Arena is explicitly deferred.
 
 ## Validation and cutover snapshot
+
+2026-12-20, D124 against `b97d5a9`: the bundle validator found one skill and 100 Markdown files. Formatting and `git diff --check` passed. Two fresh `general` subagents dry-ran `## Publish` on the updated playbook without making edits or remote writes: `ses_d69d47e98ffe4Dn4jD9SXCHD0f` published an in-conversation sketch under `--name sketch --commit ''`, verified the artifact in step 6, and reported its URL; `ses_d69d47e68ffewYC6xLeBT1tPDN` recovered a deleted `specs/rate-limiter.md` via `git show`, published it under `--name rate-limiter --commit ''`, and treated a missing or failing `gh pr-artifact` as a non-blocking reported gap. Not exercised in the dry runs: live upload of a deleted spec and a live unavailable-extension failure.
 
 2026-12-11, D123 against `6cccc6f`: the bundle validator found one skill and 100 Markdown files. Formatting and `git diff --check` passed. The skill-creator behavioral evaluation was not run.
 
