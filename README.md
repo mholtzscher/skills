@@ -10,6 +10,7 @@ Skills live in their own directories with a `SKILL.md` entry point and supportin
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | [`mstack`](mstack/README.md) | Personal engineering workflow bundle: approved sketches/specs, implementation, investigation, review, and PR delivery. |
 | `agent-orchestrator`         | Coordinate bounded agent work, delegation, verification, and review.                                                   |
+| `blood-idioms`               | Apply Blood idioms for types, ownership, effects, and tests.                                                           |
 | `classify-code-review`       | Route code reviews with the OpenCode SDLC classifiers, then verify findings against source.                            |
 | `conventional-commits`       | Conventional commit guidance for commit messages.                                                                      |
 | `go-test-effectiveness`      | Design and review Go tests for meaningful fault detection.                                                             |
