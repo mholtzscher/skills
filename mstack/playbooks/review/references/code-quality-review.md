@@ -4,6 +4,8 @@ Each reviewer applies this code-quality lens in addition to the rubric. It is a 
 
 Be ambitious about code structure. Do not merely identify local cleanup. Actively search for "code judo" moves, restructurings that preserve behavior while making the implementation dramatically simpler, smaller, more direct, and more elegant. Explain the concrete benefit and tradeoff; recommendations do not authorize implementation.
 
+Check whether new types, layers, abstractions, or test helpers are justified at all. When deletion or inlining resolves the problem, prefer it to a larger restructure.
+
 Do not propose removing legitimate boundary validation or error handling just because it looks defensive.
 
 ## Core Prompt

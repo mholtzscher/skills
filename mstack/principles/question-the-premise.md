@@ -2,9 +2,9 @@
 
 ## Integrate a requirement into the whole design
 
-When integrating a new requirement, read all affected files and understand the current design. Ask, "if we were writing this from scratch with this new requirement, what would we build?" Treat the requirement as a foundational assumption rather than adding another special case to the existing design.
+When integrating a new requirement, read all affected files and understand the current design. For an ordinary local addition, follow the existing design. When the existing design resists or complicates the requirement, ask, "if we were writing this from scratch with this new requirement, what would we build?" Treat the requirement as a foundational assumption rather than adding another special case to the existing design.
 
-Think through the whole coherent design, then deliver it incrementally. Propagate the change through every affected reference, including types, docs, examples, and rationale sections. Compare that shape with a local patch, accounting for agreed scope and migration cost.
+When that question points to a different design, think through the whole coherent design, then deliver it incrementally. Propagate the change through every affected reference, including types, docs, examples, and rationale sections. Compare that shape with a local patch, accounting for agreed scope and migration cost.
 
 ## Test the shared premise before another fix
 

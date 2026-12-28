@@ -24,6 +24,8 @@ The shared-rule organization is superseded by [D47](#d47-keep-the-entry-contract
 
 The agent chooses a sketch or full spec based on uncertainty, impact, and scope, and the user can override that choice. Both require approval before implementation. Reuse already-given approval and reopen it when material new evidence changes the outcome.
 
+Amended 2026-12-28 by [D125](#d125-apply-simplicity-first-guardrails): sketch is the default, and spec is chosen only when a spec trigger clearly applies. Both paths still require approval.
+
 ### D05: Approved ordinary coding includes delivery
 
 Approved feature, bug-fix, refactoring, and spec-implementation work continues through verification, cleanup, one PR, and repair of required CI within scope. Ordinary delivery stops before merging. Stacks and merging require explicit requests.
@@ -43,6 +45,8 @@ Selective delegation for writing and for review of a change that writers made, t
 ### D08: Retain material principle citations
 
 Read relevant principle leaves before applying them and cite a principle when it materially changes a decision. Relevance determines use. Presence of a principle does not trigger heavyweight design or delegation by itself.
+
+Amended 2026-12-28 by [D125](#d125-apply-simplicity-first-guardrails): the entry states this guard directly.
 
 ### D09: Keep all three cleanup passes and useful rationale
 
@@ -657,6 +661,8 @@ Rejected alternatives: one writer per change, parallel writers each in a separat
 
 Approval: the user wrote "I really just want to use sub-agents to do work because I have my default general agents in Open Code to be very cheap models that we can run massively parallel. So if we need to make changes in a turn to more than two files, we should probably have a sub-agent do it." Through `question` the user chose "Split in one worktree", "Strict (Recommended)", "Cheap panel plus strong", "Every writer change (Recommended)", "Inspect, then decide (Recommended)", "Pass model parameter", and "Root judges", then wrote "I want to make sure we're doing guardrails, not a super strict workflow". The user's Plannotator comment "I'm worried this will bloat the context of the root" changed "Read the diff" to "Check the result", and the user approved that draft (`pn-2adbac`). After the first review the user approved eight additions (`pn-194669`) with the note "I want to add a cheap reviewer that also looks at the code from the perspective of is this the simplest way to solve this problem? Is it the least amount of code needed to solve the problem?" After the recheck the user approved three further edits through `question`: "Drop repeated sentence", "Fix the done-check", and "Writer keeps going". The user chose "Stack on #30" for delivery.
 
+Amended 2026-12-28 by [D125](#d125-apply-simplicity-first-guardrails): the two-file root edit cap is retained. The result check adds a size check before review using `git diff --stat <base>` and untracked files from `git status --porcelain -uall`, and the simplest-solution review scope challenges unnecessary abstractions, duplicated infrastructure, and bloated tests even when an approved spec introduced them.
+
 ### D119: Keep only prose cleanup in the cleanup playbook
 
 Accepted 2026-12-10. The cleanup playbook keeps its Prose cleanup section, which eight callers use, and loses Before publication, Code cleanup, and Comment review. Two explorers compared each sentence with the rest of the bundle. About half of the Code cleanup and Comment review sentences were already stated elsewhere, mostly in the Review playbook, and the code-quality lens already asks for structural simplification.
@@ -797,11 +803,30 @@ Placing the rule in Publish covers every coding playbook and direct PR publicati
 
 Approval: the user asked for the smallest possible change to attach sketches or specs to PRs as GitHub artifacts, confirmed no extra edits were needed for the tradeoffs, and approved the sketch with "Approved".
 
+### D125: Apply simplicity-first guardrails
+
+Accepted 2026-12-28. Add simplicity-first guardrails to planning, orchestration, review, and two principles.
+
+The change responds to planning that defaulted to heavyweight specs and premature abstractions, writers producing sprawling diffs and oversized tests while the root skipped total size checks, and pre-publication simplicity review treating spec-introduced abstractions as fixed. [D118](#d118-replace-selective-delegation-with-guardrails-for-cheap-workers)'s two-file root edit cap was retained instead of raised because splitting a larger change across writers already handles its authoring burden without loosening the root's limited role.
+
+- **Entry and principles.** `mstack/SKILL.md` states that presence of a principle does not trigger heavyweight design or delegation by itself. `mstack/principles/verifiable-units.md` keeps ordinary increments in clear local code and allows an abstraction only when it removes real duplication, ambiguity, or repeated coordination across callers. `mstack/principles/question-the-premise.md` applies the from-scratch question when the existing design resists or complicates the requirement, not to ordinary local additions.
+- **Planning.** `mstack/playbooks/planning/PLAYBOOK.md` makes sketch the default unless a spec trigger clearly applies: consequential uncertainty, cross-boundary contracts, migration, or substantial scope. Before drafting a sketch or spec, the root reads Minimize reader load, then checks what existing code can be reused and what dead code within scope can be deleted before proposing new types, modules, or layers. Both approval paths, the technical-writing standard, and planning round behavior are unchanged. `mstack/playbooks/feature/PLAYBOOK.md` also reads Minimize reader load and checks what existing code can be reused and what dead code within scope can be deleted before adding new types, modules, or layers.
+- **Orchestration.** `mstack/references/orchestration.md` keeps the two-file root edit cap from [D118](#d118-replace-selective-delegation-with-guardrails-for-cheap-workers). Before launching reviewers, the root inspects `git diff --stat <base>` together with untracked files from `git status --porcelain -uall`, including their line counts, for the file count, total additions and deletions, and the test-to-production ratio. Disproportionate sprawl or bloated tests trigger inspection of the flagged files to decide whether to send concrete cuts to the writers or surface the sprawl to the user before review. The reviewer for the simplest solution challenges unnecessary abstractions, duplicated infrastructure, and bloated tests, even when an approved spec introduced them, not only small cleanups in the implementation.
+- **Review.** `mstack/playbooks/review/references/code-quality-review.md` checks whether new types, layers, abstractions, or test helpers are justified at all, and prefers deletion or inlining to a larger restructure when either resolves the problem. A blocking finding still requires a concrete maintainability problem, and legitimate boundary validation stays protected.
+
+The companion `blood-idioms` proportionality guard shipped in the same PR.
+
+This amends [D04](#d04-approve-both-planning-paths) by making sketch the default while keeping approval on both paths, [D08](#d08-retain-material-principle-citations) by placing its guard in the entry, and [D118](#d118-replace-selective-delegation-with-guardrails-for-cheap-workers) by preserving the two-file cap and extending the result check and simplest-solution review scope. [D20](#d20-restore-review-and-blast-radius-evidence), [D96](#d96-apply-technical-writing-before-proposal-and-pr-drafting), [D104](#d104-decide-doc-changes-at-implementation-not-in-planning), [D119](#d119-keep-only-prose-cleanup-in-the-cleanup-playbook), [D120](#d120-read-orchestration-before-every-task), and [D122](#d122-settle-planning-decisions-in-rounds-on-a-page) remain unchanged.
+
+Approval: the user accepted both decisions in round 1 on Plannotator page pn-83d4c1, approving the sketch.
+
 ## Upstream differences that are not new commitments
 
 The original adaptation condensed the upstream principle set and omitted full Orchestrate and Autopilot protocols and a simulator-cleanup workflow. D91 through D94 add worktree workflows independently. Those are observed coverage differences, not prohibitions or promises to port them later. Review upstream additions against the decisions above instead of treating parity as the acceptance criterion. Arena is explicitly deferred.
 
 ## Validation and cutover snapshot
+
+2026-12-28, D125 against `6c50c2b`: `bun tooling/mstack/validate.ts` found one skill and 100 Markdown files with no errors. Prettier check on the changed files, `git diff --check`, and manual anchor and link checks passed. Four pre-publication reviews completed, and confirmed findings were fixed. Host-level behavioral evaluation under the `skill-creator` guidance has not been run yet.
 
 2026-12-20, D124 against `b97d5a9`: the bundle validator found one skill and 100 Markdown files. Formatting and `git diff --check` passed. Two fresh `general` subagents dry-ran `## Publish` on the updated playbook without making edits or remote writes: `ses_d69d47e98ffe4Dn4jD9SXCHD0f` published an in-conversation sketch under `--name sketch --commit ''`, verified the artifact in step 6, and reported its URL; `ses_d69d47e68ffewYC6xLeBT1tPDN` recovered a deleted `specs/rate-limiter.md` via `git show`, published it under `--name rate-limiter --commit ''`, and treated a missing or failing `gh pr-artifact` as a non-blocking reported gap. Not exercised in the dry runs: live upload of a deleted spec and a live unavailable-extension failure.
 

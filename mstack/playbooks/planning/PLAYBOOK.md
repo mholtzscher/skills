@@ -13,7 +13,9 @@ For a new proposal, choose its depth, follow the sketch or spec section, then se
 ## Choose depth
 
 1. Read the request, existing decisions, and relevant source. Explain the current behavior and ownership briefly.
-2. Choose **sketch** for a bounded, understood change with a clear validation path. Choose **spec** for consequential uncertainty, cross-boundary contracts, migration, or substantial scope. A one-line security change can still need a spec. Explain the choice and honor an explicit user selection.
+2. Choose **sketch** by default. Choose **spec** only when a spec trigger clearly applies: consequential uncertainty, cross-boundary contracts, migration, or substantial scope. A one-line security change can still need a spec. Explain the choice and honor an explicit user selection.
+
+Before drafting a sketch or spec, read [Minimize reader load](../../principles/minimize-reader-load.md). Check what existing code can be reused and what dead code within scope can be deleted before proposing new types, modules, or layers.
 
 ## Sketch
 
