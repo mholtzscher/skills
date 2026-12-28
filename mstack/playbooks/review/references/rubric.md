@@ -47,6 +47,7 @@ Don't penalize simple code for lacking abstraction. Premature abstraction is wor
 Can you tell that this code works from reading it?
 
 - Are there tests? Do they test behavior or implementation details?
+- Are the tests proportional to the behavioral risk? Flag bloated or redundant test cases and duplicated test setup rather than rewarding high test line counts.
 - Are there assertions/invariants that would catch regressions?
 - If this is a bug fix: is there a test for the bug?
 - If this touches an integration boundary: is the full path tested?

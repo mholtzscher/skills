@@ -34,7 +34,7 @@ A worker starts without the conversation. Give it:
 
 - **Goal:** one outcome.
 - **Where:** the worktree's absolute path, the base revision, and its file list or "read-only".
-- **Context:** the decisions already made, what must not change, source pointers, and the paths of the project standards that cover its files.
+- **Context:** the decisions already made, what must not change, existing helpers or test fixtures to reuse, non-goals or accepted tradeoffs that bound the work, source pointers, and the paths of the project standards that cover its files.
 - **Done when:** the checks to run and what to report back.
 
 Ask for a short report: the changed paths, the checks run with their results, and anything left undone. File contents and logs stay with the worker.
@@ -42,8 +42,8 @@ Ask for a short report: the changed paths, the checks run with their results, an
 Every brief also carries the limits for its kind of work:
 
 - **Explorer:** read-only. Cite `file:line` for each claim.
-- **Writer:** edit only the listed files, and run only the checks for them. Git state, repo-wide formatting, generation, and installs belong to the root. Report back and stop when the work needs a file outside the list, a new dependency, or a change to an interface the brief did not name. When a check fails because of a file outside the list, finish the listed files and report the failure.
-- **Reviewer:** report only. Its brief lists the changed paths, new files included, because `git diff` leaves out files that Git does not track yet. Give each finding a location, the condition that triggers it, its consequence, and a fix.
+- **Writer:** edit only the listed files, and run only the checks for them. Git state, repo-wide formatting, generation, and installs belong to the root. Reuse existing helpers and fixtures rather than writing parallel ones. Add only the types, layers, and behavioral tests the brief or applicable standards require, with no speculative edge-case branches or implementation-mirroring tests. Report back and stop when the work needs a file outside the list, a new dependency, or a change to an interface the brief did not name. When a check fails because of a file outside the list, finish the listed files and report the failure.
+- **Reviewer:** report only. Its brief lists the changed paths, new files included, because `git diff` leaves out files that Git does not track yet. Include the approved brief, or non-goals when no brief exists, and the pre-review `git diff --stat` and untracked-file line counts from Check the result. A brief for the simplest-solution reviewer must not restrict that review to local cleanups or forbid challenging spec-introduced abstractions. Give each finding a location, the condition that triggers it, its consequence, and a fix.
 
 ## Before reporting done
 
