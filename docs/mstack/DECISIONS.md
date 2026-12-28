@@ -663,6 +663,8 @@ Approval: the user wrote "I really just want to use sub-agents to do work becaus
 
 Amended 2026-12-28 by [D125](#d125-apply-simplicity-first-guardrails): the two-file root edit cap is retained. The result check adds a size check before review using `git diff --stat <base>` and untracked files from `git status --porcelain -uall`, and the simplest-solution review scope challenges unnecessary abstractions, duplicated infrastructure, and bloated tests even when an approved spec introduced them.
 
+Amended 2026-12-28 by [D126](#d126-carry-simplicity-guardrails-into-worker-briefs-and-prompts): worker briefs carry reuse, test-proportionality, and non-goal limits, the reviewer brief includes the approved brief, or non-goals when no brief exists, and the pre-review size counts, and the simplest-solution reviewer brief cannot restrict that review to local cleanups or forbid challenging spec-introduced abstractions.
+
 ### D119: Keep only prose cleanup in the cleanup playbook
 
 Accepted 2026-12-10. The cleanup playbook keeps its Prose cleanup section, which eight callers use, and loses Before publication, Code cleanup, and Comment review. Two explorers compared each sentence with the rest of the bundle. About half of the Code cleanup and Comment review sentences were already stated elsewhere, mostly in the Review playbook, and the code-quality lens already asks for structural simplification.
@@ -820,11 +822,29 @@ This amends [D04](#d04-approve-both-planning-paths) by making sketch the default
 
 Approval: the user accepted both decisions in round 1 on Plannotator page pn-83d4c1, approving the sketch.
 
+Amended 2026-12-28 by [D126](#d126-carry-simplicity-guardrails-into-worker-briefs-and-prompts): worker briefs and the reviewer and architecture-runner prompts now carry the simplicity, reuse, test-proportionality, and task-scaling rules, and the reviewer prompt no longer forbids challenging unnecessary abstractions or bloated tests introduced by an approved spec or brief.
+
+### D126: Carry simplicity guardrails into worker briefs and prompts
+
+Accepted 2026-12-28. Observed worker briefs from a real task had no simplicity, reuse, or test constraints and locked the simplest-solution reviewer to local safe deletions, while previously, `mstack/playbooks/review/references/reviewer-prompt.md` forbade questioning intent, undermining [D125](#d125-apply-simplicity-first-guardrails)'s simplicity review.
+
+- **Orchestration.** `mstack/references/orchestration.md` requires worker briefs to include existing helpers or test fixtures to reuse and non-goals or accepted tradeoffs that bound the work. Writer limits require reuse of existing helpers and fixtures rather than parallel copies, only the types, layers, and behavioral tests the brief or applicable standards require, and no speculative edge-case branches or implementation-mirroring tests. Reviewer briefs include the approved brief, or non-goals when no brief exists, and the pre-review `git diff --stat` and untracked-file line counts from Check the result. The simplest-solution reviewer brief must not restrict that review to local cleanups or forbid challenging spec-introduced abstractions.
+- **Reviewer prompt.** `mstack/playbooks/review/references/reviewer-prompt.md` replaces the instruction not to question intent with a review that preserves the user's product direction while allowing challenges to unnecessary abstractions, duplicated helpers, and bloated tests even when an approved spec or brief introduced them. The Bounded Contract adds `{REVIEW_ROLE_AND_FOCUS}` and `{DIFF_STAT_AND_NON_GOALS}` placeholders, with optionality stated for panels without role assignment or briefs. Instructions lead with a supplied role focus and skip unrelated lenses while still reporting concrete correctness or safety defects, and scope the standards and smell checks to the assigned focus. The template header keeps the same intent, snapshot, rubric, and code-quality lens, leaves role focus unset for multi-model panels, and fills it for split-role reviews.
+- **Rubric.** `mstack/playbooks/review/references/rubric.md` adds a Verification bullet that asks whether tests are proportional to behavioral risk and flags bloated or redundant test cases and duplicated test setup rather than rewarding high test line counts.
+- **Runner prompt.** `mstack/playbooks/exploration/references/runner-prompt.md` adds a "Reuse or delete first" discipline, scales usage examples and rationale sections to task size so a bounded change can use one call site and a brief rationale, qualifies interface depth so hidden complexity needs a real requirement rather than speculative cases, and skips concurrency, idempotency, and reconciliation machinery unless the task has concurrent writers, repeated runs, restarts, or partial-failure retries.
+- **Rationale template.** `mstack/playbooks/exploration/references/rationale-template.md` aligns its Usage section with the runner prompt: a new interface uses README or quickstart usage and two or three call sites, while a bounded change uses one realistic call site.
+
+This amends [D118](#d118-replace-selective-delegation-with-guardrails-for-cheap-workers) and [D125](#d125-apply-simplicity-first-guardrails) by carrying the approved simplicity rules into worker briefs and prompt templates. [D20](#d20-restore-review-and-blast-radius-evidence), [D119](#d119-keep-only-prose-cleanup-in-the-cleanup-playbook), [D120](#d120-read-orchestration-before-every-task), and [D122](#d122-settle-planning-decisions-in-rounds-on-a-page) remain unchanged.
+
+Approval: the user replied "approve" to the sketch in the 2026-12-28 session.
+
 ## Upstream differences that are not new commitments
 
 The original adaptation condensed the upstream principle set and omitted full Orchestrate and Autopilot protocols and a simulator-cleanup workflow. D91 through D94 add worktree workflows independently. Those are observed coverage differences, not prohibitions or promises to port them later. Review upstream additions against the decisions above instead of treating parity as the acceptance criterion. Arena is explicitly deferred.
 
 ## Validation and cutover snapshot
+
+2026-12-28, D126 against `8e0738f`: `bun tooling/mstack/validate.ts` found one skill and 100 Markdown files with no errors. Prettier check on the changed files passed, `git diff --check` passed, and manual anchor and link checks passed. Four pre-publication reviews completed, and confirmed findings were fixed. Host-level behavioral evaluation under the `skill-creator` guidance has not been run yet.
 
 2026-12-28, D125 against `6c50c2b`: `bun tooling/mstack/validate.ts` found one skill and 100 Markdown files with no errors. Prettier check on the changed files, `git diff --check`, and manual anchor and link checks passed. Four pre-publication reviews completed, and confirmed findings were fixed. Host-level behavioral evaluation under the `skill-creator` guidance has not been run yet.
 

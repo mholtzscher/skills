@@ -8,7 +8,7 @@ One paragraph. What are we trying to do, and what makes the shape non-obvious in
 
 ## Usage, caller's view
 
-Write this first, before the type sketch. Show the README or quickstart the consumer reads, plus two or three realistic call sites in the consumer's own code. Show imports, calls, and returned values. Label proposed calls as proposed; use source evidence when describing actual callers. Derive the type sketch in [Shape](#shape) from this required usage. When they diverge, reconcile the sketch to the usage and actual contract rather than adding unrequested constraints. The types serve the caller's experience.
+Write this first, before the type sketch. For a new interface, show the README or quickstart the consumer reads, plus two or three realistic call sites in the consumer's own code. For a bounded change, one realistic call site is enough. Show imports, calls, and returned values. Label proposed calls as proposed; use source evidence when describing actual callers. Derive the type sketch in [Shape](#shape) from this required usage. When they diverge, reconcile the sketch to the usage and actual contract rather than adding unrequested constraints. The types serve the caller's experience.
 
 ## Shape
 

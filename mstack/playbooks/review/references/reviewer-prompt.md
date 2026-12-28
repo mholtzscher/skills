@@ -1,6 +1,6 @@
 # Reviewer Prompt Template
 
-Build each reviewer subagent's prompt from this template, filling in the placeholders. Use the same intent, snapshot, rubric, and code-quality lens for every reviewer; include the bounded contract rather than assuming shared conversation context.
+Build each reviewer subagent's prompt from this template, filling in the placeholders. Use the same intent, snapshot, rubric, and code-quality lens for every reviewer. Leave role focus unset in multi-model panels that rely on model diversity rather than assigned roles; fill in any assigned role focus for split-role reviews, and include the bounded contract rather than assuming shared conversation context.
 
 ---
 
@@ -12,7 +12,7 @@ The author's stated intent for this change:
 
 > {INTENT}
 
-Review whether the code achieves this intent well. Do NOT question the intent itself. Assume the goal is correct and challenge the execution.
+Review whether the code achieves this intent without adding unnecessary complexity. Do not replace the user's goal with a different product direction, but do challenge unnecessary abstractions, duplicated helpers, or bloated tests even when an approved spec or brief introduced them.
 
 ## Code Under Review
 
@@ -20,9 +20,13 @@ Review whether the code achieves this intent well. Do NOT question the intent it
 
 ## Bounded Contract
 
+{REVIEW_ROLE_AND_FOCUS, or omit when no role focus is assigned}
+
 {ABSOLUTE_CWD_AND_BASE_TARGET_REVISIONS}
 
 {SCOPED_PATHS_AND_SURROUNDING_CONTEXT}
+
+{DIFF_STAT_AND_NON_GOALS, or diff stat alone when no brief or non-goals exist}
 
 {ABSOLUTE_PATHS_TO_MSTACK_SHARED_RULES_AND_REVIEW_PLAYBOOK}
 
@@ -48,9 +52,9 @@ Report only. Inspect the specified snapshot and relevant surrounding source. Do 
 
 ## Instructions
 
-Review the code through every lens in the rubric and the code-quality lens above that you find relevant. Do not force lenses that don't apply. A simple bug fix does not need paragraphs about architectural integrity.
+When a role focus is supplied, lead with that focus and skip lenses unrelated to that focus, while still reporting any concrete correctness or safety defect you notice. Otherwise review the code through every lens in the rubric and the code-quality lens above that you find relevant. Do not force lenses that don't apply. A simple bug fix does not need paragraphs about architectural integrity.
 
-Read every project standards file listed above. Check each changed file against the documented rules whose scope covers it; when a nearer source contradicts a broader one, the nearer source wins for its paths. Check the whole diff against the smell baseline. Report these separately under Standards, each with a severity. A standards breach that is also a correctness or security defect belongs under Findings too, with the standards citation; its Standards entry refers to that finding. Cite the file and rule for a documented breach; name the smell and quote the hunk for a baseline smell. A documented breach can be a hard finding; a smell is always a judgment call. A documented standard overrides the baseline. Skip anything tooling enforces. With no standards documentation, report clashes with clearly consistent surrounding code as judgment calls that cite the surrounding examples.
+When project standards and the smell baseline are in scope for your review (or no role focus is supplied), read every project standards file listed above. Check each changed file against the documented rules whose scope covers it; when a nearer source contradicts a broader one, the nearer source wins for its paths. Check the whole diff against the smell baseline. Report these separately under Standards, each with a severity. A standards breach that is also a correctness or security defect belongs under Findings too, with the standards citation; its Standards entry refers to that finding. Cite the file and rule for a documented breach; name the smell and quote the hunk for a baseline smell. A documented breach can be a hard finding; a smell is always a judgment call. A documented standard overrides the baseline. Skip anything tooling enforces. With no standards documentation, report clashes with clearly consistent surrounding code as judgment calls that cite the surrounding examples.
 
 For each finding, provide:
 
