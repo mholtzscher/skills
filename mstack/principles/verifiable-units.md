@@ -12,7 +12,7 @@ The ordinary unit is a known-good state, one coherent change, and the deciding c
 
 Ask, "does every subsequent phase benefit from this existing?" Approved CI, lint, test infrastructure, or shared types can belong first when the task actually needs them.
 
-Subtract dead code before adding foundations where that removal is within scope and its role is understood. Then sequence setup before dependent features and tests before fixes. Each increment should introduce a coherent abstraction or deepen one already present. Avoid distributing a new capability across callers as special-case coordination.
+Subtract dead code before adding foundations where that removal is within scope and its role is understood. Then sequence setup before dependent features and tests before fixes. An ordinary increment keeps clear local code. Introduce an abstraction or deepen an existing one only when it removes real duplication, ambiguity, or repeated coordination across callers. Avoid distributing a new capability across callers as special-case coordination.
 
 ## Tell a verifiable delivery story
 

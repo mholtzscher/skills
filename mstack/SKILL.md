@@ -94,7 +94,7 @@ Before sending, check that the first and last lines alone tell the user what hap
 
 ## Principles
 
-Read relevant principles before applying them within the task's scope. Cite each principle that materially changed a decision by name and link, explaining the choice it changed.
+Read relevant principles before applying them within the task's scope. Cite each principle that materially changed a decision by name and link, explaining the choice it changed. Presence of a principle does not trigger heavyweight design or delegation by itself.
 
 | When deciding                                        | Read                                                         |
 | ---------------------------------------------------- | ------------------------------------------------------------ |
