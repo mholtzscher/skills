@@ -24,6 +24,8 @@ priv enum Progress {
 
 Match variants explicitly where a new case should force a decision. Keep independent flags independent.
 
+Refine a boundary type, keep fields private behind a constructor, or split an enum into states only when a real invalid state or a plausible caller mix-up exists. Keep a plain type and a direct function when the operation is already total and callers cannot reasonably confuse the arguments.
+
 ## During implementation
 
 - **Follow the last use.** Borrow for inspection. Use a view when the owner outlives the reader. When consuming a result, consider `match move received` and move the payload onward. Clone when both owners need independent values. Trace linear resources through success, failure, and early return.
@@ -32,7 +34,7 @@ Match variants explicitly where a new case should force a decision. Keep indepen
 
 ## Testing and verification
 
-When planning, writing, or reviewing Blood tests, read [Testing in Blood](references/testing.md). Name the observable guarantee and a plausible defect. Choose the smallest test that distinguishes them: an example for a boundary, a property for an invariant, a model for sequences, or controlled simulation for interleavings. Prefer native effect layers over custom mocks and sleeps. Keep real integration tests for guarantees the substitutes cannot exercise.
+When planning, writing, or reviewing Blood tests, read [Testing in Blood](references/testing.md). Name the observable guarantee and a plausible defect. Choose the smallest test that distinguishes them: an example for a boundary, a property for an invariant, a model for sequences, or controlled simulation for interleavings. Default to plain `test` cases for ordinary behavior and boundaries, and reach for `pkg/verify` drivers only when a concrete failure mode in [Testing in Blood](references/testing.md) justifies the extra driver code. Prefer native effect layers over custom mocks and sleeps. Keep real integration tests for guarantees the substitutes cannot exercise.
 
 Preserve minimized failures and replay information. Check the verdict, not just whether the driver ran; sampled success is not proof.
 

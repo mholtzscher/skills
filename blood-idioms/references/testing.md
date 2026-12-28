@@ -2,17 +2,19 @@
 
 Start with the behavior a caller can observe. Pick an expected result independent of the implementation. Check the installed version with `blood guide testing` and `blood test -h`. Test blocks, seeded tests, tape inputs, and test layers are native. The higher-level drivers below require `pkg/verify`. Check the manifest and dependency policy before adding it. When available, use `blood map --sig 'verify.*'` for exact signatures.
 
+Plain `test` is the default for ordinary behavior and boundary checks. The `pkg/verify` drivers (`verify.property`, `verify.compare`, `verify.spec`, `verify.simulate`, `linearizable`, and `verify.breaks`) apply only when the failure mode warrants them, not as a checklist for every feature.
+
 ## Choose by failure mode
 
-| Risk | Test | What makes it meaningful |
-|---|---|---|
-| A boundary is handled incorrectly | Plain `test` in `*_tests.blood` | Check the exact error for zero jobs and success for one. Don't retest arithmetic the type already guarantees. |
-| An invariant fails for some inputs | Seeded test or `verify.property` with generated inputs and shrinking | In clone-only mode, no valid repository state permits an update. Include a missing repository that must be cloned so an implementation that always skips cannot pass. |
-| A rewrite changes behavior | `verify.compare` | Compare against an independent reference on the same input. Specify which differences are allowed. |
-| Operation order matters | `verify.spec` with a small state model | Use `explore` for reachable states, `liveness` for eventual progress, and `conform` to exercise the implementation against the model. Exploring the model alone does not test the implementation. |
-| Scheduling changes results | `verify.simulate` or `simulate_with` | Control completion order. Check peak active jobs against the limit and compare submitted and completed IDs including multiplicities. Equal totals can hide a duplicate and a loss. |
-| Overlapping operations must appear atomic | `linearizable` | Supply a sequential specification. Don't require submission-order completion when the API allows reordering. |
-| A safety test may pass vacuously | `verify.breaks(...).assert_caught()` | Try a plausible mutant, such as allowing an unsafe overwrite. Check that the intended property catches it. |
+| Risk                                      | Test                                                                 | What makes it meaningful                                                                                                                                                                          |
+| ----------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A boundary is handled incorrectly         | Plain `test` in `*_tests.blood`                                      | Check the exact error for zero jobs and success for one. Don't retest arithmetic the type already guarantees.                                                                                     |
+| An invariant fails for some inputs        | Seeded test or `verify.property` with generated inputs and shrinking | In clone-only mode, no valid repository state permits an update. Include a missing repository that must be cloned so an implementation that always skips cannot pass.                             |
+| A rewrite changes behavior                | `verify.compare`                                                     | Compare against an independent reference on the same input. Specify which differences are allowed.                                                                                                |
+| Operation order matters                   | `verify.spec` with a small state model                               | Use `explore` for reachable states, `liveness` for eventual progress, and `conform` to exercise the implementation against the model. Exploring the model alone does not test the implementation. |
+| Scheduling changes results                | `verify.simulate` or `simulate_with`                                 | Control completion order. Check peak active jobs against the limit and compare submitted and completed IDs including multiplicities. Equal totals can hide a duplicate and a loss.                |
+| Overlapping operations must appear atomic | `linearizable`                                                       | Supply a sequential specification. Don't require submission-order completion when the API allows reordering.                                                                                      |
+| A safety test may pass vacuously          | `verify.breaks(...).assert_caught()`                                 | Try a plausible mutant, such as allowing an unsafe overwrite. Check that the intended property catches it.                                                                                        |
 
 ## Substitute effects at the boundary
 
