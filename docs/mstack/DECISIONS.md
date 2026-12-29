@@ -838,39 +838,23 @@ This amends [D118](#d118-replace-selective-delegation-with-guardrails-for-cheap-
 
 Approval: the user replied "approve" to the sketch in the 2026-12-28 session.
 
-## Proposal: Resolve simplicity findings before publication
+Amended 2026-12-29 by [D127](#d127-resolve-simplicity-findings-before-publication): the root checks the need for new layers before delegation and resolves findings before publication.
 
-Proposed 2026-12-29. Not approved. This sketch leaves the installed workflow unchanged.
+### D127: Resolve simplicity findings before publication
 
-[Orchestration](../../mstack/references/orchestration.md#before-reporting-done) already requires a fix or a reason for dismissing every finding before the root reports completion. That leaves room to open a PR before settling a simpler alternative. Rejecting a reviewer's suggested fix can also leave the original problem unanswered.
+Accepted 2026-12-29. The user replied "do it" to the sketch in [PR #44](https://github.com/mholtzscher/skills/pull/44). Reviewers identified unnecessary work that survived until the user asked for a simpler implementation. The old completion check required a fix or a reason for dismissal but did not put that decision before publication.
 
-### What the root would do differently
+This amends [D126](#d126-carry-simplicity-guardrails-into-worker-briefs-and-prompts). Before assigning work, the root checks for an existing path and justifies new layers or duplicate state. Before publication, the root checks for removable work even after a clean review. It resolves each finding, explains material cuts or why they fall short, and checks conflicting recommendations against a caller, contract, or test. Rejecting a remedy does not dismiss the problem.
 
-Change the existing writer brief and review instructions in `mstack/references/orchestration.md`, keeping the four reviewers and the root's limited reading under [D118](#d118-replace-selective-delegation-with-guardrails-for-cheap-workers).
-
-1. Before assigning work, ask whether an existing path can deliver the approved behavior. If the brief adds a layer or a second copy of state, name the requirement that needs it or leave it out.
-2. Before publication, use the final diff summary, flagged files, and review findings to ask independently: **What could we remove and still meet the brief?** Ask even when the reviewers found nothing. Inspect only the relevant changes.
-3. Apply the existing fix-or-dismiss rule before publication, or before reporting completion if nothing will be published. For each material simplification, state in the session what changed or why the simpler option falls short. Group duplicates. If reviewers disagree, check the disputed behavior against a caller, contract, or test. Rejecting a particular fix does not settle whether the complexity is necessary.
-
-Use the existing fix, recheck, and verification steps. If a cut changes the approved design, return to the user for approval before proceeding. Do not publish with an unresolved finding.
-
-The root spends more time on disputed changes. A clean, proportionate diff needs no extra report, second full review, or line-count target.
-
-### How to check the change
-
-Replay the following cases before adopting the rule. Give the root the original brief, diff summary, and reviewer reports without the later user prompts. Compare its decision under the current and proposed instructions.
-
-- **Duplicated test machinery.** A reviewer suggests removing scenarios and replacing a custom parser. Keeping the scenarios must not end the discussion about the parser. Verify the same inputs and results with simpler fixtures, or identify the behavior that requires parsing.
-- **Conflicting worktree checks.** One reviewer proposes reading Git metadata manually. Another wants more validation. Identify which branch conflicts must block an update. Check whether Git already answers that question before maintaining a second implementation.
-- **Small change with no findings.** Publish after the normal checks without inventing a cut, requesting another review, or asking the user to approve an unchanged design.
-
-The first two cases pass only if the root resolves the underlying issue before publication without a user reminder. A justified decision to keep the code counts. Fewer lines alone do not.
+The root keeps the limited reading and four reviewers from [D118](#d118-replace-selective-delegation-with-guardrails-for-cheap-workers). Disputed changes take more attention, but a clean change needs no extra report or review round. Without publication, the completion deadline still applies.
 
 ## Upstream differences that are not new commitments
 
 The original adaptation condensed the upstream principle set and omitted full Orchestrate and Autopilot protocols and a simulator-cleanup workflow. D91 through D94 add worktree workflows independently. Those are observed coverage differences, not prohibitions or promises to port them later. Review upstream additions against the decisions above instead of treating parity as the acceptance criterion. Arena is explicitly deferred.
 
 ## Validation and cutover snapshot
+
+2026-12-29, D127 against `2dbbab2`: manually compared the review reports with the changes in Sigil `9ad8f32` (keep the scenarios, remove the parser), Muster `d870cd4` (use Git for branch ownership, keep checks for invalid metadata), and Muster `1b8f689` (one shared threshold, no further cut). These walkthroughs used known outcomes. No independent host replay ran because the user excluded subagents. Whether the root now makes those decisions without prompting remains unverified. The repository validator passed. The separate skill-creator validator rejected the unchanged `disable-model-invocation` key on both the base and the branch.
 
 2026-12-28, D126 against `8e0738f`: `bun tooling/mstack/validate.ts` found one skill and 100 Markdown files with no errors. Prettier check on the changed files passed, `git diff --check` passed, and manual anchor and link checks passed. Four pre-publication reviews completed, and confirmed findings were fixed. Host-level behavioral evaluation under the `skill-creator` guidance has not been run yet.
 
