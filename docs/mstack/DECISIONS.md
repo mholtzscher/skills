@@ -838,11 +838,23 @@ This amends [D118](#d118-replace-selective-delegation-with-guardrails-for-cheap-
 
 Approval: the user replied "approve" to the sketch in the 2026-12-28 session.
 
+Amended 2026-12-29 by [D127](#d127-resolve-simplicity-findings-before-publication): the root checks the need for new layers before delegation and resolves findings before publication.
+
+### D127: Resolve simplicity findings before publication
+
+Accepted 2026-12-29. The user replied "do it" to the sketch in [PR #44](https://github.com/mholtzscher/skills/pull/44). Reviewers identified unnecessary work that survived until the user asked for a simpler implementation. The old completion check required a fix or a reason for dismissal but did not put that decision before publication.
+
+This amends [D126](#d126-carry-simplicity-guardrails-into-worker-briefs-and-prompts). Before assigning work, the root checks for an existing path and justifies new layers or duplicate state. Before publication, the root checks for removable work even after a clean review. It resolves each finding, explains material cuts or why they fall short, and checks conflicting recommendations against a caller, contract, or test. Rejecting a remedy does not dismiss the problem.
+
+The root keeps the limited reading and four reviewers from [D118](#d118-replace-selective-delegation-with-guardrails-for-cheap-workers). Disputed changes take more attention, but a clean change needs no extra report or review round. Without publication, the completion deadline still applies.
+
 ## Upstream differences that are not new commitments
 
 The original adaptation condensed the upstream principle set and omitted full Orchestrate and Autopilot protocols and a simulator-cleanup workflow. D91 through D94 add worktree workflows independently. Those are observed coverage differences, not prohibitions or promises to port them later. Review upstream additions against the decisions above instead of treating parity as the acceptance criterion. Arena is explicitly deferred.
 
 ## Validation and cutover snapshot
+
+2026-12-29, D127 against `2dbbab2`: manually compared the review reports with the changes in Sigil `9ad8f32` (keep the scenarios, remove the parser), Muster `d870cd4` (use Git for branch ownership, keep checks for invalid metadata), and Muster `1b8f689` (one shared threshold, no further cut). These walkthroughs used known outcomes. No independent host replay ran because the user excluded subagents. Whether the root now makes those decisions without prompting remains unverified. The repository validator passed. The separate skill-creator validator rejected the unchanged `disable-model-invocation` key on both the base and the branch.
 
 2026-12-28, D126 against `8e0738f`: `bun tooling/mstack/validate.ts` found one skill and 100 Markdown files with no errors. Prettier check on the changed files passed, `git diff --check` passed, and manual anchor and link checks passed. Four pre-publication reviews completed, and confirmed findings were fixed. Host-level behavioral evaluation under the `skill-creator` guidance has not been run yet.
 
