@@ -838,6 +838,34 @@ This amends [D118](#d118-replace-selective-delegation-with-guardrails-for-cheap-
 
 Approval: the user replied "approve" to the sketch in the 2026-12-28 session.
 
+## Proposal: Resolve simplicity findings before publication
+
+Proposed 2026-12-29. Not approved. This sketch leaves the installed workflow unchanged.
+
+[Orchestration](../../mstack/references/orchestration.md#before-reporting-done) already requires a fix or a reason for dismissing every finding before the root reports completion. That leaves room to open a PR before settling a simpler alternative. Rejecting a reviewer's suggested fix can also leave the original problem unanswered.
+
+### What the root would do differently
+
+Change the existing writer brief and review instructions in `mstack/references/orchestration.md`, keeping the four reviewers and the root's limited reading under [D118](#d118-replace-selective-delegation-with-guardrails-for-cheap-workers).
+
+1. Before assigning work, ask whether an existing path can deliver the approved behavior. If the brief adds a layer or a second copy of state, name the requirement that needs it or leave it out.
+2. Before publication, use the final diff summary, flagged files, and review findings to ask independently: **What could we remove and still meet the brief?** Ask even when the reviewers found nothing. Inspect only the relevant changes.
+3. Apply the existing fix-or-dismiss rule before publication, or before reporting completion if nothing will be published. For each material simplification, state in the session what changed or why the simpler option falls short. Group duplicates. If reviewers disagree, check the disputed behavior against a caller, contract, or test. Rejecting a particular fix does not settle whether the complexity is necessary.
+
+Use the existing fix, recheck, and verification steps. If a cut changes the approved design, return to the user for approval before proceeding. Do not publish with an unresolved finding.
+
+The root spends more time on disputed changes. A clean, proportionate diff needs no extra report, second full review, or line-count target.
+
+### How to check the change
+
+Replay the following cases before adopting the rule. Give the root the original brief, diff summary, and reviewer reports without the later user prompts. Compare its decision under the current and proposed instructions.
+
+- **Duplicated test machinery.** A reviewer suggests removing scenarios and replacing a custom parser. Keeping the scenarios must not end the discussion about the parser. Verify the same inputs and results with simpler fixtures, or identify the behavior that requires parsing.
+- **Conflicting worktree checks.** One reviewer proposes reading Git metadata manually. Another wants more validation. Identify which branch conflicts must block an update. Check whether Git already answers that question before maintaining a second implementation.
+- **Small change with no findings.** Publish after the normal checks without inventing a cut, requesting another review, or asking the user to approve an unchanged design.
+
+The first two cases pass only if the root resolves the underlying issue before publication without a user reminder. A justified decision to keep the code counts. Fewer lines alone do not.
+
 ## Upstream differences that are not new commitments
 
 The original adaptation condensed the upstream principle set and omitted full Orchestrate and Autopilot protocols and a simulator-cleanup workflow. D91 through D94 add worktree workflows independently. Those are observed coverage differences, not prohibitions or promises to port them later. Review upstream additions against the decisions above instead of treating parity as the acceptance criterion. Arena is explicitly deferred.
